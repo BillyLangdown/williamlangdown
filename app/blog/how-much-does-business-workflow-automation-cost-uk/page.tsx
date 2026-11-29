@@ -1,40 +1,48 @@
 import Link from 'next/link'
 import ArticleShell from '@/components/article/ArticleShell'
+import { ArticleTable } from '@/components/article/blocks'
+import { IMPLEMENTATION_FROM, currentPrice, formatPrice, introOffers, type IntroOffer } from '@/lib/servicePricing'
 import { getGuide } from '@/lib/guides'
-import { contactHref } from '@/lib/site'
+import { articleSettings } from '@/lib/article/settings'
+import { absoluteUrl, contactHref } from '@/lib/site'
 import type { Metadata } from 'next'
 
 const guide = getGuide('how-much-does-business-workflow-automation-cost-uk')!
 const url = `https://williamlangdown.com/blog/${guide.slug}`
 
+const { metaTitle, metaDescription } = articleSettings(guide.slug)
+const title = metaTitle ?? `${guide.title} | William Langdown`
+const description = metaDescription ?? guide.description
+
 export const metadata: Metadata = {
-  title: `${guide.title} | William Langdown`,
-  description: guide.description,
+  title,
+  description,
   alternates: { canonical: url },
   openGraph: {
-    title: guide.title,
-    description: guide.description,
+    title,
+    description,
     url,
     siteName: 'William Langdown',
     locale: 'en_GB',
     type: 'article',
     publishedTime: guide.publishedAt,
+    modifiedTime: guide.updatedAt,
     authors: ['William Langdown'],
+    images: [{ url: absoluteUrl(guide.cover.src), width: guide.cover.width, height: guide.cover.height }],
   },
-  twitter: { card: 'summary_large_image', title: guide.title, description: guide.description },
+  twitter: { card: 'summary_large_image', title, description, images: [absoluteUrl(guide.cover.src)] },
 }
+
+export const revalidate = 3600
+
+const from = formatPrice(IMPLEMENTATION_FROM)
+const offerPrice = (offer: IntroOffer) =>
+  offer.active ? `${formatPrice(currentPrice(offer))} introductory rate (normally ${formatPrice(offer.standardPrice)})` : formatPrice(currentPrice(offer))
 
 export default function Page() {
   return (
-    <ArticleShell
-      guide={guide}
-      cta={{
-        heading: 'Want a realistic figure for your own process?',
-        description: 'Describe the workflow and the software involved, and I will tell you what is likely to affect the price.',
-        label: 'Discuss an automation project',
-        href: contactHref('cost-guide'),
-      }}
-    >
+    <ArticleShell guide={guide}>
+      <>
       <h2>The short answer</h2>
       <p>
         There is no single UK price for workflow automation, because the work ranges from connecting
@@ -42,11 +50,37 @@ export default function Page() {
         approvals. Anyone who quotes a fixed figure without knowing the workflow is guessing.
       </p>
       <p>
-        For my own work, automation implementations typically start from £1,500 for a properly scoped
+        For my own work, automation implementations typically start from {from} for a properly scoped
         project. That is a starting point, not a fixed package, and the final price is agreed in writing
         before work begins. Other consultants and agencies price differently, so treat this as one
         reference point.
       </p>
+
+      <h2>Advice, investigation, implementation and running costs</h2>
+      <p>These are separate things, and you may not need all of them.</p>
+      <ArticleTable
+        caption="What you might pay for, and my current prices"
+        head={['What you pay for', 'What it covers', 'My price']}
+        rows={[
+          [
+            <Link key="c" href="/services/technology-consultation">Technology consultation</Link>,
+            'Independent advice: a one-hour consultation, follow-up research and a written action plan.',
+            offerPrice(introOffers.consultation),
+          ],
+          [
+            <Link key="r" href="/services/business-systems-review">Business systems review</Link>,
+            'Investigation of one agreed system or workflow, ending in a prioritised improvement report.',
+            offerPrice(introOffers.systemsReview),
+          ],
+          [
+            <Link key="i" href="/services/technology-implementation">Technology implementation</Link>,
+            'Building or configuring the solution, testing it and handing it over.',
+            `From ${from}, individually scoped and quoted`,
+          ],
+          ['Third party software', 'Automation platforms, licences and paid features in your existing tools.', 'Paid to each supplier'],
+          ['Support and maintenance', 'Fixes, changes and looking after the automation once it is running.', 'Separate from the project, agreed in advance'],
+        ]}
+      />
 
       <h2>Why prices vary so much</h2>
       <p>
@@ -149,11 +183,11 @@ export default function Page() {
       <h2>If you are not sure what to automate</h2>
       <p>
         The optional{' '}
-        <Link href="/business-automation-review">Business Automation Review</Link> costs £395. It is a
-        focused review of workflows we agree, ending in a written report with prioritised
-        recommendations and indicative costs. If you commission implementation within 60 days, the £395
-        is deducted from the agreed price. There is no commitment to proceed, and you do not need a
-        review before commissioning work.
+        <Link href="/services/business-systems-review">business systems review</Link> investigates one
+        agreed system or workflow and ends in a written report with prioritised recommendations. It is
+        currently {offerPrice(introOffers.systemsReview)}. If you proceed with implementation following
+        the review, I&rsquo;ll credit the review fee towards a project commissioned within 60 days. There
+        is no obligation to proceed, and you do not need a review before commissioning work.
       </p>
 
       <h2>Questions worth asking any provider</h2>
@@ -168,12 +202,15 @@ export default function Page() {
       <h2>Next steps</h2>
       <p>
         See what I build on the{' '}
-        <Link href="/services/workflow-automation">workflow automation</Link> page, or{' '}
+        <Link href="/services/workflow-automation">workflow automation</Link> page and how{' '}
+        <Link href="/services/technology-implementation">technology implementation</Link> projects are
+        scoped, or{' '}
         <Link href={contactHref('cost-guide')}>get in touch</Link> to talk through a specific process.
         If the main issue is systems that do not share data, the{' '}
         <Link href="/services/software-integrations">software integrations</Link> page may be more
         relevant.
       </p>
+      </>
     </ArticleShell>
   )
 }

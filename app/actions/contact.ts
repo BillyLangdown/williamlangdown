@@ -1,23 +1,27 @@
 'use server'
 
 import { Resend } from 'resend'
+import { enquiryContext, serviceLabel } from '@/lib/enquiry'
+import { validateEnquiry, type EnquiryErrors } from '@/lib/enquiryValidation'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export interface ContactFormData {
   name: string
   email: string
-  website: string
-  company?: string
+  company: string
   service: string
-  topic?: string
   message: string
+  /** Originating page or guide, and any older ?service= value (lib/enquiry.ts). */
+  topic?: string
+  source?: string
   recaptchaToken: string
 }
 
 export interface ContactFormResult {
   success: boolean
   error?: string
+  fieldErrors?: EnquiryErrors
 }
 
 async function verifyRecaptcha(token: string): Promise<boolean> {
@@ -42,44 +46,12 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
   return data.success === true && data.score >= 0.5
 }
 
-const topicLabels: Record<string, string> = {
-  'workflow-automation': 'Workflow automation page',
-  'software-integrations': 'Software integrations page',
-  'ai-implementation': 'AI implementation page',
-  'custom-software': 'Custom software page',
-  'cost-guide': 'Guide: cost of workflow automation',
-  'spreadsheet-guide': 'Guide: replacing spreadsheets',
-}
-
-const serviceLabels: Record<string, string> = {
-  'business-automation-review': 'Business Automation Review',
-  strategy: 'Web & Digital (Branding)',
-  digital: 'Web & Digital',
-  technology: 'Technology & Automation',
-  everything: 'More than one of these',
-  'website-audit': 'UX & Conversion Audit',
-  'not-sure': 'Not sure yet',
-  // legacy values, kept so older bookmarked/cached links still label sensibly
-  growth: 'Digital (legacy: Growth Websites)',
-  starter: 'Digital (legacy: Starter Websites)',
-  software: 'Technology (legacy: Custom Software)',
-  automation: 'Technology (legacy: Booking Systems & Automation)',
-  audit: 'Digital (legacy: Website Audit)',
-  support: 'Technology (legacy: Website Support)',
-  orla: 'Technology (legacy: Orla)',
-  other: 'Something else',
-  build: 'Digital (legacy: Design & Build)',
-  development: 'Technology (legacy: Development Help)',
-  design: 'Strategy & Brand (legacy: Design)',
-  unsure: 'Not sure yet',
-}
-
 export async function submitContactForm(
   data: ContactFormData
 ): Promise<ContactFormResult> {
   // 1. Verify reCAPTCHA
   console.log('[ContactAction] Verifying reCAPTCHA token...')
-  const isHuman = await verifyRecaptcha(data.recaptchaToken)
+  const isHuman = await verifyRecaptcha(typeof data?.recaptchaToken === 'string' ? data.recaptchaToken : '')
   console.log('[ContactAction] reCAPTCHA result:', isHuman)
   if (!isHuman) {
     return {
@@ -88,21 +60,32 @@ export async function submitContactForm(
     }
   }
 
-  // 2. Basic server-side validation
-  if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
-    return { success: false, error: 'Please fill in all required fields.' }
+  // 2. Server-side validation. Never trust the browser's.
+  const fieldErrors = validateEnquiry(data)
+  if (Object.keys(fieldErrors).length) {
+    return { success: false, error: 'Please check the highlighted fields.', fieldErrors }
   }
 
-  const serviceLabel = serviceLabels[data.service] ?? data.service
-  const topicLabel = data.topic ? topicLabels[data.topic] : undefined
+  const name = data.name.trim()
+  const email = data.email.trim()
+  const company = typeof data.company === 'string' ? data.company.trim() : ''
+  const message = data.message.trim()
+  const context = enquiryContext(data.topic, data.source)
+
+  const cell = 'padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;'
+  const row = (label: string, value: string) => `
+            <tr>
+              <td style="${cell} color: #666; width: 160px;">${label}</td>
+              <td style="${cell}">${value}</td>
+            </tr>`
 
   // 3. Send email via Resend
   try {
     const { data: sendData, error: sendError } = await resend.emails.send({
       from: 'William Langdown Website <noreply@williamlangdown.com>',
       to: 'hello@williamlangdown.com',
-      replyTo: data.email,
-      subject: `New enquiry from ${data.name}`,
+      replyTo: email,
+      subject: `New enquiry from ${name.replace(/[\r\n]+/g, ' ')}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #0a0a0a;">
           <h2 style="font-size: 20px; font-weight: 500; margin-bottom: 24px;">
@@ -110,43 +93,16 @@ export async function submitContactForm(
           </h2>
 
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; width: 140px; font-size: 13px;">Name</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">${escapeHtml(data.name)}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 13px;">Email</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">
-                <a href="mailto:${escapeHtml(data.email)}" style="color: #0a0a0a;">${escapeHtml(data.email)}</a>
-              </td>
-            </tr>
-            ${data.company ? `
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 13px;">Business name</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">${escapeHtml(data.company)}</td>
-            </tr>` : ''}
-            ${data.website ? `
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 13px;">Website</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">
-                <a href="${escapeHtml(data.website)}" style="color: #0a0a0a;">${escapeHtml(data.website)}</a>
-              </td>
-            </tr>` : ''}
-            ${data.service ? `
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 13px;">Interested in</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">${escapeHtml(serviceLabel)}</td>
-            </tr>` : ''}
-            ${topicLabel ? `
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 13px;">Came from</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 13px;">${escapeHtml(topicLabel)}</td>
-            </tr>` : ''}
+            ${row('Name', escapeHtml(name))}
+            ${row('Email', `<a href="mailto:${escapeHtml(email)}" style="color: #0a0a0a;">${escapeHtml(email)}</a>`)}
+            ${company ? row('Business or organisation', escapeHtml(company)) : ''}
+            ${row('Interested in', escapeHtml(requestedService(data.service, data.source)))}
+            ${context.length ? row('Came from', context.map(escapeHtml).join('<br />')) : ''}
           </table>
 
           <div style="background: #f9f9f9; border-radius: 8px; padding: 20px; margin-bottom: 32px;">
             <p style="font-size: 13px; color: #666; margin: 0 0 8px 0;">Message</p>
-            <p style="font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${escapeHtml(data.message)}</p>
+            <p style="font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${escapeHtml(message)}</p>
           </div>
 
           <p style="font-size: 12px; color: #999;">
@@ -173,6 +129,12 @@ export async function submitContactForm(
       error: 'Something went wrong sending your message. Please email hello@williamlangdown.com directly.',
     }
   }
+}
+
+/** The audit is chosen under website services on the form, but is named as itself. */
+function requestedService(service: string, source?: string) {
+  if (service === 'web-digital' && source === 'website-audit') return 'UX & Conversion Audit (website services)'
+  return serviceLabel(service) ?? service
 }
 
 function escapeHtml(str: string): string {

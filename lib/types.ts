@@ -29,6 +29,8 @@ export interface BlogPost {
   slug: { current: string }
   description: string
   coverImage?: SanityImage
+  /** A cover held in the repository, for guides written in code. */
+  localCover?: { src: string; alt: string }
   body?: any[]
   tags?: string[]
   publishedAt: string

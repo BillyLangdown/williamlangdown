@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Layout tokens (DESIGN_SYSTEM.md). Used through Tailwind: px-gutter,
+   gap-grid, py-section, py-section-compact. */
+:root {
+  --gutter: 20px;
+  --grid-gap: 16px;
+  --space-section: 64px;
+  --space-section-compact: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --grid-gap: 24px;
+    --space-section: 96px;
+    --space-section-compact: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+    --grid-gap: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -24,6 +55,63 @@ html {
   html {
     scroll-snap-type: y proximity;
     scroll-padding-top: 0;
+  }
+}
+
+/* Homepage on phones: every section gets the same room, and a thin rule with a
+   short terracotta mark opens it. .screen-plain is for places where a change of
+   background already separates the two. */
+@media (max-width: 767.98px) {
+  .screen > section {
+    border-top-width: 0;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .screen:not(.screen-plain)::before,
+  .mobile-rule::before {
+    content: '';
+    display: block;
+    height: 3px;
+    margin: 0 20px;
+    background:
+      linear-gradient(#c1613d, #c1613d) left / 4rem 3px no-repeat,
+      linear-gradient(rgba(16, 35, 63, 0.2), rgba(16, 35, 63, 0.2)) left / 100% 1px no-repeat;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* The same rule inside a section. The section's own side padding is 16px, so
+     4px more lines it up with the rules between sections. */
+  .mobile-rule {
+    margin-top: 2rem;
+  }
+
+  .mobile-rule::before {
+    margin: 0 4px 3.5rem;
+  }
+}
+
+/* Homepage on desktop: one section per screen below the hero. A section taller
+   than the window scrolls normally until its end. ScreenSnap.tsx adds
+   .snap-screens only once the hero has been passed. */
+@media (min-width: 1024px) {
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+  }
+
+  /* The section fills the screen and keeps its content vertically centred. */
+  .screen > section {
+    flex: 1 0 auto;
+    align-content: center;
+  }
+
+  html.snap-screens {
+    scroll-snap-type: y mandatory;
   }
 }
 
@@ -105,6 +193,84 @@ a {
   }
 }
 
+/* ── Savings calculator controls ─────────────────────────────────────── */
+
+.calc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Tighter with a mouse or trackpad on wider screens; otherwise 44px. */
+@media (min-width: 768px) and (pointer: fine) {
+  .calc-range {
+    height: 28px;
+  }
+}
+
+.calc-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #C1613D var(--fill), rgba(246, 243, 238, 0.24) var(--fill));
+}
+
+.calc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #F6F3EE;
+  border: 3px solid #C1613D;
+}
+
+.calc-range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(246, 243, 238, 0.24);
+}
+
+.calc-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: #C1613D;
+}
+
+.calc-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F6F3EE;
+  border: 3px solid #C1613D;
+}
+
+.calc-range:focus-visible {
+  outline: none;
+}
+
+.calc-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px #10233F, 0 0 0 5px #F6F3EE;
+}
+
+.calc-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px #10233F, 0 0 0 5px #F6F3EE;
+}
+
+.calc-number {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.calc-number::-webkit-inner-spin-button,
+.calc-number::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 /* ── View transitions ────────────────────────────────────────────────── */
 
 ::view-transition-old(root) {
@@ -160,5 +326,62 @@ a {
       animation-timeline: scroll(root);
       animation-range: 0 1000px;
     }
+  }
+}
+
+/* ── reCAPTCHA ───────────────────────────────────────────────────────── */
+
+/* The floating badge covers the form on small screens. Google permits hiding it
+   when the reCAPTCHA notice is shown beside the form, as ContactForm does. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+/* ── Article body (DESIGN_PATTERNS.md) ───────────────────────────────── */
+/* One set of rules for guides written in code and Sanity Portable Text.
+   :where keeps them weak enough for the article components to override. */
+@layer components {
+  .article-body {
+    @apply text-article text-secondary;
+  }
+  .article-body > :first-child {
+    @apply mt-0;
+  }
+  .article-body :where(p) {
+    @apply mt-5;
+  }
+  .article-body :where(h2) {
+    @apply mt-12 scroll-mt-20 text-balance font-display text-article-heading text-ink md:scroll-mt-6;
+  }
+  .article-body :where(h3) {
+    @apply mt-8 scroll-mt-20 text-balance font-sans text-card-title font-semibold text-ink md:scroll-mt-6;
+  }
+  .article-body :where(h4) {
+    @apply mt-6 font-sans text-panel-title font-semibold text-ink;
+  }
+  .article-body :where(h2 + p, h3 + p, h4 + p, h2 + ul, h3 + ul, h2 + ol, h3 + ol, h2 + h3) {
+    @apply mt-3;
+  }
+  .article-body :where(ul, ol) {
+    @apply mt-5 space-y-2 pl-6;
+  }
+  .article-body :where(ul) {
+    @apply list-disc;
+  }
+  .article-body :where(ol) {
+    @apply list-decimal;
+  }
+  .article-body :where(li)::marker {
+    @apply text-terracotta-deep;
+  }
+  .article-body :where(strong) {
+    @apply font-semibold text-ink;
+  }
+  .article-body :where(p a, li a, td a) {
+    @apply text-ink underline decoration-terracotta decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+    overflow-wrap: anywhere;
+  }
+  .article-body :where(blockquote) {
+    @apply mt-8 border-l-2 border-terracotta pl-6 text-ink;
   }
 }

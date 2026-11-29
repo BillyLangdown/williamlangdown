@@ -1,14 +1,19 @@
 import Nav from '@/components/Nav'
 import Hero from '@/components/Hero'
 import FeaturedProject from '@/components/FeaturedProject'
-import ServicesOverview from '@/components/ServicesOverview'
-import EntryServices from '@/components/EntryServices'
+import ScreenSnap from '@/components/home/ScreenSnap'
+import IntroVideo from '@/components/home/IntroVideo'
+import BusinessToolkit from '@/components/home/BusinessToolkit'
+import CommercialServices from '@/components/home/CommercialServices'
+import Insights from '@/components/home/Insights'
 import SecondaryWork from '@/components/SecondaryWork'
 import ReviewSection from '@/components/ReviewSection'
 import AboutSection from '@/components/AboutSection'
 import CTABanner from '@/components/CTABanner'
 import Footer from '@/components/Footer'
 import type { Metadata } from 'next'
+import { IMPLEMENTATION_FROM, UX_AUDIT_PRICE, currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { OG_IMAGE } from '@/lib/site'
 
 export const revalidate = 3600
 
@@ -17,6 +22,7 @@ export const metadata: Metadata = {
   description: 'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
   alternates: { canonical: 'https://williamlangdown.com' },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Workflow Automation & Software Consultant | William Langdown',
     description: 'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
     url: 'https://williamlangdown.com',
@@ -93,8 +99,10 @@ const jsonLd = {
           svc('Software integrations', 'Connecting existing business software so data is entered once and stays consistent.', '/services/software-integrations'),
           svc('Practical AI implementation', 'AI for specific tasks such as document processing, triage and drafting, with human approval.', '/services/ai-implementation'),
           svc('Custom software and internal tools', 'Dashboards, administrative systems and tools for work off-the-shelf software does not cover.', '/services/custom-software'),
-          svc('Business Automation Review', 'A focused review of selected workflows with a written report of prioritised recommendations. £395, credited against implementation commissioned within 60 days.', '/business-automation-review'),
-          svc('UX & Conversion Audit', 'A recorded review of how well a website communicates, builds trust and helps visitors get in touch. £149.', '/website-audit'),
+          svc('Business Systems Review', `A focused review of one agreed system or workflow with a written report of prioritised recommendations. ${formatPrice(currentPrice(introOffers.systemsReview))}, credited against implementation commissioned within 60 days.`, '/services/business-systems-review'),
+          svc('Technology Consultation', 'Independent advice: a one-hour consultation, follow-up research and a written action plan.', '/services/technology-consultation'),
+          svc('Technology Implementation', `Individually scoped implementation, with projects starting from ${formatPrice(IMPLEMENTATION_FROM)}.`, '/services/technology-implementation'),
+          svc('UX & Conversion Audit', `A recorded review of how well a website communicates, builds trust and helps visitors get in touch. ${formatPrice(UX_AUDIT_PRICE)}.`, '/website-audit'),
         ],
       },
     },
@@ -108,9 +116,13 @@ export default function HomePage() {
       <Nav isHome />
       <main>
         <Hero />
+        <div className="screen"><IntroVideo /></div>
+        <div className="screen"><BusinessToolkit /></div>
+        <div className="screen"><CommercialServices /></div>
 
-<ServicesOverview />
+        {/* Everything from here down is the established homepage. */}
 
+        <div className="screen">
         <FeaturedProject
   name="The Planning Enforcement Advisory"
   client="Planning enforcement consultancy"
@@ -130,7 +142,7 @@ export default function HomePage() {
   }}
   video={{
     src: '/videos/pea-lockup.mp4',
-    poster: '/images/pea-logo-poster.jpg',
+    poster: '/images/pea-logo-poster-1200.webp',
     width: 2400,
     height: 1500,
     alt: 'The Planning Enforcement Advisory: animated identity mark',
@@ -138,22 +150,28 @@ export default function HomePage() {
   href="/case-studies/planning-enforcement-advisory"
   ctaLabel="Read case study"
 />
+        </div>
 
-        <SecondaryWork />
+        {/* Optional section: self-contained, delete the line to remove it. */}
+        <div className="screen"><Insights /></div>
 
-        <ReviewSection />
+        <div className="screen"><SecondaryWork /></div>
 
-        <AboutSection />
+        <div className="screen"><ReviewSection /></div>
 
-        <EntryServices />
-
+        <div className="screen screen-plain"><AboutSection /></div>
+      </main>
+      {/* The closing call to action and the footer share the last screen. */}
+      <div className="screen screen-plain">
         <CTABanner
           heading="Have a project in mind?"
-          description="Tell me what you're looking to build or improve, and I'll let you know whether I can help."
-          cta="Discuss a project"
+          description="If you're not quite sure where to start, we can talk about your business and see whether I'm the right person to help."
+          bookingLocation="home_closing"
+          system
         />
-      </main>
-      <Footer />
+        <Footer system />
+      </div>
+      <ScreenSnap />
     </>
   )
 }

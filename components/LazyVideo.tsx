@@ -25,6 +25,8 @@ export default function LazyVideo({ src, poster, className, style, width, height
   useEffect(() => {
     const v = ref.current
     if (!v) return
+    // Anyone who has asked for less motion keeps the poster.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

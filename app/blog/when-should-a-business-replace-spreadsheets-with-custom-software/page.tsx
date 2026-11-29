@@ -1,40 +1,47 @@
 import Link from 'next/link'
 import ArticleShell from '@/components/article/ArticleShell'
+import { ArticleTable } from '@/components/article/blocks'
+import { currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
 import { getGuide } from '@/lib/guides'
-import { contactHref } from '@/lib/site'
+import { articleSettings } from '@/lib/article/settings'
+import { absoluteUrl, contactHref } from '@/lib/site'
 import type { Metadata } from 'next'
 
 const guide = getGuide('when-should-a-business-replace-spreadsheets-with-custom-software')!
 const url = `https://williamlangdown.com/blog/${guide.slug}`
 
+const { metaTitle, metaDescription } = articleSettings(guide.slug)
+const title = metaTitle ?? `${guide.title} | William Langdown`
+const description = metaDescription ?? guide.description
+
 export const metadata: Metadata = {
-  title: `${guide.title} | William Langdown`,
-  description: guide.description,
+  title,
+  description,
   alternates: { canonical: url },
   openGraph: {
-    title: guide.title,
-    description: guide.description,
+    title,
+    description,
     url,
     siteName: 'William Langdown',
     locale: 'en_GB',
     type: 'article',
     publishedTime: guide.publishedAt,
+    modifiedTime: guide.updatedAt,
     authors: ['William Langdown'],
+    images: [{ url: absoluteUrl(guide.cover.src), width: guide.cover.width, height: guide.cover.height }],
   },
-  twitter: { card: 'summary_large_image', title: guide.title, description: guide.description },
+  twitter: { card: 'summary_large_image', title, description, images: [absoluteUrl(guide.cover.src)] },
 }
+
+export const revalidate = 3600
+
+const offer = introOffers.systemsReview
+const reviewPrice = formatPrice(currentPrice(offer))
 
 export default function Page() {
   return (
-    <ArticleShell
-      guide={guide}
-      cta={{
-        heading: 'Unsure whether your spreadsheet needs replacing?',
-        description: 'Tell me what it does and what is going wrong, and I will give you an honest view, including when the answer is to leave it alone.',
-        label: 'Discuss a project',
-        href: contactHref('spreadsheet-guide'),
-      }}
-    >
+    <ArticleShell guide={guide}>
+      <>
       <h2>The short answer</h2>
       <p>
         Replace a spreadsheet when the cost of working around its limits is clearly higher than the
@@ -74,7 +81,43 @@ export default function Page() {
         work.
       </p>
 
-      <h2>When an internal tool becomes worthwhile</h2>
+      <h2>Custom software vs spreadsheets</h2>
+      <p>Neither is better in general. They are good at different things.</p>
+      <ArticleTable
+        caption="Spreadsheets compared with a custom internal tool"
+        head={['Consideration', 'Spreadsheet', 'Custom internal tool']}
+        rows={[
+          ['Getting started', 'Quick, with software you probably already have', 'Needs scoping, building and testing first'],
+          ['Changing it', 'Anyone with access can change it', 'Changes are made deliberately, usually by a developer'],
+          ['Several users', 'Gets harder to control as more people edit', 'Can be designed around roles and who may change what'],
+          ['Rules and approvals', 'Mostly rely on people following them', 'Can be built into the process'],
+          ['Running it', 'Little to maintain', 'Hosting, backups, security updates and occasional changes'],
+        ]}
+      />
+
+      <h2>Custom software or an existing product?</h2>
+      <p>
+        Before building anything, check whether a product already does the job. Custom software is not
+        automatically the best answer. A change to the process, a feature in software you already pay
+        for, an existing product or a connection between two tools may be more appropriate and cost
+        less.
+      </p>
+      <ul>
+        <li>
+          <strong>Buy</strong> when your process is common, a product fits it without awkward
+          workarounds and the subscription is reasonable for what it replaces.
+        </li>
+        <li>
+          <strong>Extend or connect</strong> when your current software mostly fits and only needs extra
+          fields, an add-on or a link to another system.
+        </li>
+        <li>
+          <strong>Build</strong> when the process is specific to your business, nothing suitable exists
+          and the work happens often enough to justify owning software.
+        </li>
+      </ul>
+
+      <h2>When to replace spreadsheets with software</h2>
       <p>A purpose-built tool starts to make sense when several of these are true:</p>
       <ul>
         <li>Multiple people edit the same data and overwrite or duplicate each other&apos;s work.</li>
@@ -108,9 +151,22 @@ export default function Page() {
         tries to cover everything. Starting small, and extending it once it proves useful, is usually
         the sensible route.
       </p>
+      <p>
+        For my own work, focused custom software projects are often around £2,500, some below and some
+        above, agreed in writing after we settle what the first version does. That is a guide to my own
+        projects, not a market average.
+      </p>
 
-      <h2>Data migration and reliability</h2>
-      <p>Moving from a spreadsheet to anything else needs planning:</p>
+      <h2>How to migrate away from spreadsheets</h2>
+      <p>Whether you buy a product or build a tool, the order is much the same:</p>
+      <ol>
+        <li>Write down what the spreadsheet is used for, who uses it and what depends on it.</li>
+        <li>Decide which parts need replacing and which can stay.</li>
+        <li>Agree what the new system must do before choosing or building it.</li>
+        <li>Clean the data, then move a sample and check it.</li>
+        <li>Try it with the people who will use it, then move the rest.</li>
+      </ol>
+      <p>Moving data from a spreadsheet to anything else also needs care:</p>
       <ul>
         <li>
           <strong>Clean the data first.</strong> Duplicates, inconsistent spellings and free-text
@@ -137,16 +193,86 @@ export default function Page() {
         quickly whether the idea works.
       </p>
 
+      <h2>Who can help assess and replace a spreadsheet?</h2>
+      <p>It depends on what you already know:</p>
+      <ul>
+        <li>
+          If you know which product you want, its supplier or an implementation partner may be all you
+          need.
+        </li>
+        <li>
+          If you know a tool has to be built, you need a developer who will agree the scope, move your
+          data carefully and explain how it will be looked after.
+        </li>
+        <li>
+          If you are not sure what needs to change, start with someone who will examine the process
+          before recommending technology, and who is willing to recommend keeping the spreadsheet.
+        </li>
+      </ul>
+      <p>
+        I do the second and third. A{' '}
+        <Link href="/services/business-systems-review">business systems review</Link> looks at one agreed
+        system or workflow and ends in a prioritised improvement report. It is currently {reviewPrice}
+        {offer.active && ` (normally ${formatPrice(offer.standardPrice)})`}. If you proceed with
+        implementation following the review, I&rsquo;ll credit the review fee towards a project
+        commissioned within 60 days. There is no obligation to proceed.
+      </p>
+
+      <h2>Common questions</h2>
+
+      <h3>How do I replace the manual spreadsheet workflows running my business with a custom internal tool?</h3>
+      <p>
+        Start with one workflow. Map how it works now, including the exceptions, then decide what the
+        first version must do. Check that no existing product does it well enough. Build the smallest
+        useful version, move a sample of your data, run it alongside the spreadsheet for a short period
+        and only then extend it.
+      </p>
+
+      <h3>What is the most cost-effective way to replace spreadsheets with a real internal tool?</h3>
+      <p>
+        Often it is not replacing everything. Fix the part causing the trouble first, use features you
+        already pay for where they are good enough, and keep the first version small. Compare the cost
+        of building and running a tool with an existing product&rsquo;s subscription over several years.
+      </p>
+
+      <h3>What software suits a business that has outgrown vendor and supplier spreadsheets?</h3>
+      <p>
+        If the spreadsheets track suppliers, purchasing or stock, look first at products made for that
+        job, including anything your accounting or stock software already offers. A custom tool is
+        worth considering only where those cannot follow how you actually work.
+      </p>
+
+      <h3>Who should we hire to replace our spreadsheet-based workflows?</h3>
+      <p>
+        Choose someone who asks about the process before proposing a product, will say when to keep
+        what you have, explains what you will own and who will maintain it, and can describe how your
+        data will be moved and checked.
+      </p>
+
+      <h3>What do you gain by replacing spreadsheets with software?</h3>
+      <p>
+        Potential gains include entering information once, clearer responsibility, controlled access
+        and a history of changes. How much that is worth depends on how often the work happens and what
+        goes wrong today, so estimate it from your own process rather than a general figure.
+      </p>
+
+      <h3>What platforms should I consider for replacing spreadsheet workflows?</h3>
+      <p>
+        There are four broad options: features in software you already use, an established product for
+        that type of work, a low-code database or app builder, and custom software. Check how each one
+        handles access, exporting your data, connections to your other tools and ongoing cost.
+      </p>
+
       <h2>Next steps</h2>
       <p>
         If you think an internal tool is warranted, the{' '}
         <Link href="/services/custom-software">custom software and internal tools</Link> page explains
-        what I build and how projects are scoped. If you would like an outside view of a few selected
-        workflows before deciding, the{' '}
-        <Link href="/business-automation-review">Business Automation Review</Link> costs £395 and is
-        deducted from implementation work commissioned within 60 days. You can also{' '}
+        what I build and how projects are scoped. If the spreadsheet can stay and the repetitive work
+        around it is the problem, see{' '}
+        <Link href="/services/workflow-automation">workflow automation</Link>. You can also{' '}
         <Link href={contactHref('spreadsheet-guide')}>get in touch</Link> directly.
       </p>
+      </>
     </ArticleShell>
   )
 }

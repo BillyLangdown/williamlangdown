@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google'
-import Script from 'next/script'
 import GaPageTracker from '@/components/GaPageTracker'
+import CookieBanner from '@/components/consent/CookieBanner'
+import { OG_IMAGE } from '@/lib/site'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -33,14 +34,13 @@ export const metadata: Metadata = {
   title: 'Workflow Automation & Software Consultant | William Langdown',
   description:
     'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
-  alternates: {
-    canonical: 'https://williamlangdown.com',
-  },
+  // No canonical here: pages without their own would all claim to be the homepage.
   icons: {
     icon: '/favicon.ico',
     apple: '/favicon.ico',
   },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Workflow Automation & Software Consultant | William Langdown',
     description:
       'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
@@ -78,24 +78,6 @@ export default function RootLayout({
       className={`${jakarta.variable} ${fraunces.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-          // Loads once the page has finished loading, so Google's script does
-          // not compete with first paint. Events queue in dataLayer until then.
-          strategy="lazyOnload"
-        />
-
-        <Script id="gtag-init" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { send_page_view: false });
-            gtag('config', 'AW-11171125987');
-          `}
-        </Script>
-      </head>
 
       <body
         className="font-sans antialiased bg-surface text-ink"
@@ -103,6 +85,7 @@ export default function RootLayout({
       >
         <GaPageTracker />
         {children}
+        <CookieBanner />
       </body>
     </html>
   )

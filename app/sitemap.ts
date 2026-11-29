@@ -20,14 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/services/workflow-automation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/services/software-integrations`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/ai-implementation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/services/technology-automation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/services/web-digital`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/custom-software`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/business-automation-review`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/services/technology-consultation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/services/business-systems-review`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE}/services/technology-implementation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/website-audit`, lastModified: updated, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/case-studies`, lastModified: updated, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/about`, lastModified: updated, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/pricing`, lastModified: updated, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/blog`, lastModified: updated, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/contact`, lastModified: updated, changeFrequency: 'monthly', priority: 0.6 },
   ]
@@ -53,11 +53,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  // The two hand-built case studies are not in Sanity, so list them here.
-  const staticCaseStudies: MetadataRoute.Sitemap = [
-    'planning-enforcement-advisory',
-    'building-ventilation-services-redesign',
-  ]
+  // The hand-built case study, listed here in case Sanity does not return it.
+  const staticCaseStudies: MetadataRoute.Sitemap = ['planning-enforcement-advisory']
     .filter((slug) => !caseStudies.some((s) => s.slug.current === slug))
     .map((slug) => ({
       url: `${BASE}/case-studies/${slug}`,

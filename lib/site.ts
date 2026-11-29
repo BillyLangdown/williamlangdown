@@ -12,9 +12,17 @@ export function absoluteUrl(path: string) {
   return `${SITE_URL}${path === '/' ? '' : path}`
 }
 
+/** The image shown when a page without its own is shared: the brand texture. */
+export const OG_IMAGE = {
+  url: '/images/og-default.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Navy and terracotta textured paper, the William Langdown brand texture',
+}
+
 /** Contact link that pre-selects the enquiry type and records which page it came from. */
-export function contactHref(topic?: string, service = 'technology') {
-  const params = new URLSearchParams({ service })
-  if (topic) params.set('topic', topic)
-  return `/contact?${params.toString()}`
+/** A link from a specialist page or guide. It records the topic and leaves the
+    choice of service to the visitor (see lib/enquiry.ts). */
+export function contactHref(topic?: string) {
+  return topic ? `/contact?${new URLSearchParams({ topic })}` : '/contact'
 }

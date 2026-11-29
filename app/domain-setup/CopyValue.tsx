@@ -13,10 +13,10 @@ export default function CopyValue({ value }: { value: string }) {
         setCopied(true)
         setTimeout(() => setCopied(false), 1800)
       }}
-      className="group flex w-full items-center justify-between gap-4 rounded-sm border border-border-light bg-white px-5 py-4 text-left transition-colors hover:border-accent/50"
+      className="group flex w-full items-center justify-between gap-4 rounded-surface border border-navy/[0.09] bg-paper px-5 py-4 text-left transition-colors hover:border-navy/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
     >
       <span className="font-mono text-base text-ink">{value}</span>
-      <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
+      <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-terracotta-deep">
         {copied ? (
           <>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

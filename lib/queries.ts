@@ -1,4 +1,5 @@
 import { client } from '@/sanity/client'
+import { WITHDRAWN_CASE_STUDIES } from '@/lib/projects'
 import { portfolioClient } from '@/sanity/portfolioClient'
 import type { CaseStudy, BlogPost, PortfolioGallery } from './types'
 
@@ -6,7 +7,7 @@ const PORTFOLIO_DOC_ID = 'portfolio-demo'
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   return client.fetch(
-    `*[_type == "caseStudy"] | order(publishedAt desc) {
+    `*[_type == "caseStudy" && !(slug.current in $withdrawn)] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -16,11 +17,13 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
       services,
       coverImage,
       publishedAt
-    }`
+    }`,
+    { withdrawn: WITHDRAWN_CASE_STUDIES }
   )
 }
 
 export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
+  if (WITHDRAWN_CASE_STUDIES.includes(slug)) return null
   return client.fetch(
     `*[_type == "caseStudy" && slug.current == $slug][0] {
       _id,

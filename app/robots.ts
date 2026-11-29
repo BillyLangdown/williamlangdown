@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         '/studio/',
         '/client-brief/',
         '/starter/preview-4/manage',
-        // Starter Websites is retired from this brand (redirects to /pricing)
+        // Starter Websites is retired from this brand (redirects to /services/web-digital)
         // and no longer linked internally; these sub-pages stay in the repo
         // for a future Orla migration but shouldn't be crawled here.
         '/starter/preview-1/',

@@ -11,6 +11,27 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Consolidation, 2026-11-28 (docs/route-inventory.md). Every destination
+      // is final, so there are no chains.
+      { source: '/pricing', destination: '/services', permanent: true },
+      { source: '/services/technology-automation', destination: '/services', permanent: true },
+      { source: '/about-us', destination: '/about', permanent: true },
+      // The free website quiz is retired; it already led people to the audit.
+      { source: '/website-check', destination: '/website-audit', permanent: true },
+      {
+        // The self-initiated redesign concept was withdrawn. The genuine
+        // project for the same client replaces it.
+        source: '/case-studies/building-ventilation-services-redesign',
+        destination: '/case-studies/building-ventilation-services-ltd',
+        permanent: true,
+      },
+      {
+        // The Business Automation Review is now the Business Systems Review.
+        // One page competes for this intent. Query strings are kept.
+        source: '/business-automation-review',
+        destination: '/services/business-systems-review',
+        permanent: true,
+      },
       {
         // Orla now has its own live site; this page no longer exists here.
         source: '/orla',
@@ -22,7 +43,7 @@ const nextConfig = {
         // migration (see /docs/orla-migration-notes.md), but no longer
         // promoted or reachable from williamlangdown.com.
         source: '/starter',
-        destination: '/pricing',
+        destination: '/services/web-digital',
         permanent: true,
       },
       {
@@ -32,7 +53,7 @@ const nextConfig = {
       },
       {
         source: '/starter/:path*',
-        destination: '/pricing',
+        destination: '/services/web-digital',
         permanent: true,
       },
       {
@@ -40,17 +61,17 @@ const nextConfig = {
         // an engagement-based model. Working Together explains how ongoing
         // support and smaller pieces of work are now scoped.
         source: '/services/website-audits',
-        destination: '/pricing',
+        destination: '/website-audit',
         permanent: true,
       },
       {
         source: '/services/website-support',
-        destination: '/pricing',
+        destination: '/services/web-digital',
         permanent: true,
       },
       {
         source: '/services/care-plans',
-        destination: '/pricing',
+        destination: '/services/web-digital',
         permanent: true,
       },
       {

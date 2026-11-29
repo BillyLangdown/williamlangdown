@@ -52,7 +52,7 @@ export default function FeaturedProject({
       data-nav-theme="dark"
       className="relative z-10 overflow-x-clip bg-bone md:scroll-mt-16 md:[scroll-snap-align:start]"
     >
-      <div className="relative z-10 mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <div className="relative z-10 mx-auto max-w-5xl px-6 md:py-24">
         <BackgroundWord
           word="Work"
           color="#10233F"
@@ -71,7 +71,7 @@ export default function FeaturedProject({
             {name}
           </p>
 
-          <p className="mt-1 text-sm text-tertiary">
+          <p className="mt-1 text-sm text-secondary">
             {client}
           </p>
 
@@ -158,7 +158,7 @@ export default function FeaturedProject({
                       {result.value}
                     </p>
 
-                    <p className="mt-1 text-xs text-tertiary">
+                    <p className="mt-1 text-xs text-secondary">
                       {result.label}
                     </p>
                   </div>

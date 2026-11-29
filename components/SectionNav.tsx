@@ -3,14 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import NavCTA from '@/components/NavCTA'
-
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/case-studies', label: 'Work' },
-  { href: '/services', label: 'What I do' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-]
+import Container from '@/components/system/Container'
+import { PRIMARY_NAV as links } from '@/lib/navigation'
 
 /**
  * Desktop-only nav, used in place of the fixed header on the homepage:
@@ -22,17 +16,18 @@ export default function SectionNav() {
   const pathname = usePathname()
 
   return (
-    <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] md:items-center max-w-6xl mx-auto px-6 h-16 border-b border-border-light">
+    <Container className="hidden md:block">
+    <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center border-b border-border-light">
       <div aria-hidden />
-      <nav className="flex items-center justify-self-center gap-11">
+      <nav aria-label="Secondary" className="flex items-center justify-self-center gap-11">
         {links.map(({ href, label }) => {
           const active = pathname === href || (href !== '/' && pathname.startsWith(href))
           return (
             <Link
               key={href}
               href={href}
-              className="text-xs font-extrabold uppercase tracking-wide transition-colors"
-              style={{ color: active ? '#C1613D' : '#8C887D' }}
+              className="text-xs font-extrabold uppercase tracking-wide transition-colors hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-navy"
+              style={{ color: active ? '#C1613D' : '#4A463F' }}
             >
               {label}
             </Link>
@@ -43,5 +38,6 @@ export default function SectionNav() {
         <NavCTA />
       </div>
     </div>
+    </Container>
   )
 }

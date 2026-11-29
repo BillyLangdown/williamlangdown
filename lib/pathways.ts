@@ -7,7 +7,7 @@ export const pathways = [
     description:
       'Save time, reduce repetitive work and make better use of your existing systems. I can help identify opportunities and put practical solutions in place.',
     cta: 'Explore business technology',
-    href: '/services/technology-automation',
+    href: '/services',
   },
   {
     key: 'digital',

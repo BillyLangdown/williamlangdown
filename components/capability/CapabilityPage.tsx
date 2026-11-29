@@ -1,0 +1,81 @@
+import Nav from '@/components/Nav'
+import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import ClosingCta from '@/components/system/ClosingCta'
+import Faq from '@/components/system/Faq'
+import RelatedPanels from '@/components/system/RelatedPanels'
+import SectionHeading from '@/components/system/SectionHeading'
+import TextLink from '@/components/system/TextLink'
+import ArticlePreview from '@/components/articles/ArticlePreview'
+import CommercialServices from '@/components/home/CommercialServices'
+import CapabilityHero from '@/components/capability/CapabilityHero'
+import CapabilityPageSection from '@/components/capability/sections'
+import { homeSectionWidthClass } from '@/components/home/sectionWidth'
+import { innerSectionClass } from '@/components/system/styles'
+import { getAllPosts } from '@/lib/articles'
+import type { CapabilityContent } from '@/lib/capability/types'
+import { breadcrumbSchema, graph, serviceSchema } from '@/lib/schema'
+
+export default async function CapabilityPage({ page }: { page: CapabilityContent }) {
+  const all = await getAllPosts()
+  const articles = page.articles.flatMap((slug) => all.filter((p) => p.slug.current === slug)).slice(0, 3)
+  // Covers only when every one has one, so there are never empty panels.
+  const covers = articles.every((p) => p.coverImage || p.localCover)
+  const { schemaName, serviceType, description, priceFrom } = page.meta
+  const breadcrumb = breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: schemaName, path: page.path },
+  ])
+
+  return (
+    <>
+      <JsonLd
+        data={
+          serviceType
+            ? graph(serviceSchema({ name: schemaName, serviceType, description, path: page.path, priceFrom }), breadcrumb)
+            : graph(breadcrumb)
+        }
+      />
+      <Nav />
+      <main className="bg-bone">
+        <CapabilityHero page={page} />
+
+        {page.sections.map((section) => (
+          <CapabilityPageSection key={section.id} section={section} />
+        ))}
+
+        {/* The homepage's three offers. Capabilities have no packages of their own. */}
+        <CommercialServices
+          title="How I can help your business"
+          intro="Choose the level of advice, investigation or implementation that suits your requirements."
+          topic={page.topic}
+        />
+
+        <Faq questions={page.faqs} contained />
+
+        {articles.length > 0 && (
+          <section data-nav-theme="light" aria-labelledby="articles-heading" className={innerSectionClass}>
+            <div className={homeSectionWidthClass}>
+              <SectionHeading id="articles-heading" title="Related articles" action={<TextLink href="/blog">All articles</TextLink>} />
+              <ul className={`mt-8 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 ${articles.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+                {articles.map((post) => (
+                  <li key={post._id} className={covers ? '' : 'border-t border-ink/15 pt-4'}>
+                    <ArticlePreview post={post} showCover={covers} as="h3" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <RelatedPanels heading="Related capabilities" items={page.related} />
+
+        <ClosingCta heading={page.closing.heading} bookingLocation="capability_closing" topic={page.topic}>
+          {page.closing.body}
+        </ClosingCta>
+      </main>
+      <Footer system />
+    </>
+  )
+}

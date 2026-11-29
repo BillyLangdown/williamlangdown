@@ -1,24 +1,28 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import NavCTA from '@/components/NavCTA'
+import { useState, useEffect, useRef } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import PrimaryNavBar, { primaryNavFrameClass } from '@/components/PrimaryNavBar'
+import { PRIMARY_NAV as links } from '@/lib/navigation'
 
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/case-studies', label: 'Work' },
-  { href: '/services', label: 'What I do' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-]
+// The drawer also lists Home. The desktop navigation does not (the logo covers it).
+const drawerLinks = [{ href: '/', label: 'Home' }, ...links]
+
+const FOCUSABLE = 'a[href], button:not([disabled])'
 
 const HEADER_HEIGHT = 64
+// Where the page is sampled for the button's colour. Away from the homepage it
+// is the button's centre, so the bone strip above a dark hero reads as light.
+const SAMPLE_LINE = { home: HEADER_HEIGHT, other: HEADER_HEIGHT / 2 }
 
 export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   // isHome is passed explicitly by the home page rather than derived purely
   // from pathname here: on Vercel, ISR re-rendering this route on the server
   // was intermittently resolving pathname to something other than '/',
@@ -42,6 +46,40 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
     }
   }, [open])
 
+  // While open: focus stays on the menu button and the drawer, Escape closes it
+  // and returns focus, and widening to the desktop layout closes it.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      if (e.key !== 'Tab' || !headerRef.current) return
+      const items = Array.from(headerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement as HTMLElement | null
+      const outside = !active || !headerRef.current.contains(active)
+      if (e.shiftKey && (outside || active === first)) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && (outside || active === last)) {
+        e.preventDefault()
+        first?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const onWiden = () => desktop.matches && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onWiden)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onWiden)
+    }
+  }, [open])
+
   // Watches every section tagged data-nav-theme and flips overDark to
   // match whichever one currently sits behind the fixed bar, so nav text
   // stays readable over both dark and light sections without a background.
@@ -58,77 +96,68 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
           else active.delete(el)
         })
         const current = [...sections].reverse().find((el) => active.has(el))
+        // Away from the homepage, unmarked stretches of a page are light.
         if (current) setOverDark(current.dataset.navTheme === 'dark')
+        else if (!isHome) setOverDark(false)
       },
-      { rootMargin: `-${HEADER_HEIGHT}px 0px -${Math.max(window.innerHeight - HEADER_HEIGHT - 1, 0)}px 0px`, threshold: 0 }
+      {
+        rootMargin: `-${SAMPLE_LINE[isHome ? 'home' : 'other']}px 0px -${Math.max(window.innerHeight - SAMPLE_LINE[isHome ? 'home' : 'other'] - 1, 0)}px 0px`,
+        threshold: 0,
+      }
     )
     sections.forEach((s) => observer.observe(s))
     return () => observer.disconnect()
-  }, [pathname])
+  }, [pathname, isHome])
 
   const fg = overDark ? '#F6F3EE' : '#10233F'
-  const fgDim = overDark ? 'rgba(246,243,238,0.7)' : '#8C887D'
-
-  // On desktop, every page except home gets a solid white bar, so its
-  // text stays fixed to the light-section colours regardless of what
-  // section is scrolled behind it. Home keeps the transparent, colour
-  // adapting bar (and is hidden on desktop entirely, see className below).
-  const desktopFgDim = isHome ? fgDim : '#8C887D'
-  const desktopOverDark = isHome ? overDark : false
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 ${isHome ? 'md:hidden' : 'md:bg-white md:border-b md:border-border-light'}`}
-    >
-      <div className="relative z-[70] max-w-6xl mx-auto px-6 h-16 flex items-center justify-end md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
-        {/* Spacer, balances the CTA column so the nav below sits centred */}
-        <div className="hidden md:block" aria-hidden />
+    <>
+      {/* The homepage draws its own desktop header inside the hero, and its hero
+          is framed from the top on mobile. Every other page gets the same
+          desktop header here, plus a bone strip for the mobile button to sit on. */}
+      {!isHome && (
+        <>
+          <div className={`relative z-20 hidden md:block ${primaryNavFrameClass}`}>
+            <PrimaryNavBar />
+          </div>
+          <div aria-hidden="true" data-nav-theme="light" className="h-16 bg-bone md:hidden" />
+        </>
+      )}
 
-        {/* Desktop nav: centred, spread */}
-        <nav className="hidden md:flex items-center justify-self-center gap-11">
-          {links.map(({ href, label }) => {
-            const active = pathname === href || (href !== '/' && pathname.startsWith(href))
-            return (
-              <Link
-                key={href}
-                href={href}
-                className="text-xs font-extrabold uppercase tracking-wide transition-colors"
-                style={{ color: active ? '#C1613D' : desktopFgDim }}
-              >
-                {label}
-              </Link>
-            )
-          })}
-        </nav>
-
-        {/* CTA */}
-        <div className="hidden md:flex justify-self-end shrink-0">
-          <NavCTA light={desktopOverDark} />
+      {/* Mobile header: a transparent bar holding the menu button */}
+      <header
+        ref={headerRef}
+        className="fixed left-0 right-0 top-0 z-50 md:hidden"
+        {...(open && { role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu' })}
+      >
+        <div className="relative z-[70] mx-auto flex h-16 max-w-6xl items-center justify-end px-gutter">
+          {/* Mobile burger / close */}
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setOpen(!open)}
+            className={`-mr-3 flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-control focus-visible:outline focus-visible:outline-2 ${open || overDark ? 'focus-visible:outline-bone' : 'focus-visible:outline-navy'}`}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            <span
+              className="block w-5 h-px transition-all duration-200 origin-center"
+              style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(6px) rotate(45deg)' : 'none' }}
+            />
+            <span
+              className="block w-5 h-px transition-all duration-200"
+              style={{ background: open ? '#F6F3EE' : fg, opacity: open ? 0 : 1 }}
+            />
+            <span
+              className="block w-5 h-px transition-all duration-200 origin-center"
+              style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(-6px) rotate(-45deg)' : 'none' }}
+            />
+          </button>
         </div>
 
-        {/* Mobile burger / close */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden flex flex-col gap-[5px] p-1"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          <span
-            className="block w-5 h-px transition-all duration-200 origin-center"
-            style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(6px) rotate(45deg)' : 'none' }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-200"
-            style={{ background: open ? '#F6F3EE' : fg, opacity: open ? 0 : 1 }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-200 origin-center"
-            style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(-6px) rotate(-45deg)' : 'none' }}
-          />
-        </button>
-      </div>
-
       {/* Mobile menu: sliding drawer from the right */}
+      <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {open && (
           <>
@@ -149,9 +178,17 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
               exit={{ x: '100%' }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
+              {/* The white version of the header's mark, at its own proportions. */}
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="absolute left-6 top-0 flex h-16 items-center rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone"
+              >
+                <Image src="/images/w-logo-white.png" alt="William Langdown, home" width={1322} height={706} sizes="64px" loading="eager" className="h-8 w-auto" />
+              </Link>
               <div className="h-full flex flex-col justify-between px-6 pt-28 pb-10 overflow-y-auto">
-                <nav className="flex flex-col">
-                  {links.map(({ href, label }, i) => {
+                <nav aria-label="Main" className="flex flex-col">
+                  {drawerLinks.map(({ href, label }, i) => {
                     const active = pathname === href || (href !== '/' && pathname.startsWith(href))
                     return (
                       <motion.div
@@ -163,7 +200,8 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
                         <Link
                           href={href}
                           onClick={() => setOpen(false)}
-                          className="block py-4 border-b border-bone/10"
+                          aria-current={pathname === href ? 'page' : undefined}
+                          className="block border-b border-bone/10 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bone"
                         >
                           <span
                             className="font-sans font-extrabold uppercase tracking-tight leading-none transition-colors"
@@ -180,7 +218,7 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + links.length * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 0.15 + drawerLinks.length * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col gap-5"
                 >
                   <div className="flex flex-col gap-1">
@@ -206,6 +244,8 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
           </>
         )}
       </AnimatePresence>
-    </header>
+      </MotionConfig>
+      </header>
+    </>
   )
 }

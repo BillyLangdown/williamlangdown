@@ -81,7 +81,8 @@ export function ServiceHero({
   const dark = Boolean(image)
   return (
     <section
-      className={`relative overflow-hidden px-6 pt-28 pb-10 md:pt-32 md:pb-14 ${
+      data-nav-theme={dark ? 'dark' : 'light'}
+      className={`relative overflow-hidden px-6 pt-12 pb-10 md:pt-16 md:pb-14 ${
         dark ? 'flex min-h-[44svh] items-end bg-navy md:min-h-[54svh]' : ''
       }`}
       style={
@@ -192,7 +193,7 @@ export function SimpleServiceHero({
   subheadingOutsideH1?: boolean
 }) {
   return (
-    <section className="relative flex min-h-[44svh] items-end overflow-hidden bg-navy px-6 pt-28 pb-10 md:min-h-[54svh] md:pt-32 md:pb-14">
+    <section data-nav-theme="dark" className="relative flex min-h-[44svh] items-end overflow-hidden bg-navy px-6 pt-12 pb-10 md:min-h-[54svh] md:pt-16 md:pb-14">
       <Image src={image.src} alt={image.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
       <div
         aria-hidden="true"
@@ -403,7 +404,7 @@ export function ReviewOffer({ children }: { children?: React.ReactNode }) {
           )}
         </p>
         <Link
-          href="/business-automation-review"
+          href="/services/business-systems-review"
           className={`shrink-0 inline-flex items-center gap-2 text-sm font-medium ${textLinkClass}`}
         >
           About the review

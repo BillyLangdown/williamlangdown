@@ -27,7 +27,8 @@ export function PathwayHero({
   const dark = Boolean(image)
   return (
     <section
-      className={`relative overflow-hidden px-6 pt-28 pb-10 md:pt-32 md:pb-14 ${
+      data-nav-theme={dark ? 'dark' : 'light'}
+      className={`relative overflow-hidden px-6 pt-12 pb-10 md:pt-16 md:pb-14 ${
         dark ? 'flex min-h-[44svh] items-end bg-navy md:min-h-[54svh]' : ''
       }`}
       style={

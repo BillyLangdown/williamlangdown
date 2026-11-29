@@ -67,7 +67,7 @@ export default function Capabilities() {
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-bone/65">
               A starting point for a properly scoped project. The price is agreed before work begins.
               Not sure where to start? The{' '}
-              <Link href="/business-automation-review" className="text-bone underline underline-offset-4 hover:text-terracotta transition-colors">
+              <Link href="/services/business-systems-review" className="text-bone underline underline-offset-4 hover:text-terracotta transition-colors">
                 Business Automation Review
               </Link>{' '}
               is £395, credited against implementation within 60 days.

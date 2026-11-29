@@ -176,16 +176,16 @@ function Field({
   onChange: (val: string) => void
 }) {
   const base =
-    'w-full border border-border-light bg-white/80 px-4 py-3 text-base md:text-sm text-ink placeholder:text-tertiary focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all duration-150 rounded-sm'
+    'w-full border border-border-light bg-white/80 px-4 py-3 text-base md:text-sm text-ink placeholder:text-secondary focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all duration-150 rounded-sm'
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[10px] font-semibold uppercase tracking-wider text-secondary">
+      <label className="text-xs font-semibold uppercase tracking-wider text-secondary">
         {field.label}
         {field.required && <span className="ml-1 text-accent">*</span>}
       </label>
       {field.hint && (
-        <p className="text-[11px] text-tertiary leading-relaxed">{field.hint}</p>
+        <p className="text-xs text-secondary leading-relaxed">{field.hint}</p>
       )}
       {field.type === 'textarea' ? (
         <textarea
@@ -225,7 +225,7 @@ function SuccessScreen({ name, skipped }: { name: string; skipped: string[] }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.1, duration: 0.4, type: 'spring', stiffness: 200 }}
         className="mb-8 flex h-14 w-14 items-center justify-center rounded-sm"
-        style={{ background: '#2563EB' }}
+        style={{ background: '#10233F' }}
       >
         <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
           <motion.path
@@ -247,7 +247,7 @@ function SuccessScreen({ name, skipped }: { name: string; skipped: string[] }) {
         transition={{ delay: 0.25, duration: 0.4 }}
         className="max-w-sm"
       >
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-accent">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-terracotta-deep">
           Brief received
         </p>
         <h2 className="font-heading text-3xl text-ink mb-4">
@@ -263,16 +263,16 @@ function SuccessScreen({ name, skipped }: { name: string; skipped: string[] }) {
             const done = !skipped.includes(s.id)
             return (
               <div key={s.id} className="flex items-center gap-2 text-xs">
-                <span style={{ color: done ? '#2563EB' : 'rgba(15,23,42,0.2)' }}>
+                <span style={{ color: done ? '#10233F' : 'rgba(16,35,63,0.2)' }}>
                   {done ? '✓' : '○'}
                 </span>
-                <span className={done ? 'text-secondary' : 'text-tertiary'}>{s.label}</span>
+                <span className={done ? 'text-secondary' : 'text-secondary'}>{s.label}</span>
               </div>
             )
           })}
         </div>
 
-        <p className="text-xs text-tertiary">You can close this window whenever you are ready.</p>
+        <p className="text-xs text-secondary">You can close this window whenever you are ready.</p>
       </motion.div>
     </motion.div>
   )
@@ -348,19 +348,19 @@ export default function Questionnaire() {
     <div ref={topRef}>
       {/* Sticky progress strip */}
       <div
-        className="sticky top-16 z-40 border-b"
+        className="sticky top-16 z-40 border-b md:top-0"
         style={{
-          borderColor: 'rgba(15,23,42,0.08)',
-          backgroundImage: 'radial-gradient(circle, rgba(15,23,42,0.07) 1.5px, transparent 1.5px)',
+          borderColor: 'rgba(16,35,63,0.08)',
+          backgroundImage: 'radial-gradient(circle, rgba(16,35,63,0.07) 1.5px, transparent 1.5px)',
           backgroundSize: '22px 22px',
           backgroundColor: '#F8FAFC',
         }}
       >
         {/* Progress bar */}
-        <div className="h-0.5 w-full" style={{ background: 'rgba(15,23,42,0.08)' }}>
+        <div className="h-0.5 w-full" style={{ background: 'rgba(16,35,63,0.08)' }}>
           <motion.div
             className="h-full"
-            style={{ background: '#2563EB' }}
+            style={{ background: '#10233F' }}
             initial={{ width: 0 }}
             animate={{ width: `${pct}%` }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
@@ -371,7 +371,7 @@ export default function Questionnaire() {
           {step > 0 && !submitted ? (
             <button
               onClick={goBack}
-              className="flex items-center gap-1.5 text-xs text-tertiary hover:text-secondary transition-colors"
+              className="flex items-center gap-1.5 text-xs text-secondary hover:text-secondary transition-colors"
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
                 <path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -382,7 +382,7 @@ export default function Questionnaire() {
             <span />
           )}
 
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-tertiary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
             {submitted
               ? 'Complete'
               : step === 0
@@ -399,7 +399,7 @@ export default function Questionnaire() {
                 style={{
                   height: '4px',
                   width: i < step ? '12px' : i === step ? '20px' : '6px',
-                  background: i <= step ? '#2563EB' : 'rgba(15,23,42,0.12)',
+                  background: i <= step ? '#10233F' : 'rgba(16,35,63,0.12)',
                 }}
               />
             ))}
@@ -423,7 +423,7 @@ export default function Questionnaire() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                   className="mb-6 border rounded-sm px-4 py-3 text-xs leading-relaxed"
-                  style={{ borderColor: 'rgba(37,99,235,0.2)', background: 'rgba(37,99,235,0.05)', color: '#2563EB' }}
+                  style={{ borderColor: 'rgba(16,35,63,0.2)', background: 'rgba(16,35,63,0.05)', color: '#10233F' }}
                 >
                   {section.milestone}
                 </motion.div>
@@ -470,7 +470,7 @@ export default function Questionnaire() {
                       onClick={handleSubmit}
                       disabled={submitting}
                       className="w-full text-white py-4 text-sm font-medium tracking-wide transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 rounded-sm"
-                      style={{ background: '#2563EB' }}
+                      style={{ background: '#10233F' }}
                     >
                       {submitting ? (
                         <>
@@ -491,7 +491,7 @@ export default function Questionnaire() {
                       onClick={goNext}
                       disabled={!canAdvance()}
                       className="w-full text-white py-4 text-sm font-medium tracking-wide transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 rounded-sm"
-                      style={{ background: '#2563EB' }}
+                      style={{ background: '#10233F' }}
                     >
                       Continue
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
@@ -503,7 +503,7 @@ export default function Questionnaire() {
                   {section.skippable && (
                     <button
                       onClick={skipSection}
-                      className="text-center text-xs text-tertiary hover:text-secondary transition-colors py-1 underline underline-offset-4"
+                      className="text-center text-xs text-secondary hover:text-secondary transition-colors py-1 underline underline-offset-4"
                     >
                       Skip this section
                     </button>
