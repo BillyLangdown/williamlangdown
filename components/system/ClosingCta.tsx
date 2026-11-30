@@ -15,6 +15,7 @@ export default function ClosingCta({
   bookingLocation,
   topic,
   callOption,
+  links,
 }: {
   heading: string
   children: React.ReactNode
@@ -26,6 +27,8 @@ export default function ClosingCta({
   topic?: string
   /** Offers the free call as a quieter second route beside a paid action. */
   callOption?: { note: string; location: BookingLocation }
+  /** Up to two quieter routes beside the button. */
+  links?: { label: string; href: string }[]
 }) {
   const buttonClass = `group ${cardButtonClass} ${cardButtonFilledClass} shrink-0 sm:w-auto sm:min-w-56`
   const arrow = <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
@@ -39,6 +42,15 @@ export default function ClosingCta({
               {heading}
             </h2>
             <p className="mt-3 max-w-2xl text-lead text-bone/85">{children}</p>
+            {links && (
+              <p className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
+                {links.map((link) => (
+                  <Link key={link.href} href={link.href} className={`inline-flex min-h-11 items-center text-support text-bone ${textLinkClass}`}>
+                    {link.label}
+                  </Link>
+                ))}
+              </p>
+            )}
             {callOption && (
               <div className="mt-4 max-w-2xl">
                 <p className="text-support text-bone/75">{callOption.note}</p>

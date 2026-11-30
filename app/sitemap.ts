@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/about`, lastModified: updated, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/blog`, lastModified: updated, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/contact`, lastModified: updated, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/privacy-policy`, lastModified: updated, changeFrequency: 'yearly', priority: 0.2 },
   ]
 
   const guideRoutes: MetadataRoute.Sitemap = guides.map((g) => ({

@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Arrow from '@/components/system/Arrow'
-import { cardButtonClass, cardButtonFilledClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
+import { MESSAGE_HREF } from '@/lib/booking'
+import { cardButtonClass, cardButtonFilledClass, textLinkClass } from '@/components/system/styles'
 import type { Recommendation } from '@/lib/article/settings'
 
 /* The few components an article may use beyond ordinary text. Most paragraphs
@@ -75,10 +77,17 @@ export function ServiceRecommendation({ heading, body, href, label }: Recommenda
         {heading}
       </h2>
       <p className="mt-2 text-body text-bone/85">{body}</p>
-      <Link href={href} className={`group mt-6 ${cardButtonClass} ${cardButtonFilledClass} sm:inline-flex sm:w-auto`}>
-        {label}
+      <BookingCta location="article_end" className={`group mt-6 ${cardButtonClass} ${cardButtonFilledClass} sm:inline-flex sm:w-auto`}>
         <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
-      </Link>
+      </BookingCta>
+      <p className="mt-3 flex flex-wrap gap-x-8 gap-y-1">
+        <Link href={href} className={`inline-flex min-h-11 items-center text-support text-bone ${textLinkClass}`}>
+          {label}
+        </Link>
+        <Link href={MESSAGE_HREF} className={`inline-flex min-h-11 items-center text-support text-bone ${textLinkClass}`}>
+          Send a message
+        </Link>
+      </p>
     </aside>
   )
 }

@@ -12,6 +12,7 @@ import { breadcrumbSchema, graph, personRef } from '@/lib/schema'
 import { OG_IMAGE, absoluteUrl } from '@/lib/site'
 import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import { IMPLEMENTATION_FROM, currentPrice, introOffers } from '@/lib/servicePricing'
+import { MESSAGE_HREF } from '@/lib/booking'
 import type { Metadata } from 'next'
 
 const title = 'Technology Consultancy & Automation Services | William Langdown'
@@ -69,7 +70,7 @@ export default function ServicesPage() {
         <HowIWork />
         <ClientProjects />
         <Faq />
-        <ClosingCta heading="Not sure what your business needs?" bookingLocation="services_closing">
+        <ClosingCta heading="Not sure what your business needs?" bookingLocation="services_closing" links={[{ label: 'Send a message', href: MESSAGE_HREF }]}>
           You don&rsquo;t need to become a technology expert to work out your next step. In a short, friendly
           conversation, you can tell me what&rsquo;s happening and what you&rsquo;d like to feel more in control of.
         </ClosingCta>

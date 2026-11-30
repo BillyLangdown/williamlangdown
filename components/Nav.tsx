@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import BookingCta from '@/components/booking/BookingCta'
+import { MESSAGE_HREF } from '@/lib/booking'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
@@ -227,17 +229,16 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
                     </a>
                     <p className="text-xs text-bone/50">Somerset-based, working UK-wide</p>
                   </div>
-                  <Link
-                    href="/contact"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex justify-center items-center gap-2 text-sm px-6 py-3.5 rounded-sm font-medium"
-                    style={{ background: '#F6F3EE', color: '#10233F' }}
-                  >
-                    Get in touch
-                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                      <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </Link>
+                  {/* Closing here covers a tap while already on the contact page. */}
+                  <div className="flex flex-col items-center gap-1" onClick={() => setOpen(false)}>
+                    <BookingCta
+                      location="mobile_menu"
+                      className="inline-flex w-full justify-center items-center gap-2 text-sm px-6 py-3.5 rounded-sm font-medium bg-bone text-navy"
+                    />
+                    <Link href={MESSAGE_HREF} className="inline-flex min-h-11 items-center text-sm text-bone underline decoration-terracotta underline-offset-4">
+                      Send a message
+                    </Link>
+                  </div>
                 </motion.div>
               </div>
             </motion.div>

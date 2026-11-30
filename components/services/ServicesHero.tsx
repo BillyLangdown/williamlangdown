@@ -1,5 +1,9 @@
 import Image from 'next/image'
-import { heroGutterClass, heroScrim } from '@/components/system/styles'
+import Link from 'next/link'
+import { cardButtonClass, cardButtonFilledClass, heroGutterClass, heroScrim, textLinkClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
+import Arrow from '@/components/system/Arrow'
+import { MESSAGE_HREF } from '@/lib/booking'
 
 /* A compact, static version of the homepage hero: the same inset frame and
    gutters, square corners, and a right aligned statement one gutter in from the
@@ -28,6 +32,14 @@ export default function ServicesHero() {
           <p className="ml-auto mt-4 max-w-md text-balance text-lead text-bone">
             Independent advice, business systems analysis and practical technology implementation.
           </p>
+          <div className="mt-6 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-8">
+            <BookingCta location="services_hero" className={`group ${cardButtonClass} ${cardButtonFilledClass} sm:w-auto sm:min-w-64`}>
+              <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+            </BookingCta>
+            <Link href={MESSAGE_HREF} className={`inline-flex min-h-11 items-center text-support text-bone ${textLinkClass}`}>
+              Send a message
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -319,7 +319,7 @@ a {
 /* ── reCAPTCHA ───────────────────────────────────────────────────────── */
 
 /* The floating badge covers the form on small screens. Google permits hiding it
-   when the reCAPTCHA notice is shown beside the form, as ContactForm does. */
+   when the form says it uses reCAPTCHA, as ContactForm does. */
 .grecaptcha-badge {
   visibility: hidden;
 }

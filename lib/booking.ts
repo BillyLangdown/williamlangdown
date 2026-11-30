@@ -9,6 +9,9 @@ export const CAL_URL = `https://cal.com/${CAL_LINK}`
 
 export const introCallLabel = 'Book a free 20-minute call'
 
+/** The written route offered beside a call button: the contact page, form open. */
+export const MESSAGE_HREF = '/contact#enquiry'
+
 /** Where a call button sits. Reported to analytics, and the only values the
     contact page accepts from a link. */
 export const BOOKING_LOCATIONS = [
@@ -24,6 +27,14 @@ export const BOOKING_LOCATIONS = [
   'about_hero',
   'about_closing',
   'contact_page',
+  'services_hero',
+  'capability_hero',
+  'consultation_hero',
+  'systems_review_hero',
+  'implementation_hero',
+  'case_study_closing',
+  'article_end',
+  'mobile_menu',
 ] as const
 
 export type BookingLocation = (typeof BOOKING_LOCATIONS)[number]

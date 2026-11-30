@@ -4,7 +4,9 @@ import Arrow from '@/components/system/Arrow'
 import CheckList from '@/components/system/CheckList'
 import PriceBlock from '@/components/system/PriceBlock'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
-import { heroGutterClass, primaryButtonClass } from '@/components/system/styles'
+import { heroGutterClass, primaryButtonClass, textLinkClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
+import type { BookingLocation } from '@/lib/booking'
 import { heroImages } from '@/components/commercial/heroImages'
 import type { CommercialService } from '@/lib/commercial/types'
 
@@ -12,6 +14,8 @@ import type { CommercialService } from '@/lib/commercial/types'
    warm off-white price panel. 60/40 from lg. */
 export default function ServiceHero({ service }: { service: CommercialService }) {
   const hero = heroImages[service.key]
+  // Services that offer the call at the foot offer it here too.
+  const callLocation = service.callOption?.location.replace('_closing', '_hero') as BookingLocation | undefined
   return (
     <section data-nav-theme="light" aria-labelledby="service-heading" className={`bg-bone ${heroGutterClass}`}>
       <div data-nav-theme="dark" className="relative flex flex-col justify-center overflow-hidden bg-navy-deep lg:min-h-[520px]">
@@ -56,6 +60,11 @@ export default function ServiceHero({ service }: { service: CommercialService })
                 {service.cta}
                 <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </Link>
+              {callLocation && (
+                <p className="mt-3 text-center">
+                  <BookingCta location={callLocation} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`} />
+                </p>
+              )}
             </div>
           </div>
         </div>

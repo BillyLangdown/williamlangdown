@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { GA_ID } from '@/lib/gtag'
-import { CHANGE_EVENT, applyConsent, currentConsent } from '@/lib/consent'
+import { CHANGE_EVENT, applyConsent, clearAdLeftovers, currentConsent } from '@/lib/consent'
 
 /** The page address with only campaign parameters kept: anything else typed
     into a link stays out of analytics. */
@@ -35,6 +35,7 @@ export default function GaPageTracker() {
       if (consent) applyConsent(consent)
       setAllowed(consent?.analytics === true)
     }
+    clearAdLeftovers()
     sync()
     window.addEventListener(CHANGE_EVENT, sync)
     return () => window.removeEventListener(CHANGE_EVENT, sync)

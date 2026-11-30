@@ -71,7 +71,12 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
 
         <RelatedPanels heading="Related capabilities" items={page.related} />
 
-        <ClosingCta heading={page.closing.heading} bookingLocation="capability_closing" topic={page.topic}>
+        <ClosingCta
+          heading={page.closing.heading}
+          bookingLocation="capability_closing"
+          topic={page.topic}
+          links={[{ label: 'Send a message', href: page.enquiryHref }]}
+        >
           {page.closing.body}
         </ClosingCta>
       </main>

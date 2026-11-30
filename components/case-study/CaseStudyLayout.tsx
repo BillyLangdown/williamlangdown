@@ -2,6 +2,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import ClosingCta from '@/components/system/ClosingCta'
+import { MESSAGE_HREF } from '@/lib/booking'
 import SectionHeading from '@/components/system/SectionHeading'
 import TextLink from '@/components/system/TextLink'
 import ProjectPreview from '@/components/case-study/ProjectPreview'
@@ -141,7 +142,7 @@ export default function CaseStudyLayout(study: CaseStudyShell) {
           </div>
         </section>
 
-        <ClosingCta heading="What does your business need to solve?" cta="Discuss your requirements" href="/contact">
+        <ClosingCta heading="What does your business need to solve?" bookingLocation="case_study_closing" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
           Tell me what you are trying to achieve and what is getting in the way, and I will say whether I can help.
         </ClosingCta>
       </main>

@@ -269,8 +269,8 @@ placeholder first, with the content hidden until script runs.
   sitemap. `noindex` is not access control.
 - **404** (`app/not-found.tsx`): heading, one line, primary button and one text link.
 - **Cookie consent** (`components/consent/`, `lib/consent.ts`): a bone strip at the foot,
-  not a modal. Accept and reject are identical buttons. Google tags load only after consent.
-  Ad personalisation is never granted. Reopened from the footer.
+  not a modal. Accept and reject are identical buttons. Analytics is the only optional category, and its tag loads only after consent. No advertising tags are used.
+  Every advertising permission stays denied. Reopened from the footer.
 - **Analytics**: use `gtagEvent`, which drops events without consent. The code sends only the
   first page view; GA4 Enhanced measurement must record history changes. Never pass form
   values to an event.

@@ -2,14 +2,16 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3'
 import { ChevronDown } from 'lucide-react'
 import { submitContactForm } from '@/app/actions/contact'
 import { toolkitSurfaceClass } from '@/components/home/toolkitSurface'
 import { primaryButtonClass, textLinkClass } from '@/components/system/styles'
 import { gtagEvent } from '@/lib/gtag'
+import { loadRecaptcha, recaptchaToken as getRecaptchaToken } from '@/lib/recaptcha'
 import { SERVICE_OPTIONS, enquiryAnalytics, isServiceValue, type EnquiryLink } from '@/lib/enquiry'
 import { LIMITS, validateEnquiry, type EnquiryErrors, type EnquiryFields } from '@/lib/enquiryValidation'
+
+const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ''
 
 const ORDER: (keyof EnquiryFields)[] = ['name', 'email', 'company', 'service', 'message']
 
@@ -61,7 +63,6 @@ function Field({
 }
 
 function Form({ link }: { link: EnquiryLink }) {
-  const { executeRecaptcha } = useGoogleReCaptcha()
   const empty: EnquiryFields = { name: '', email: '', company: '', service: link.service, message: '' }
   const [fields, setFields] = useState<EnquiryFields>(empty)
   const [errors, setErrors] = useState<EnquiryErrors>({})
@@ -96,15 +97,18 @@ function Form({ link }: { link: EnquiryLink }) {
       return
     }
 
-    if (!executeRecaptcha) {
-      setFailure('The spam check has not loaded yet. Please try again in a moment, or email hello@williamlangdown.com.')
-      return
-    }
-
     sending.current = true
     setStatus('submitting')
     try {
-      const recaptchaToken = await executeRecaptcha('contact_form')
+      let recaptchaToken: string
+      try {
+        recaptchaToken = await getRecaptchaToken(SITE_KEY, 'contact_form')
+      } catch {
+        setFailure('The spam check could not load. Please try again, or email hello@williamlangdown.com.')
+        sending.current = false
+        setStatus('idle')
+        return
+      }
       const result = await submitContactForm({ ...fields, topic: link.topic, source: link.source, recaptchaToken })
 
       if (result.success && isServiceValue(fields.service)) {
@@ -113,7 +117,6 @@ function Form({ link }: { link: EnquiryLink }) {
         const { enquiry_type, event, topic } = enquiryAnalytics(fields.service, link.topic, link.source)
         gtagEvent('generate_lead', { service: fields.service, enquiry_type, ...(topic && { topic }) })
         gtagEvent(event, { ...(topic && { topic }) })
-        gtagEvent('conversion', { send_to: 'AW-11171125987/ImpVCJzmqdccEOO1584p' })
         setStatus('success')
         return
       }
@@ -151,7 +154,7 @@ function Form({ link }: { link: EnquiryLink }) {
   const busy = status === 'submitting'
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate aria-labelledby="form-heading" aria-busy={busy}>
+    <form ref={formRef} onSubmit={submit} onFocus={() => void loadRecaptcha(SITE_KEY).catch(() => {})} noValidate aria-labelledby="form-heading" aria-busy={busy}>
       {/* The tab above already names the form on screen. */}
       <h2 id="form-heading" className="sr-only">
         Send a written enquiry
@@ -227,30 +230,19 @@ function Form({ link }: { link: EnquiryLink }) {
         </Link>{' '}
         explains how it is handled.
       </p>
-      {/* Required by reCAPTCHA. These are Google's policies. */}
+      {/* Stands in for the reCAPTCHA badge, which is hidden in globals.css. */}
       <p className="mt-4 text-caption text-secondary">
-        This form is protected by reCAPTCHA. Google&apos;s{' '}
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
-          Privacy Policy
-        </a>{' '}
-        and{' '}
-        <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
-          Terms of Service
-        </a>{' '}
-        apply.
+        This site is protected by reCAPTCHA, which loads when you start filling in this form.
       </p>
     </form>
   )
 }
 
 export default function ContactForm({ link }: { link: EnquiryLink }) {
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ''
   return (
-    <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-      <div className={`${toolkitSurfaceClass} p-6 md:p-8`}>
-        {/* Keyed so a new link into this page resets the preselection. */}
-        <Form key={`${link.service}|${link.topic}|${link.source}`} link={link} />
-      </div>
-    </GoogleReCaptchaProvider>
+    <div className={`${toolkitSurfaceClass} p-6 md:p-8`}>
+      {/* Keyed so a new link into this page resets the preselection. */}
+      <Form key={`${link.service}|${link.topic}|${link.source}`} link={link} />
+    </div>
   )
 }

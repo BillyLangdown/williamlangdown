@@ -2,6 +2,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import ArticlePreview from '@/components/articles/ArticlePreview'
 import ClosingCta from '@/components/system/ClosingCta'
+import { MESSAGE_HREF } from '@/lib/booking'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
 import { heroGutterClass } from '@/components/system/styles'
 import { getAllPosts } from '@/lib/articles'
@@ -56,7 +57,7 @@ export default async function BlogPage() {
           </div>
         </section>
 
-        <ClosingCta heading="Looking for help with your business technology?" cta="Explore services" href="/services">
+        <ClosingCta heading="Looking for help with your business technology?" bookingLocation="article_end" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
           Explore my consultancy services, from independent advice to hands-on implementation.
         </ClosingCta>
       </main>

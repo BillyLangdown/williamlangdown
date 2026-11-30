@@ -3,7 +3,8 @@ import Link from 'next/link'
 import Arrow from '@/components/system/Arrow'
 import { heroImages } from '@/components/capability/heroImages'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
-import { cardButtonClass, cardButtonFilledClass, heroGutterClass } from '@/components/system/styles'
+import { cardButtonClass, cardButtonFilledClass, heroGutterClass, textLinkClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
 import type { CapabilityContent } from '@/lib/capability/types'
 
 /* The Services hero's frame and height, with the statement and one action set
@@ -32,10 +33,14 @@ export default function CapabilityHero({ page }: { page: CapabilityContent }) {
                 {page.title}
               </h1>
               <p className="mt-4 text-lead text-bone">{page.intro}</p>
-              <Link href={page.enquiryHref} className={`group mt-6 ${cardButtonClass} ${cardButtonFilledClass} sm:inline-flex sm:w-auto sm:min-w-64`}>
-                {page.cta}
-                <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
-              </Link>
+              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+                <BookingCta location="capability_hero" topic={page.topic} className={`group w-full ${cardButtonClass} ${cardButtonFilledClass} sm:w-auto sm:min-w-64`}>
+                  <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                </BookingCta>
+                <Link href={page.enquiryHref} className={`inline-flex min-h-11 items-center text-support text-bone ${textLinkClass}`}>
+                  Send a message
+                </Link>
+              </div>
             </div>
           </div>
         </div>

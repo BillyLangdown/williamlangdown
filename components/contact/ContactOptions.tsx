@@ -21,7 +21,8 @@ export default function ContactOptions({ link }: { link: EnquiryLink }) {
   const [choice, setChoice] = useState<Choice>(initial)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
-  useEffect(() => setChoice(initial), [initial, link.from])
+  // A new link into this page resets the choice. An #enquiry address wins.
+  useEffect(() => setChoice(window.location.hash === '#enquiry' ? 'enquiry' : initial), [initial, link.from])
 
   useEffect(() => {
     const fromHash = () => {
@@ -30,7 +31,17 @@ export default function ContactOptions({ link }: { link: EnquiryLink }) {
     }
     fromHash()
     window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
+    // A link used while already on this page, such as the one in the phone menu,
+    // changes the address without a hashchange event.
+    const fromClick = (e: MouseEvent) => {
+      const href = (e.target as Element).closest?.('a')?.getAttribute('href')
+      if (href?.startsWith('/contact') && href.endsWith('#enquiry')) setChoice('enquiry')
+    }
+    document.addEventListener('click', fromClick, true)
+    return () => {
+      window.removeEventListener('hashchange', fromHash)
+      document.removeEventListener('click', fromClick, true)
+    }
   }, [])
 
   const onKeyDown = (e: React.KeyboardEvent) => {

@@ -117,6 +117,22 @@ export const systemsReview: CommercialService = {
       q: 'Can I implement the recommendations myself?',
       a: 'Yes. You can carry them out yourself, give them to another provider or ask me to do the work.',
     },
+    {
+      q: 'How do I pay for a systems review?',
+      a: '50% before it starts and 50% when you receive the report.',
+    },
+    {
+      q: 'How long does a review take?',
+      a: 'Usually within 10 working days of receiving what I need. We’ll confirm timing first.',
+    },
+    {
+      q: 'How much of my time will you need?',
+      a: 'It depends on the work. I’ll tell you what’s needed before we start.',
+    },
+    {
+      q: 'Will it disrupt my business?',
+      a: 'We plan any changes around your working day and discuss likely disruption beforehand.',
+    },
   ],
   callOption: {
     location: 'systems_review_closing',

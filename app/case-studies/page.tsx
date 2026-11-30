@@ -2,6 +2,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import ClosingCta from '@/components/system/ClosingCta'
+import { MESSAGE_HREF } from '@/lib/booking'
 import ProjectPreview from '@/components/case-study/ProjectPreview'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
 import { heroGutterClass, innerSectionClass } from '@/components/system/styles'
@@ -61,7 +62,7 @@ export default function CaseStudiesPage() {
           </ul>
         </section>
 
-        <ClosingCta heading="What does your business need to solve?" cta="Discuss your requirements" href="/contact">
+        <ClosingCta heading="What does your business need to solve?" bookingLocation="case_study_closing" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
           Tell me what you are trying to achieve and what is getting in the way, and I will say whether I can help.
         </ClosingCta>
       </main>

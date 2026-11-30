@@ -105,6 +105,22 @@ export const implementation: CommercialService = {
       q: 'Can you work with our existing IT provider?',
       a: 'Yes, where the project calls for it and the necessary access and information are available. Responsibilities are agreed as part of the scope.',
     },
+    {
+      q: 'How do I pay for implementation?',
+      a: '50% before work starts and 50% on delivery.',
+    },
+    {
+      q: 'How long does implementation take?',
+      a: 'It depends on the project. We agree timing before work starts.',
+    },
+    {
+      q: 'How much of my time will you need?',
+      a: 'It depends on the work. I’ll tell you what’s needed before we start.',
+    },
+    {
+      q: 'Will it disrupt my business?',
+      a: 'We plan any changes around your working day and discuss likely disruption beforehand.',
+    },
   ],
   callOption: {
     location: 'implementation_closing',

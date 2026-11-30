@@ -63,6 +63,18 @@ export const consultation: CommercialService = {
       a: 'Where there is a good basis for it. Recommendations are independent and based on your requirements rather than promoting a particular provider.',
     },
     { q: 'Am I required to commission further work?', a: 'No. There is no obligation to buy another service.' },
+    {
+      q: 'How do I pay for a consultation?',
+      a: 'You pay in full before the meeting.',
+    },
+    {
+      q: 'When will I get my consultation plan?',
+      a: 'Usually within 5 working days of our meeting.',
+    },
+    {
+      q: 'How much of my time will you need?',
+      a: 'It depends on the work. I’ll tell you what’s needed before we start.',
+    },
   ],
   callOption: {
     location: 'consultation_closing',
