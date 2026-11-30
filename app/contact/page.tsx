@@ -49,7 +49,7 @@ export default async function ContactPage({ searchParams }: Props) {
               Let&rsquo;s discuss your business
             </h1>
             <p className="mb-8 mt-3 text-lead text-secondary">
-              Book a free 15-minute call or send me a message, whichever is easier.
+              Book a free 20-minute call or send me a message, whichever is easier.
             </p>
 
             <ContactOptions link={link} />

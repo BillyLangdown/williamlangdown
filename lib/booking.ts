@@ -1,4 +1,4 @@
-// The free 15-minute introductory call: the one place its destination and wording
+// The free 20-minute introductory call: the one place its destination and wording
 // are set. Notes are in docs/booking-setup.md.
 
 /** The Cal.com event, as the part of its address after cal.com/. */
@@ -7,7 +7,7 @@ export const CAL_LINK = 'william-langdown-ixwk7o/15min'
 /** The same event on Cal.com, offered if the calendar cannot load here. */
 export const CAL_URL = `https://cal.com/${CAL_LINK}`
 
-export const introCallLabel = 'Book a free 15-minute call'
+export const introCallLabel = 'Book a free 20-minute call'
 
 /** Where a call button sits. Reported to analytics, and the only values the
     contact page accepts from a link. */

@@ -32,7 +32,7 @@ const services: Service[] = [
     name: 'Technology consultation',
     situation: 'Need a second opinion or help making a technology decision?',
     pricing: offerDisplay(introOffers.consultation),
-    deliverables: ['One-hour consultation', 'Independent research', 'Written action plan'],
+    deliverables: ['One-hour consultation meeting', 'One hour to research and write your plan', 'Clear next steps you can act on'],
     cta: 'Explore consultation',
     href: COMMERCIAL_SERVICES.consultation.href,
   },

@@ -42,7 +42,7 @@ const items: Item[] = [
     tag: 'Audit / Digital',
     note: 'An audit and redesign of a tablecloth maker’s online store.',
     results: [
-      { value: '+75%', label: 'Enquiries' },
+      { value: '+75%', label: 'Conversion rate' },
       { value: '-21%', label: 'Bounce rate' },
     ],
     media: { src: '/images/tctgc-mockup.jpg', caption: 'gardentablecloth.co.uk' },

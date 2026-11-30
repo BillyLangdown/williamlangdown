@@ -135,7 +135,7 @@ export const aiImplementation: CapabilityContent = {
       link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
     },
   ],
-  articles: [ARTICLES.agentic, ARTICLES.construction],
+  articles: [ARTICLES.agentic, ARTICLES.cost],
   related: [RELATED.workflow, RELATED.integrations],
   closing: {
     heading: 'Thinking about AI for a specific task?',

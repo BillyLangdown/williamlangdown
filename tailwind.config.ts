@@ -18,6 +18,7 @@ const config: Config = {
       fontSize: {
         hero: ['clamp(1.95rem, 2.9vw, 3.4rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
         'home-hero': ['clamp(2.375rem, 3.55vw, 4.25rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'home-hero-wide': ['clamp(2.75rem, 4.5vw, 5.75rem)', { lineHeight: '1.04', letterSpacing: '-0.03em' }],
         page: ['clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
         section: ['clamp(1.875rem, 1.25rem + 1.95vw, 2.75rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
         title: ['clamp(1.375rem, 1.2rem + 0.4vw, 1.5rem)', { lineHeight: '1.22', letterSpacing: '-0.01em' }],

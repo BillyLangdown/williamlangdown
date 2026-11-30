@@ -75,6 +75,13 @@ All patterns: headings are left aligned to the section edge. Functional patterns
   Heading and lead left, one button right, bottoms aligned.
 - **Responsive:** button moves under the text below 768.
 
+### Homepage hero from 1024
+**Added 2026-11-30, pending approval.** `Hero.tsx`: statement bottom right with the actions
+under it, right aligned, no supporting line. The primary button
+is `terracotta-deep` with bone text (5.9:1), inverting to bone on hover. The image is 90% of
+the height under the header, with bone below. Below 1024 the earlier hero layout is
+unchanged. From 768 up the image stays in the hero and the introduction sits on bone.
+
 ## Inner page patterns
 
 **Added 2026-11-27, pending approval.** All use the hero-aligned frame.

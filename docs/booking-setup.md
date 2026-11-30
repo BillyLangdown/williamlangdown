@@ -1,4 +1,4 @@
-# Free 15-minute call: booking
+# Free 20-minute call: booking
 
 ## How it works
 

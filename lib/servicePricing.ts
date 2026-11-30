@@ -17,8 +17,8 @@ export interface IntroOffer {
 }
 
 export const introOffers = {
-  consultation: { active: true, introductoryPrice: 99, standardPrice: 150, bookingAllocation: 5 },
-  systemsReview: { active: true, introductoryPrice: 395, standardPrice: 559, bookingAllocation: 5 },
+  consultation: { active: false, introductoryPrice: 99, standardPrice: 150, bookingAllocation: 5 },
+  systemsReview: { active: false, introductoryPrice: 395, standardPrice: 559, bookingAllocation: 5 },
 } satisfies Record<string, IntroOffer>
 
 export const IMPLEMENTATION_FROM = 1500

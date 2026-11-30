@@ -24,8 +24,8 @@ export default function BookingCalendar({ from }: { from?: BookingLocation }) {
       ) : (
         <div className="flex flex-col items-center px-3 py-8 text-center">
           <p className="mb-6 max-w-md text-body text-secondary">
-            Tell me what&rsquo;s going on and we&rsquo;ll see whether I&rsquo;m the right person to help. No obligation to
-            pay for anything.
+            A chance to tell me what&rsquo;s going on, get to know each other and see whether I&rsquo;m the right person to
+            help. There&rsquo;s no expectation that you go on to pay for anything.
           </p>
           <button type="button" onClick={() => setPressed(true)} className={primaryButtonClass}>
             Show available times

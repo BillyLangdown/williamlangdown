@@ -60,7 +60,8 @@ headings. Plus Jakarta Sans (`font-sans`) for everything functional.
 | Token | Size (mobile to desktop) | Line height | Tracking | Use |
 |---|---|---|---|---|
 | `text-hero` | clamp(1.95rem, 2.9vw, 3.4rem) | 1.1 | -0.025em | Services hero statement |
-| `text-home-hero` | clamp(2.375rem, 3.55vw, 4.25rem) | 1.08 | -0.025em | Desktop homepage hero statement only (added 2026-11-29) |
+| `text-home-hero` | clamp(2.375rem, 3.55vw, 4.25rem) | 1.08 | -0.025em | Homepage hero statement, 768 to 1023 (added 2026-11-29) |
+| `text-home-hero-wide` | clamp(2.75rem, 4.5vw, 5.75rem) | 1.04 | -0.03em | Homepage hero statement from 1024 (added 2026-11-30, pending approval) |
 | `text-page` | 36 to 56px | 1.1 | -0.025em | Page headings (H1), and at most two lead statements on the homepage |
 | `text-section` | 30 to 44px | 1.12 | -0.02em | Section headings (H2) |
 | `text-title` | 22 to 24px | 1.22 | -0.01em | Fraunces subheadings in brand sections: articles |

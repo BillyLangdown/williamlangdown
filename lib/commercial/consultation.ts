@@ -11,7 +11,7 @@ export const consultation: CommercialService = {
   cta: 'Enquire about a consultation',
   enquiryHref: '/contact?service=technology-consultation',
   pricing: offerDisplay(introOffers.consultation),
-  deliverables: ['One-hour consultation', 'Independent follow-up research', 'Written action plan'],
+  deliverables: ['One-hour consultation meeting', 'One hour to research and write your plan', 'Clear next steps you can act on'],
   engagement: ['An advisory engagement.', 'Sending an enquiry does not book a time or take payment.'],
   sections: [
     {
@@ -49,7 +49,7 @@ export const consultation: CommercialService = {
   ],
   faqs: [
     {
-      q: 'How is this different from the free 15-minute call?',
+      q: 'How is this different from the free 20-minute call?',
       a: 'The free call is a short conversation to understand your situation and see whether I’m a good fit. The consultation gives your questions a full hour, then independent research and a written action plan. You don’t need to have the call before arranging a consultation.',
     },
     { q: 'Do I need technical knowledge?', a: 'No. Describe the question or problem in your own words. Part of my role is helping you understand the options.' },

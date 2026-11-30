@@ -22,7 +22,6 @@ export interface ArticleSettings {
 const SPREADSHEETS = 'when-should-a-business-replace-spreadsheets-with-custom-software'
 const COST = 'how-much-does-business-workflow-automation-cost-uk'
 const AGENTIC = 'agentic-ai-and-the-small-business-admin-problem'
-const CONSTRUCTION = 'how-ai-is-changing-the-construction-industry-and-why-small-builders-should-pay-attention'
 const MOBILE = 'mobile-first-isn-t-always-right-here-s-how-to-actually-think-about-screen-size'
 const FIVE = 'the-first-5-things-i-check-when-looking-at-a-website'
 const TRUST = 'the-trust-signals-that-actually-matter-on-a-product-page'
@@ -60,23 +59,12 @@ export const ARTICLE_SETTINGS: Record<string, ArticleSettings> = {
   [AGENTIC]: {
     metaTitle: 'Agentic AI and Operational Admin | William Langdown',
     metaDescription: 'How agentic AI differs from the chatbots you have tried, why it matters now, and what it looks like when AI takes actions, not just answers.',
-    related: [CONSTRUCTION, COST],
+    related: [COST, SPREADSHEETS],
     recommendation: {
       heading: 'Thinking about AI for your own admin?',
       body: 'I look at the task first, including whether conventional automation would be more reliable than AI.',
       href: '/services/ai-implementation',
       label: 'Practical AI implementation',
-    },
-  },
-  [CONSTRUCTION]: {
-    metaTitle: 'How AI Is Changing Construction Firms | William Langdown',
-    metaDescription: 'How AI is changing UK construction and trades, from instant enquiry replies to automated quotes and follow-ups, and where it really helps.',
-    related: [AGENTIC, COST],
-    recommendation: {
-      heading: 'Is the admin taking up your evenings?',
-      body: 'Enquiry handling, follow-ups and reminders are often good places to look at automation.',
-      href: '/services/workflow-automation',
-      label: 'Workflow automation for businesses',
     },
   },
   [MOBILE]: {

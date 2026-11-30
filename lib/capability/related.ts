@@ -30,7 +30,6 @@ export const ARTICLES = {
   cost: 'how-much-does-business-workflow-automation-cost-uk',
   spreadsheets: 'when-should-a-business-replace-spreadsheets-with-custom-software',
   agentic: 'agentic-ai-and-the-small-business-admin-problem',
-  construction: 'how-ai-is-changing-the-construction-industry-and-why-small-builders-should-pay-attention',
   fiveThings: 'the-first-5-things-i-check-when-looking-at-a-website',
   trust: 'the-trust-signals-that-actually-matter-on-a-product-page',
   mobile: 'mobile-first-isn-t-always-right-here-s-how-to-actually-think-about-screen-size',

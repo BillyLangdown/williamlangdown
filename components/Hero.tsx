@@ -71,8 +71,8 @@ function HeroName({ mobile = false }: { mobile?: boolean }) {
         fontSize: mobile
           ? 'min(calc((100svh - 32px) / 6.4), 40vw)'
           : // The larger of: sized from the width, or filling the image height
-            // ("LANGDOWN" is about 6em long). On wide screens it runs on below
-            // the first screen, down the continuous image.
+            // ("LANGDOWN" is about 6em long). Where it is longer than the image
+            // it is cut off at the foot.
             'max(calc((100vw - var(--hero-inset) * 2 - 2rem) / 7.1), calc((100svh - var(--hero-header) - var(--hero-inset) - var(--gutter) * 2) / 6))',
         writingMode: 'vertical-rl' as const,
         textOrientation: 'sideways' as const,
@@ -101,7 +101,8 @@ function HeroName({ mobile = false }: { mobile?: boolean }) {
 
 const SUPPORTING = 'Independent advice and practical solutions for the way your business works.'
 
-/* Desktop. The free call as a bone button, with Services as a quiet text link beside it:
+/* Tablet and desktop. The free call as a button (bone, terracotta from lg), with
+   Services as a quiet text link beside it:
    sans label, fine underline that draws in on hover. DOM order puts the call
    first. */
 function HeroActions({ className = '' }: { className?: string }) {
@@ -109,7 +110,7 @@ function HeroActions({ className = '' }: { className?: string }) {
     <div className={`flex ${className}`}>
       <BookingCta
         location="home_hero"
-        className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-control bg-bone px-5 py-3 text-center text-[15px] font-semibold text-navy transition-colors hover:bg-bone-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone lg:px-6"
+        className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-control bg-bone px-5 py-3 text-center text-[15px] font-semibold text-navy transition-colors hover:bg-bone-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone lg:bg-terracotta-deep lg:px-6 lg:text-bone lg:hover:bg-bone lg:hover:text-navy"
       >
         <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
       </BookingCta>
@@ -148,9 +149,10 @@ function MobileHeroActions() {
   )
 }
 
-/* Desktop: bottom right, on two lines of similar length. Lifts
-   away and fades with the scroll, like the name, so both are gone before
-   the snap to the next section. */
+/* Bottom right: the statement on two lines of similar length, then the actions.
+   Below lg a supporting line sits between them. Lifts away and fades with the
+   scroll, like the name, so both are gone before the snap to the next
+   section. */
 function ValueStatement() {
   const reduceMotion = useReducedMotion()
   const { scrollY } = useScroll()
@@ -161,7 +163,10 @@ function ValueStatement() {
   )
 
   return (
-    <motion.div style={{ y, opacity, willChange: 'transform' }} className="ml-auto flex flex-col items-end">
+    <motion.div
+      style={{ y, opacity, willChange: 'transform' }}
+      className="ml-auto flex flex-col items-end"
+    >
       <p
         aria-hidden="true"
         className="
@@ -169,12 +174,13 @@ function ValueStatement() {
           font-display
           text-home-hero
           text-white
+          lg:text-home-hero-wide
         "
       >
         <span className="block whitespace-nowrap">Helping businesses make</span>
         <span className="block whitespace-nowrap">better use of technology.</span>
       </p>
-      <p className="mt-5 whitespace-nowrap text-right text-body text-bone/90 lg:text-lead">{SUPPORTING}</p>
+      <p className="mt-5 whitespace-nowrap text-right text-body text-bone/90 lg:hidden">{SUPPORTING}</p>
       <HeroActions className="mt-6 items-center justify-end gap-8 lg:mt-8" />
     </motion.div>
   )
@@ -289,21 +295,17 @@ function MobileHero() {
 
 function DesktopHero() {
   return (
-    <section
-      data-nav-theme="dark"
-      className="
-        relative
-        bg-bone
-      "
-    >
-      {/* Shared sticky image */}
-      <div
+    <>
+      {/* The image belongs to this section only. From lg it is 10% shorter than
+          the space under the header, leaving bone below it. */}
+      <section
+        data-nav-theme="dark"
         className="
-          sticky
-          top-0
-          h-[100svh]
+          relative
+          h-[calc(100svh_-_var(--hero-header)_-_var(--hero-inset))]
           w-full
           overflow-hidden
+          lg:h-[calc((100svh_-_var(--hero-header))*0.9)]
         "
       >
         <div className="absolute inset-0">
@@ -318,47 +320,32 @@ function DesktopHero() {
           className="absolute inset-0"
           style={{ background: SCRIM }}
         />
-      </div>
 
-      {/* Content over shared image */}
-      <div className="relative z-10 -mt-[100svh]">
-        {/* FRAME 1 */}
+        {/* Proposition */}
         <div
           className="
-            relative
-            h-[calc(100svh_-_var(--hero-header)_-_var(--hero-inset))]
-            w-full
+            absolute
+            bottom-[calc(clamp(2rem,6svh,4rem)_+_3rem)]
+            right-gutter
+            z-20
+            lg:bottom-[clamp(3rem,8svh,6rem)]
           "
         >
-          {/* Proposition */}
-          <div
-            className="
-              absolute
-              bottom-[calc(clamp(2rem,6svh,4rem)_+_3rem)]
-              right-gutter
-              z-20
-            "
-          >
-            <ValueStatement />
-          </div>
-
-          <HeroName />
+          <ValueStatement />
         </div>
 
-        {/* FRAME 2 */}
-        <div className="relative flex min-h-[100svh] w-full items-center py-section [scroll-snap-align:start]">
-          {/* Extra shade so small text stays readable over the image. It fades
-              in, so there is no edge where this screen begins. */}
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(180deg, rgba(10,24,48,0) 0, rgba(10,24,48,0.62) 9rem)' }}
-          />
-          <ScrollReveal className="relative w-full">
-            <GrowthIntro />
-          </ScrollReveal>
-        </div>
-      </div>
-    </section>
+        <HeroName />
+      </section>
+
+      {/* The introduction, on bone. */}
+      <section
+        data-nav-theme="light"
+        className="relative flex min-h-[100svh] w-full items-center bg-bone py-section [scroll-snap-align:start]"
+      >
+        <ScrollReveal className="relative w-full">
+          <GrowthIntro />
+        </ScrollReveal>
+      </section>
+    </>
   )
 }

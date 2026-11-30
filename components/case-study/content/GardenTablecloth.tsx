@@ -61,7 +61,7 @@ export default function GardenTablecloth({ study }: StudyProps) {
             <h3 className="text-label font-semibold text-bone">Reported after the redesign</h3>
             <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
               {[
-                { value: '+75%', label: 'Enquiries' },
+                { value: '+75%', label: 'Conversion rate' },
                 { value: '-21%', label: 'Bounce rate' },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col-reverse">

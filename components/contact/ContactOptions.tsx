@@ -9,7 +9,7 @@ import type { EnquiryLink } from '@/lib/enquiry'
 type Choice = 'book' | 'enquiry'
 
 const options = [
-  { id: 'book', Icon: CalendarDays, title: 'Book a call', detail: 'Free, 15 minutes' },
+  { id: 'book', Icon: CalendarDays, title: 'Book a call', detail: 'Free, 20 minutes' },
   { id: 'enquiry', Icon: PenLine, title: 'Send a message', detail: 'Reply within one business day' },
 ] as const
 
