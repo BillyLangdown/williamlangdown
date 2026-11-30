@@ -68,8 +68,7 @@ html {
     padding-bottom: 3.5rem;
   }
 
-  .screen:not(.screen-plain)::before,
-  .mobile-rule::before {
+  .screen:not(.screen-plain)::before {
     content: '';
     display: block;
     height: 3px;
@@ -77,18 +76,6 @@ html {
     background:
       linear-gradient(#c1613d, #c1613d) left / 4rem 3px no-repeat,
       linear-gradient(rgba(16, 35, 63, 0.2), rgba(16, 35, 63, 0.2)) left / 100% 1px no-repeat;
-  }
-}
-
-@media (max-width: 767.98px) {
-  /* The same rule inside a section. The section's own side padding is 16px, so
-     4px more lines it up with the rules between sections. */
-  .mobile-rule {
-    margin-top: 2rem;
-  }
-
-  .mobile-rule::before {
-    margin: 0 4px 3.5rem;
   }
 }
 

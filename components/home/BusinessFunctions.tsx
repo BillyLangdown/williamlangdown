@@ -11,8 +11,8 @@ const functions = [
 ]
 
 /* Structured content set straight into the page, deliberately not a card, and
-   informational only: no links, so no hover or pointer treatment. A rule
-   separates each row. There is no column gap, so in two columns the two halves
+   informational only: no links, so no hover or pointer treatment. From 560 a
+   rule separates each row; on phones spacing alone does. There is no column gap, so in two columns the two halves
    of each rule meet, and the outer edges line up with the section heading. In
    two columns each pair shares its heading and description lines through
    subgrid, so both stay top aligned when one heading wraps. The icon tile has
@@ -23,7 +23,7 @@ export default function BusinessFunctions() {
       {functions.map(({ Icon, name, body }) => (
         <li
           key={name}
-          className="grid content-start border-t border-ink/10 py-6 first:border-t-0 first:pt-0 last:pb-0 min-[560px]:row-span-2 min-[560px]:grid-rows-subgrid min-[560px]:odd:pr-3 min-[560px]:even:pl-3 min-[560px]:[&:nth-child(2)]:border-t-0 min-[560px]:[&:nth-child(2)]:pt-0 min-[560px]:[&:nth-last-child(2)]:pb-0"
+          className="grid content-start border-ink/10 py-3 min-[560px]:border-t min-[560px]:py-6 first:border-t-0 first:pt-0 last:pb-0 min-[560px]:row-span-2 min-[560px]:grid-rows-subgrid min-[560px]:odd:pr-3 min-[560px]:even:pl-3 min-[560px]:[&:nth-child(2)]:border-t-0 min-[560px]:[&:nth-child(2)]:pt-0 min-[560px]:[&:nth-last-child(2)]:pb-0"
         >
           <FeatureHeading Icon={Icon}>{name}</FeatureHeading>
           <p className="mt-2 text-sm leading-normal text-secondary">{body}</p>

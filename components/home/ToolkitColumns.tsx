@@ -46,7 +46,13 @@ export default function ToolkitColumns({ left, right }: { left: React.ReactNode;
       <div aria-hidden="true" className="relative hidden self-stretch bg-ink/15 lg:block">
         <motion.span style={{ top: markTop }} className="absolute -left-px h-16 w-[3px] bg-terracotta" />
       </div>
-      <motion.div style={{ y: rightY }} className="mobile-rule min-w-0 lg:mt-[clamp(2rem,calc(100svh_-_832px),8rem)]">
+      {/* Stacked below lg, the calculator gets its own full-width band so it
+          does not read as one more row of the list above. The negative margins
+          cancel the section's side and bottom padding. */}
+      <motion.div
+        style={{ y: rightY }}
+        className="min-w-0 max-lg:-mx-4 max-lg:mt-6 max-lg:bg-bone-deep max-lg:px-4 max-lg:py-12 max-md:-mb-14 md:max-lg:-mx-6 md:max-lg:-mb-[52px] md:max-lg:px-6 lg:mt-[clamp(2rem,calc(100svh_-_832px),8rem)]"
+      >
         {right}
       </motion.div>
     </div>

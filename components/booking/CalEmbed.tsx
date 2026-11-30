@@ -87,7 +87,7 @@ export default function CalEmbed({ from }: { from?: BookingLocation }) {
         <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className={`inline-block py-2 text-ink ${textLinkClass}`}>
           Open the calendar on Cal.com
         </a>{' '}
-        or send a written enquiry below.
+        or choose &ldquo;Send a message&rdquo; above.
       </p>
     </>
   )

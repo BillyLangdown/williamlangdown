@@ -1,10 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "williamlangdown",
-  "main": ".open-next/worker.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Videos pass through worker/index.js, which adds byte range support.
+    "run_worker_first": ["/videos/*", "/business-card.html"],
+    // OpenNext requires this alongside run_worker_first.
+    "html_handling": "none"
+  },
   "kv_namespaces": [
     { "binding": "NEXT_INC_CACHE_KV", "id": "b1940562ccf3405e84045dfad5f4c635" }
   ],

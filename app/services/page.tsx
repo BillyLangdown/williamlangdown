@@ -5,6 +5,7 @@ import CommercialServices from '@/components/home/CommercialServices'
 import ServicesHero from '@/components/services/ServicesHero'
 import ExpertiseList, { expertise } from '@/components/services/ExpertiseList'
 import HowIWork from '@/components/services/HowIWork'
+import ClientProjects from '@/components/services/ClientProjects'
 import Faq from '@/components/services/Faq'
 import ClosingCta from '@/components/system/ClosingCta'
 import { breadcrumbSchema, graph, personRef } from '@/lib/schema'
@@ -66,6 +67,7 @@ export default function ServicesPage() {
         <CommercialServices />
         <ExpertiseList />
         <HowIWork />
+        <ClientProjects />
         <Faq />
         <ClosingCta heading="Not sure what your business needs?" bookingLocation="services_closing">
           You don&rsquo;t need to become a technology expert to work out your next step. In a short, friendly

@@ -86,7 +86,7 @@ const jsonLd = {
       ],
       knowsAbout: ['Workflow Automation', 'Software Integration', 'Software Development', 'Applied AI', 'Web Development', 'UX', 'Conversion Optimisation', 'Branding'],
       sameAs: [
-        // TODO: add Google Business Profile URL once claimed/confirmed
+        'https://maps.app.goo.gl/VZHrkX1MiGsbeMy17', // Google Business Profile
         // TODO: add LinkedIn profile URL
       ],
       // aggregateRating intentionally omitted: no genuine aggregate review
@@ -118,7 +118,8 @@ export default function HomePage() {
         <Hero />
         <div className="screen"><IntroVideo /></div>
         <div className="screen"><BusinessToolkit /></div>
-        <div className="screen"><CommercialServices /></div>
+        {/* Plain: on phones the calculator's band above already separates it. */}
+        <div className="screen screen-plain"><CommercialServices /></div>
 
         {/* Everything from here down is the established homepage. */}
 

@@ -13,7 +13,8 @@ const areas = [
 
 /* Personal introduction and the areas I help with. Mounted by Hero.tsx: on
    bone on mobile, over the pinned hero image from md up. On phones the
-   order is portrait, heading, biography, cards. From md the portrait moves
+   order is portrait, heading, biography, cards, with the portrait on the left
+   and the About link on the right. From md the portrait moves
    into its own column; the two flexible rows keep the heading and cards
    together and centred against it. */
 export default function GrowthIntro() {
@@ -25,8 +26,8 @@ export default function GrowthIntro() {
         </h2>
 
         <figure className="contents md:flex md:flex-col md:col-span-4 md:col-start-1 md:row-span-4 md:row-start-1 md:mt-0 md:self-center">
-          {/* The arched crop first used in the hero. */}
-          <div className="relative order-1 md:order-none mx-auto aspect-[5/6] w-[62%] max-w-[15rem] shrink-0 overflow-hidden rounded-b-surface rounded-t-full bg-bone md:w-full md:max-w-none">
+          {/* The arched crop first used in the hero. Left aligned on phones. */}
+          <div className="relative order-1 md:order-none aspect-[5/6] w-[62%] max-w-[15rem] shrink-0 overflow-hidden rounded-b-surface rounded-t-full bg-bone md:w-full md:max-w-none">
             <Image
               src="/images/portrait.jpg"
               alt="William Langdown"
@@ -40,9 +41,11 @@ export default function GrowthIntro() {
               I&rsquo;m an independent technology consultant based in Somerset. I work with businesses across the UK,
               helping them work through technical problems and find solutions that make sense for the way they operate.
             </p>
-            <TextLink href="/about" className="mt-2 text-ink md:text-bone">
-              More about me
-            </TextLink>
+            <div className="mt-2 flex justify-end md:justify-start">
+              <TextLink href="/about" className="text-ink md:text-bone">
+                More about me
+              </TextLink>
+            </div>
           </figcaption>
         </figure>
 

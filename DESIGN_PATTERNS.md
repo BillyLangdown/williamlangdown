@@ -13,7 +13,8 @@ All patterns: headings are left aligned to the section edge. Functional patterns
   and `AboutSection.tsx` (wide, on navy: image 5, one empty, text 5, vertically centred,
   inset by the gutter top and bottom).
 - **Responsive:** tablet 4 + 8 (intro) and 5 + 7 (about), no empty column. Mobile stacks.
-  Intro order is heading, portrait, text, cards. About order is portrait, text.
+  Intro order is portrait, heading, text, cards. On mobile the portrait
+  is left aligned and the About link, under the text, is right aligned. About order is portrait, text.
 
 ## 2. Wide inset media
 - **Note:** not approved for the project showcase (see pattern 6).
@@ -37,7 +38,8 @@ All patterns: headings are left aligned to the section edge. Functional patterns
   `components/home/toolkitSurface.ts`. 60/40, 24px gap, calculator starting 32px lower from
   1024, both at their natural heights. Functions use `FeatureHeading.tsx` (34px tinted icon
   tile beside a 16px Jakarta heading).
-- **Responsive:** stacks below 1024.
+- **Responsive:** stacks below 1024, where the calculator sits on a full-width `bone-deep`
+  band and, on phones, the function rows have no dividers (2026-11-30).
 - **Do not:** use serif headings or give each function its own card.
 
 ## 5. Commercial service cards (functional)
@@ -105,6 +107,13 @@ extra frame. About 500px on desktop and allowed to grow. `priority` image with a
 a failed send. Service options, `?service=` mapping and the analytics allow list live in
 `lib/enquiry.ts`; client and server share `lib/enquiryValidation.ts`. No personal
 information goes to analytics.
+
+### Contact choice
+**Added 2026-11-30, pending approval.** `components/contact/ContactOptions.tsx`: two equal
+tabs (selected is navy) over one panel, either the booking calendar or the enquiry form, in
+a centred 768px column with email and phone beneath. Both panels stay mounted. Call links
+(`from`) open the calendar; service and topic links open the form. The form marks only
+optional fields.
 
 ### FAQ
 `components/system/Faq.tsx`: native disclosures. Default is open on bone (Services).

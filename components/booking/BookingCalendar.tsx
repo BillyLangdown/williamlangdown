@@ -23,6 +23,10 @@ export default function BookingCalendar({ from }: { from?: BookingLocation }) {
         <CalEmbed from={from} />
       ) : (
         <div className="flex flex-col items-center px-3 py-8 text-center">
+          <p className="mb-6 max-w-md text-body text-secondary">
+            Tell me what&rsquo;s going on and we&rsquo;ll see whether I&rsquo;m the right person to help. No obligation to
+            pay for anything.
+          </p>
           <button type="button" onClick={() => setPressed(true)} className={primaryButtonClass}>
             Show available times
           </button>

@@ -18,6 +18,10 @@ For local preview put the same two in `.dev.vars` (gitignored).
 Not needed: Production on Vercel has no Sanity tokens or portfolio passcode, and no code reads `GOOGLE_*`.
 `SITE_ENV`: set to anything but `production` at build time to make a staging build noindex.
 
+## Video
+`worker/index.js` is the Worker's entry point. It wraps the OpenNext app and answers byte range
+requests for `/videos/*`, which static assets alone ignore (Safari needs them).
+
 ## Caching
 KV holds the page cache and a memory queue rebuilds pages after their `revalidate` window. There is no
 D1 tag cache, so `revalidatePath` does nothing. Its only callers are in the retired Starter portfolio manager.

@@ -38,7 +38,7 @@ function Field({
   return (
     <div className={className}>
       <label htmlFor={id} className="block text-support font-semibold text-ink">
-        {label} <span className="font-normal text-secondary">{optional ? '(optional)' : '(required)'}</span>
+        {label} {optional && <span className="font-normal text-secondary">(optional)</span>}
       </label>
       {hint && (
         <p id={`${id}-hint`} className="mt-1 text-meta text-secondary">
@@ -152,10 +152,11 @@ function Form({ link }: { link: EnquiryLink }) {
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate aria-labelledby="form-heading" aria-busy={busy}>
-      <h2 id="form-heading" className="font-sans text-panel-title font-semibold text-ink">
+      {/* The tab above already names the form on screen. */}
+      <h2 id="form-heading" className="sr-only">
         Send a written enquiry
       </h2>
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="name" label="Your name" error={errors.name}>
           {(a11y, border) => (
             <input {...a11y} type="text" autoComplete="name" maxLength={LIMITS.name} value={fields.name} onChange={set('name')} className={`h-11 ${controlClass} ${border}`} />
