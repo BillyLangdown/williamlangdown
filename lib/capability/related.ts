@@ -29,6 +29,8 @@ export const RELATED = {
 export const ARTICLES = {
   cost: 'how-much-does-business-workflow-automation-cost-uk',
   spreadsheets: 'when-should-a-business-replace-spreadsheets-with-custom-software',
+  automateOrReplace: 'automate-or-replace-business-spreadsheets',
+  replacementCost: 'cost-of-replacing-spreadsheets-with-custom-software',
   agentic: 'agentic-ai-and-the-small-business-admin-problem',
   fiveThings: 'the-first-5-things-i-check-when-looking-at-a-website',
   trust: 'the-trust-signals-that-actually-matter-on-a-product-page',

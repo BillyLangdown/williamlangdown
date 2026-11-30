@@ -28,7 +28,7 @@ export default function ArticleShell({ guide, children }: { guide: Guide; childr
       updatedAt={guide.updatedAt}
       words={wordsIn(body)}
       headings={headings}
-      cover={{ ...guide.cover, ogImage: absoluteUrl(guide.cover.src) }}
+      cover={{ ...guide.cover, ogImage: absoluteUrl(guide.cover.share ?? guide.cover.src) }}
     >
       {body}
     </ArticleLayout>

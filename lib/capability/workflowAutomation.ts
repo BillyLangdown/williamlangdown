@@ -145,7 +145,7 @@ export const workflowAutomation: CapabilityContent = {
       a: 'No. Describe the process, where the time goes and the software involved. Choosing the approach is part of the work.',
     },
   ],
-  articles: [ARTICLES.cost, ARTICLES.agentic, ARTICLES.spreadsheets],
+  articles: [ARTICLES.cost, ARTICLES.automateOrReplace, ARTICLES.spreadsheets],
   related: [RELATED.integrations, RELATED.ai],
   closing: {
     heading: 'Which process is taking up your time?',

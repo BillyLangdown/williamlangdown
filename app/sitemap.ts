@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/services/software-integrations`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/ai-implementation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/web-digital`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/services/spreadsheet-replacement`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/custom-software`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/technology-consultation`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/business-systems-review`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },

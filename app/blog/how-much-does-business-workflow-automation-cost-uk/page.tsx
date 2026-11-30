@@ -206,7 +206,11 @@ export default function Page() {
         <Link href="/services/technology-implementation">technology implementation</Link> projects are
         scoped, or{' '}
         <Link href={contactHref('cost-guide')}>get in touch</Link> to talk through a specific process.
-        If the main issue is systems that do not share data, the{' '}
+        If the work currently lives in a spreadsheet, see{' '}
+        <Link href="/blog/cost-of-replacing-spreadsheets-with-custom-software">
+          what it costs to replace a spreadsheet
+        </Link>
+        . If the main issue is systems that do not share data, the{' '}
         <Link href="/services/software-integrations">software integrations</Link> page may be more
         relevant.
       </p>

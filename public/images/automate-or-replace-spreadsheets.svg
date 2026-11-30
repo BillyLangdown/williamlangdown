@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="img" aria-label="One pathway dividing into three: one returns to the same sheet, one passes through connected steps, one leads to a new structure">
+  <!-- Original illustration. One sheet, three routes: retain, automate, replace. -->
+  <rect width="1672" height="941" fill="#F6F3EE"/>
+  <g stroke="#10233F" stroke-opacity="0.07" stroke-width="1" fill="none">
+    <path d="M0 157H1672M0 314H1672M0 471H1672M0 628H1672M0 785H1672"/>
+    <path d="M152 0V941M304 0V941M456 0V941M608 0V941M760 0V941M912 0V941M1064 0V941M1216 0V941M1368 0V941M1520 0V941"/>
+  </g>
+
+  <!-- where it starts: a sheet -->
+  <rect x="170" y="395" width="300" height="190" fill="#ECE6D9"/>
+  <rect x="152" y="376" width="300" height="190" fill="#FCFBF8" stroke="#10233F" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="152" y="376" width="300" height="38" fill="#10233F"/>
+  <path d="M152 452H452M152 490H452M152 528H452M227 414V566M302 414V566M377 414V566" stroke="#10233F" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+
+  <!-- the trunk and the decision point -->
+  <path d="M452 471H700" stroke="#10233F" stroke-width="10" fill="none"/>
+  <path d="M700 431L740 471L700 511L660 471Z" fill="#C1613D"/>
+
+  <!-- retain: up and back to the sheet -->
+  <path d="M700 431V206H302V376" stroke="#10233F" stroke-width="4" fill="none"/>
+  <path d="M288 350L302 376L316 350" stroke="#10233F" stroke-width="4" fill="none"/>
+  <rect x="700" y="188" width="36" height="36" fill="#ECE6D9" stroke="#10233F" stroke-width="3"/>
+
+  <!-- automate: straight on through linked steps -->
+  <path d="M740 471H1488" stroke="#10233F" stroke-width="4" fill="none"/>
+  <g fill="#FCFBF8" stroke="#10233F" stroke-width="3">
+    <rect x="888" y="437" width="68" height="68"/><rect x="1080" y="437" width="68" height="68"/><rect x="1272" y="437" width="68" height="68"/>
+  </g>
+  <g fill="#C1613D"><rect x="912" y="461" width="20" height="20"/><rect x="1104" y="461" width="20" height="20"/><rect x="1296" y="461" width="20" height="20"/></g>
+  <circle cx="1502" cy="471" r="16" fill="#10233F"/>
+
+  <!-- replace: down into a new structure -->
+  <path d="M700 511V738H1040" stroke="#10233F" stroke-width="4" fill="none"/>
+  <g>
+    <path d="M1040 662L1096 628H1376L1320 662Z" fill="#17325A"/>
+    <path d="M1320 662L1376 628V780L1320 814Z" fill="#0A1830"/>
+    <rect x="1040" y="662" width="280" height="152" fill="#10233F"/>
+    <path d="M1040 713H1320M1040 764H1320M1180 662V814" stroke="#F6F3EE" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M1376 704L1520 704" stroke="#C1613D" stroke-width="10"/>
+  </g>
+</svg>

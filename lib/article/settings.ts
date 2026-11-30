@@ -21,6 +21,11 @@ export interface ArticleSettings {
 
 const SPREADSHEETS = 'when-should-a-business-replace-spreadsheets-with-custom-software'
 const COST = 'how-much-does-business-workflow-automation-cost-uk'
+const CLEANING = 'cleaning-staff-scheduling-spreadsheets'
+const PROPERTY = 'excel-vs-property-maintenance-software'
+const REPLACE_COST = 'cost-of-replacing-spreadsheets-with-custom-software'
+const AUTOMATE = 'automate-or-replace-business-spreadsheets'
+const SPREADSHEET_SERVICE = { href: '/services/spreadsheet-replacement', label: 'How I help with spreadsheet processes' }
 const AGENTIC = 'agentic-ai-and-the-small-business-admin-problem'
 const MOBILE = 'mobile-first-isn-t-always-right-here-s-how-to-actually-think-about-screen-size'
 const FIVE = 'the-first-5-things-i-check-when-looking-at-a-website'
@@ -37,12 +42,52 @@ export const ARTICLE_SETTINGS: Record<string, ArticleSettings> = {
   [SPREADSHEETS]: {
     metaTitle: 'Replace Spreadsheets With Custom Software: When and How',
     metaDescription: 'When to replace spreadsheets with custom software, when to keep them, plus warning signs, costs and migration risks. A practical UK guide.',
-    related: [COST, AGENTIC],
+    related: [AUTOMATE, REPLACE_COST, CLEANING],
     recommendation: {
-      heading: 'Not sure which route fits?',
-      body: `A business systems review looks at one agreed system or workflow and sets out what to improve first. It is currently ${formatPrice(currentPrice(introOffers.systemsReview))}.`,
+      heading: 'Not sure whether to replace it?',
+      body: 'If you’re unsure whether your business needs to replace its spreadsheets or simply improve how they’re used, I’m happy to talk through your current process and help you understand the next steps.',
+      ...SPREADSHEET_SERVICE,
+    },
+  },
+  [CLEANING]: {
+    metaTitle: 'Cleaning Staff Scheduling Spreadsheet: When to Replace It',
+    metaDescription: 'Cleaning company cover in practice: sick calls, confirmations, management time and whether to improve your spreadsheet, buy software or automate.',
+    related: [AUTOMATE, REPLACE_COST],
+    recommendation: {
+      heading: 'Is arranging cover taking up your mornings?',
+      body: 'Tell me what happens in your business when someone calls in sick. You don’t need to know whether the answer is a tidier process or different software.',
+      ...SPREADSHEET_SERVICE,
+    },
+  },
+  [PROPERTY]: {
+    metaTitle: 'Excel vs Property Maintenance Software: Is Excel Enough?',
+    metaDescription: 'Is Excel enough to manage property repairs? An example tracker, a repair process diagram and a fair comparison of software and other options.',
+    related: [AUTOMATE, SPREADSHEETS],
+    recommendation: {
+      heading: 'Struggling to see where repairs stand?',
+      body: 'We can talk through how a repair moves through your agency today and what would need to change, whether or not that involves new software.',
+      ...SPREADSHEET_SERVICE,
+    },
+  },
+  [REPLACE_COST]: {
+    metaTitle: 'Cost to Replace Spreadsheets With Custom Software',
+    metaDescription: 'What affects the cost of replacing a spreadsheet, how ownership costs differ and a worked example for judging whether it is worth the money.',
+    related: [AUTOMATE, SPREADSHEETS],
+    recommendation: {
+      heading: 'Weighing up an investment?',
+      body: 'If you have a process in mind, we can talk about what you would want it to change and whether it is worth spending anything on yet.',
       href: '/services/business-systems-review',
       label: 'About the business systems review',
+    },
+  },
+  [AUTOMATE]: {
+    metaTitle: 'Should You Automate Your Spreadsheet or Replace It?',
+    metaDescription: 'Compare keeping, automating and replacing a business spreadsheet, with practical considerations, examples and a step by step decision guide.',
+    related: [SPREADSHEETS, REPLACE_COST],
+    recommendation: {
+      heading: 'Still not sure which route fits?',
+      body: 'Bring the spreadsheet that is causing you trouble and we’ll talk through how it is used. There’s no need to choose a tool first.',
+      ...SPREADSHEET_SERVICE,
     },
   },
   [COST]: {

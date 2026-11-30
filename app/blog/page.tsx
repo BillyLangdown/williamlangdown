@@ -1,6 +1,7 @@
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import ArticlePreview from '@/components/articles/ArticlePreview'
+import LoadMoreGrid from '@/components/articles/LoadMoreGrid'
 import ClosingCta from '@/components/system/ClosingCta'
 import { MESSAGE_HREF } from '@/lib/booking'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
@@ -44,13 +45,7 @@ export default async function BlogPage() {
             </p>
 
             {posts.length > 0 ? (
-              <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-                {posts.map((post, i) => (
-                  <li key={post._id}>
-                    <ArticlePreview post={post} priority={i < 3} />
-                  </li>
-                ))}
-              </ul>
+              <LoadMoreGrid items={posts.map((post, i) => ({ key: post._id, node: <ArticlePreview post={post} priority={i < 3} /> }))} />
             ) : (
               <p className="mt-8 text-body text-secondary">No articles are available at the moment.</p>
             )}

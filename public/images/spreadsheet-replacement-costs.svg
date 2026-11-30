@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="img" aria-label="Layered shapes: one large first block followed by a run of smaller repeating layers, beneath a grid and a gently rising line">
+  <!-- Original illustration. A tall first block (initial investment), repeating
+       thin layers (ongoing costs), a grid of cells (staff time) and a slow rising
+       line (value over time). No figures: it is not a chart of real data. -->
+  <rect width="1672" height="941" fill="#10233F"/>
+  <g stroke="#F6F3EE" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 157H1672M0 314H1672M0 471H1672M0 628H1672M0 785H1672"/>
+    <path d="M152 0V941M304 0V941M456 0V941M608 0V941M760 0V941M912 0V941M1064 0V941M1216 0V941M1368 0V941M1520 0V941"/>
+  </g>
+
+  <!-- staff time: a sheet of cells, some filled -->
+  <g transform="translate(912 157)">
+    <rect width="608" height="314" fill="#F6F3EE" fill-opacity="0.06"/>
+    <g fill="#F6F3EE" fill-opacity="0.16">
+      <rect x="0" y="0" width="76" height="52"/><rect x="152" y="0" width="76" height="52"/><rect x="76" y="52" width="76" height="52"/>
+      <rect x="304" y="52" width="76" height="52"/><rect x="228" y="104" width="76" height="53"/><rect x="456" y="104" width="76" height="53"/>
+      <rect x="0" y="157" width="76" height="52"/><rect x="380" y="157" width="76" height="52"/><rect x="152" y="209" width="76" height="52"/>
+      <rect x="532" y="209" width="76" height="52"/><rect x="304" y="261" width="76" height="53"/>
+    </g>
+    <path d="M0 52H608M0 104H608M0 157H608M0 209H608M0 261H608M76 0V314M152 0V314M228 0V314M304 0V314M380 0V314M456 0V314M532 0V314" stroke="#F6F3EE" stroke-opacity="0.22" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- initial investment: one deep block -->
+  <g>
+    <path d="M304 314L380 276H684L608 314Z" fill="#DB7C58"/>
+    <path d="M608 314L684 276V747L608 785Z" fill="#994525"/>
+    <rect x="304" y="314" width="304" height="471" fill="#C1613D"/>
+  </g>
+
+  <!-- ongoing costs: the same shallow layer, again and again -->
+  <g>
+    <g fill="#ECE6D9"><rect x="684" y="689" width="128" height="96"/><rect x="852" y="689" width="128" height="96"/><rect x="1020" y="689" width="128" height="96"/><rect x="1188" y="689" width="128" height="96"/><rect x="1356" y="689" width="128" height="96"/></g>
+    <g fill="#F6F3EE"><path d="M684 689L712 673H840L812 689Z"/><path d="M852 689L880 673H1008L980 689Z"/><path d="M1020 689L1048 673H1176L1148 689Z"/><path d="M1188 689L1216 673H1344L1316 689Z"/><path d="M1356 689L1384 673H1512L1484 689Z"/></g>
+    <g fill="#A8A8A0"><path d="M812 689L840 673V769L812 785Z"/><path d="M980 689L1008 673V769L980 785Z"/><path d="M1148 689L1176 673V769L1148 785Z"/><path d="M1316 689L1344 673V769L1316 785Z"/><path d="M1484 689L1512 673V769L1484 785Z"/></g>
+  </g>
+
+  <!-- value over time -->
+  <path d="M456 747C700 742 840 700 1000 628C1170 551 1330 520 1520 471" fill="none" stroke="#F6F3EE" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1520" cy="471" r="11" fill="#DB7C58"/>
+  <path d="M152 785H1520" stroke="#F6F3EE" stroke-opacity="0.45" stroke-width="2"/>
+</svg>

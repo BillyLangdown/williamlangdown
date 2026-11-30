@@ -14,6 +14,8 @@ export const heroImages: Record<CapabilityKey, { src: string; position: string; 
   aiImplementation: { src: '/images/hero-capability-ai-implementation.webp', position: 'object-[62%_40%] lg:object-[50%_36%]', shade: pool(0.74) },
   // The terracotta block fitted into the structure.
   customSoftware: { src: '/images/hero-capability-custom-software.webp', position: 'object-[64%_55%] lg:object-[50%_55%]', shade: pool(0.7) },
+  // Layered sheets and grids; the navy lower left carries the text.
+  spreadsheetReplacement: { src: '/images/hero-spreadsheet-replacement.webp', position: 'object-[72%_40%] lg:object-[50%_45%]', shade: pool(0.78) },
   // Overlapping sheets.
   webDigital: { src: '/images/hero-capability-web-digital.webp', position: 'object-[45%_45%] lg:object-[50%_45%]', shade: pool(0.76) },
 }

@@ -7,6 +7,7 @@ export type CapabilityKey =
   | 'aiImplementation'
   | 'customSoftware'
   | 'webDigital'
+  | 'spreadsheetReplacement'
 
 type Link = { href: string; label: string }
 
@@ -59,5 +60,13 @@ export interface CapabilityContent {
   articles: string[]
   related: { href: string; name: string; body: string; cta: string }[]
   closing: { heading: string; body: string }
-  meta: { title: string; description: string; schemaName: string; serviceType?: string; priceFrom?: number }
+  meta: {
+    title: string
+    description: string
+    schemaName: string
+    serviceType?: string
+    priceFrom?: number
+    /** Sharing image, where the page has its own. */
+    image?: { url: string; width: number; height: number; alt: string }
+  }
 }

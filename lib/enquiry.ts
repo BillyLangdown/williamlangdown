@@ -27,6 +27,11 @@ const TOPICS: Record<string, string> = {
   'web-digital': 'Website design and development page',
   'cost-guide': 'Guide: cost of workflow automation',
   'spreadsheet-guide': 'Guide: replacing spreadsheets',
+  'spreadsheet-cleaning': 'Guide: cleaning staff scheduling spreadsheets',
+  'spreadsheet-property': 'Guide: property maintenance spreadsheets',
+  'spreadsheet-cost': 'Guide: cost of replacing spreadsheets',
+  'spreadsheet-options': 'Guide: automate or replace a spreadsheet',
+  'spreadsheet-replacement': 'Spreadsheet replacement page',
   'technology-consultation': 'Technology consultation link',
 }
 
