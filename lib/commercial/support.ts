@@ -58,7 +58,7 @@ export const support: CommercialService = {
     { q: 'Will you recommend specific software?', a: 'Where there is a good basis for it. Recommendations are independent and based on your requirements rather than promoting a particular provider.' },
     { q: 'How do I pay?', a: `We agree the work and cost first, and I invoice afterwards. The minimum is ${minimum}.` },
     { q: 'How quickly can you start?', a: 'We agree a realistic time once I know what is involved.' },
-    { q: 'Do you offer ongoing support?', a: 'I don’t offer managed IT or support contracts. You can come back whenever you need further help.' },
+    { q: 'Do you offer ongoing support?', a: 'There’s no set support package. You can come back whenever you need help, and if you’d like something ongoing, we can talk about what it would cover and agree it first.' },
   ],
   callOption: { note: 'If you’d rather talk first, the opening conversation is free.', location: 'support_closing' },
   closing: {
