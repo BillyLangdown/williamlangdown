@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { BookingLocation } from '@/lib/booking'
 import type { PriceDisplay } from '@/lib/servicePricing'
 
-export type ServiceKey = 'consultation' | 'systemsReview' | 'implementation'
+export type ServiceKey = 'support' | 'systemsReview' | 'implementation'
 
 /** Pages on this template. The audit is a secondary website service, not a fourth offer. */
 export type ServicePageKey = ServiceKey | 'websiteAudit'
@@ -26,8 +26,6 @@ export type Section = { id: string; heading: string; intro?: string } & (
   | { type: 'capabilities'; items: (Feature & { href: string; body: string })[] }
   /** One contained surface: the situation beside possible recommendations. */
   | { type: 'example'; situationHeading: string; paragraphs: string[]; recommendationsHeading: string; recommendations: string[] }
-  /** Restrained terracotta tinted panel. */
-  | { type: 'credit'; paragraphs: string[]; link: { href: string; label: string } }
   /** Explanation beside a panel of considerations. */
   | { type: 'pricing'; paragraphs: string[]; lead: string; items: string[]; link?: { href: string; label: string } }
 )
@@ -41,6 +39,8 @@ export interface CommercialService {
   intro: string
   cta: string
   enquiryHref: string
+  /** The free call is the main button, with a written message beside it. */
+  callFirst?: boolean
   pricing: PriceDisplay
   deliverables: string[]
   engagement: string[]

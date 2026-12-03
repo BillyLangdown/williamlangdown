@@ -1,20 +1,21 @@
 import { BookOpen, CodeXml, FileText, FlaskConical, ListChecks, Settings2, Sparkles, Unplug, Workflow } from 'lucide-react'
-import { IMPLEMENTATION_FROM, formatPrice, implementationDisplay } from '@/lib/servicePricing'
+import { HOURLY_RATE, MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
 import type { CommercialService } from './types'
 
-const from = formatPrice(IMPLEMENTATION_FROM)
+const minimum = formatPrice(MINIMUM_FEE)
+const hourly = formatPrice(HOURLY_RATE)
 
 export const implementation: CommercialService = {
   key: 'implementation',
   path: '/services/technology-implementation',
-  title: 'Technology implementation',
-  intro:
-    'Put practical technology improvements into place, from automating repetitive work and connecting existing software to developing tools around your business requirements.',
-  cta: 'Discuss your project',
+  title: 'Software & Automation Projects',
+  intro: 'Building, connecting and improving the technology your business works with, from a small automation to custom software.',
+  cta: 'Send a message',
+  callFirst: true,
   enquiryHref: '/contact?service=technology-implementation',
-  pricing: implementationDisplay,
-  deliverables: ['Individually scoped implementation', 'Development and configuration', 'Testing and handover'],
-  engagement: ['Not every project can be delivered for the starting price.', 'Scope and price are agreed before implementation begins.'],
+  pricing: { price: 'Individually quoted', details: [], words: true },
+  deliverables: ['Scope and price agreed before work begins', 'Existing tools considered before building anything', 'Tested and handed over so you can use it'],
+  engagement: [`Small jobs can be done by the hour, from ${minimum}. You don’t need a review first.`],
   sections: [
     {
       id: 'who',
@@ -22,7 +23,7 @@ export const implementation: CommercialService = {
       heading: 'Who it is for',
       paragraphs: [
         'Businesses that want to introduce, improve or connect technology to address an agreed business requirement.',
-        'You do not need a systems review first if you already understand what you need clearly enough to scope it.',
+        'You don’t need a review first. If we can understand the job from a conversation, we can start.',
       ],
     },
     {
@@ -39,7 +40,7 @@ export const implementation: CommercialService = {
     {
       id: 'included',
       type: 'deliverables',
-      heading: 'What is included',
+      heading: 'What you can expect',
       intro: 'The exact deliverables depend on the agreed project scope. Typical implementation deliverables may include these.',
       items: [
         { Icon: ListChecks, name: 'Agreed requirements and implementation scope' },
@@ -56,7 +57,8 @@ export const implementation: CommercialService = {
     {
       id: 'how',
       type: 'stages',
-      heading: 'From requirements to a working solution',
+      heading: 'How a larger project usually runs',
+      intro: 'A small job needs far less of this.',
       items: [
         { Icon: ListChecks, name: 'Requirements and scope', body: 'Agree what the solution needs to achieve, the work involved and how successful delivery will be assessed.' },
         { Icon: Settings2, name: 'Design and development', body: 'Configure existing tools or develop the agreed solution around the business requirements.' },
@@ -69,7 +71,9 @@ export const implementation: CommercialService = {
       type: 'pricing',
       heading: 'Pricing based on your requirements',
       paragraphs: [
-        'Where several pieces of work need to fit together, such as an integration, a custom tool and a new website, they can be scoped and delivered as one engagement. You do not need a finished brief: a first conversation is enough to start.',`Projects start from ${from} and are individually scoped. The scope and price are agreed before implementation begins.`],
+        `Small pieces of work start at ${minimum}, which includes two hours, with further time at ${hourly} an hour. Larger ones are quoted for the whole job. Either way, you agree the cost first.`,
+        'Custom software usually takes many days, because it needs testing and looking after, and I’ll be clear about that before you commit.',
+      ],
       lead: 'The final price may depend on:',
       items: [
         'Complexity of the existing systems',
@@ -83,7 +87,7 @@ export const implementation: CommercialService = {
   faqs: [
     {
       q: 'Do I need a business systems review first?',
-      a: 'No. A review is not compulsory when the requirements are already sufficiently understood. If they are not yet clear, a review can help to establish them.',
+      a: 'No. If we can understand the job from a conversation, we can start.',
     },
     {
       q: 'Can you work with our existing software?',
@@ -91,7 +95,7 @@ export const implementation: CommercialService = {
     },
     {
       q: 'How much will my project cost?',
-      a: `Projects start from ${from}. The final price depends on the requirements, complexity and scope, and is agreed before implementation begins.`,
+      a: `It depends on the work. The minimum is ${minimum}, small jobs are charged by the hour and larger projects are quoted. You approve the cost first.`,
     },
     {
       q: 'Will we need to purchase additional software?',
@@ -106,11 +110,11 @@ export const implementation: CommercialService = {
       a: 'Yes, where the project calls for it and the necessary access and information are available. Responsibilities are agreed as part of the scope.',
     },
     {
-      q: 'How do I pay for implementation?',
-      a: '50% before work starts and 50% on delivery.',
+      q: 'How do I pay?',
+      a: 'Smaller work is invoiced afterwards. For larger projects we agree the payment arrangements individually.',
     },
     {
-      q: 'How long does implementation take?',
+      q: 'How long does a project take?',
       a: 'It depends on the project. We agree timing before work starts.',
     },
     {
@@ -122,17 +126,14 @@ export const implementation: CommercialService = {
       a: 'We plan any changes around your working day and discuss likely disruption beforehand.',
     },
   ],
-  callOption: {
-    location: 'implementation_closing',
-    note: 'Implementation is the work of building a solution and putting it in place. If you’re still working out what the project involves, you can talk it over with me first, although it isn’t required.',
-  },
+  callOption: { note: '', location: 'implementation_closing' },
   closing: {
     heading: 'Have a project in mind?',
     body: 'Tell me what you want to improve or build, and we can discuss what it would involve.',
   },
   meta: {
-    title: 'Business Technology Implementation | William Langdown',
-    description: 'Practical technology implementation for UK businesses, including workflow automation, software integrations, AI and custom software.',
-    serviceType: 'Technology implementation',
+    title: 'Software & Automation Projects | William Langdown',
+    description: 'Workflow automation, software integrations, practical AI and custom software for UK businesses, quoted around the work involved.',
+    serviceType: 'Software and automation projects',
   },
 }

@@ -1,5 +1,5 @@
 import SharedFaq from '@/components/system/Faq'
-import { IMPLEMENTATION_FROM, formatPrice } from '@/lib/servicePricing'
+import { DAY_RATE, HOURLY_RATE, MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
 
 const questions = [
   {
@@ -11,12 +11,12 @@ const questions = [
     a: 'Yes. Where practical, I look at improving and connecting existing systems before recommending replacements.',
   },
   {
-    q: 'Do I have to book a consultation before commissioning a project?',
-    a: 'No. The consultation, systems review and implementation services can be commissioned independently.',
+    q: 'Do I need to choose a service first?',
+    a: 'No. Tell me what’s happening and we’ll work out the next step. None of the services requires another.',
   },
   {
-    q: 'How much does implementation cost?',
-    a: `Implementation projects start from ${formatPrice(IMPLEMENTATION_FROM)}. The final cost depends on the requirements, complexity and scope of the agreed work.`,
+    q: 'How much does it cost?',
+    a: `The minimum is ${formatPrice(MINIMUM_FEE)}, which includes two hours. After that it’s ${formatPrice(HOURLY_RATE)} an hour or ${formatPrice(DAY_RATE)} for eight hours, agreed first. Larger projects are quoted individually.`,
   },
   {
     q: 'Do you work with businesses outside Somerset?',

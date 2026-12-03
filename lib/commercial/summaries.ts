@@ -4,22 +4,22 @@ import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import type { ServiceKey } from './types'
 
 export const SERVICE_SUMMARIES: Record<ServiceKey, { name: string; href: string; body: string; cta: string }> = {
-  consultation: {
-    name: 'Technology consultation',
-    href: COMMERCIAL_SERVICES.consultation.href,
-    body: 'Independent advice on a technology question or decision, with follow-up research and a written action plan.',
-    cta: 'Explore consultation',
+  support: {
+    name: 'Technology Consultancy & Support',
+    href: COMMERCIAL_SERVICES.support.href,
+    body: 'Advice and hands-on help with software, from choosing and setting it up to dealing with problems.',
+    cta: 'Explore consultancy & support',
   },
   systemsReview: {
-    name: 'Business systems review',
+    name: 'Business Systems Review',
     href: COMMERCIAL_SERVICES.systemsReview.href,
-    body: 'A structured investigation into one agreed business system or workflow, with a prioritised plan for improving it.',
+    body: 'A look at an agreed process or system, with practical recommendations in writing.',
     cta: 'Explore systems review',
   },
   implementation: {
-    name: 'Technology implementation',
+    name: 'Software & Automation Projects',
     href: COMMERCIAL_SERVICES.implementation.href,
-    body: 'Putting an agreed improvement into place, from automation and integrations to custom software.',
-    cta: 'Explore implementation',
+    body: 'Building, connecting or automating, from a small job to custom software.',
+    cta: 'Explore projects',
   },
 }

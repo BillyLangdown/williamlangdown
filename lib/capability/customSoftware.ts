@@ -2,7 +2,7 @@ import { AppWindow, ClipboardCheck, Files, LayoutDashboard, ListTodo, PanelsTopL
 import type { CapabilityContent } from '@/lib/capability/types'
 import { ARTICLES, RELATED } from '@/lib/capability/related'
 import { contactHref } from '@/lib/site'
-import { IMPLEMENTATION_FROM, formatPrice } from '@/lib/servicePricing'
+
 
 export const customSoftware: CapabilityContent = {
   key: 'customSoftware',
@@ -106,10 +106,10 @@ export const customSoftware: CapabilityContent = {
       id: 'pricing',
       type: 'pricing',
       heading: 'What a custom tool costs',
-      paragraphs: [`Projects start from ${formatPrice(IMPLEMENTATION_FROM)}. Prices can be a lot higher depending on the scope, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. The price is agreed in writing after we settle what the first version does.`],
+      paragraphs: [`Custom software is quoted individually. It usually takes many days, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. The price is agreed in writing after we settle what the first version does.`],
       lead: 'The price depends on things such as:',
       items: ['What the first version has to do', 'Who needs access, and what each person can do', 'Existing information that has to be moved', 'Connections to other software', 'Testing, handover and security needs'],
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],
   faqs: [

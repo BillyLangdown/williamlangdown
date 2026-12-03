@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import ArticleShell from '@/components/article/ArticleShell'
 import { ArticleTable } from '@/components/article/blocks'
-import { IMPLEMENTATION_FROM, currentPrice, formatPrice, introOffers, type IntroOffer } from '@/lib/servicePricing'
+import { HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { getGuide } from '@/lib/guides'
 import { articleSettings } from '@/lib/article/settings'
 import { absoluteUrl, contactHref } from '@/lib/site'
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600
 
-const from = formatPrice(IMPLEMENTATION_FROM)
-const offerPrice = (offer: IntroOffer) =>
-  offer.active ? `${formatPrice(currentPrice(offer))} introductory rate (normally ${formatPrice(offer.standardPrice)})` : formatPrice(currentPrice(offer))
+const minimum = formatPrice(MINIMUM_FEE)
+const hourly = formatPrice(HOURLY_RATE)
+const review = formatPrice(REVIEW_FROM)
 
 export default function Page() {
   return (
@@ -50,10 +50,9 @@ export default function Page() {
         approvals. Anyone who quotes a fixed figure without knowing the workflow is guessing.
       </p>
       <p>
-        For my own work, automation implementations typically start from {from} for a properly scoped
-        project. That is a starting point, not a fixed package, and the final price is agreed in writing
-        before work begins. Other consultants and agencies price differently, so treat this as one
-        reference point.
+        For my own work, the minimum is {minimum}, which includes two hours, and further time is {hourly} an hour. Larger
+        projects are quoted individually. The cost is agreed before work begins. Other consultants and agencies price
+        differently, so treat this as one reference point.
       </p>
 
       <h2>Advice, investigation, implementation and running costs</h2>
@@ -63,19 +62,19 @@ export default function Page() {
         head={['What you pay for', 'What it covers', 'My price']}
         rows={[
           [
-            <Link key="c" href="/services/technology-consultation">Technology consultation</Link>,
-            'Independent advice: a one-hour consultation, follow-up research and a written action plan.',
-            offerPrice(introOffers.consultation),
+            <Link key="c" href="/services/technology-support">Consultancy and support</Link>,
+            'Advice, setting up existing software and smaller improvements.',
+            `From ${minimum}, including two hours`,
           ],
           [
             <Link key="r" href="/services/business-systems-review">Business systems review</Link>,
-            'Investigation of one agreed system or workflow, ending in a prioritised improvement report.',
-            offerPrice(introOffers.systemsReview),
+            'A look at an agreed system or process, with recommendations in writing.',
+            `From ${review}`,
           ],
           [
-            <Link key="i" href="/services/technology-implementation">Technology implementation</Link>,
+            <Link key="i" href="/services/technology-implementation">Software and automation projects</Link>,
             'Building or configuring the solution, testing it and handing it over.',
-            `From ${from}, individually scoped and quoted`,
+            'Individually quoted',
           ],
           ['Third party software', 'Automation platforms, licences and paid features in your existing tools.', 'Paid to each supplier'],
           ['Support and maintenance', 'Fixes, changes and looking after the automation once it is running.', 'Separate from the project, agreed in advance'],
@@ -183,11 +182,9 @@ export default function Page() {
       <h2>If you are not sure what to automate</h2>
       <p>
         The optional{' '}
-        <Link href="/services/business-systems-review">business systems review</Link> investigates one
-        agreed system or workflow and ends in a written report with prioritised recommendations. It is
-        currently {offerPrice(introOffers.systemsReview)}. If you proceed with implementation following
-        the review, I&rsquo;ll credit the review fee towards a project commissioned within 60 days. There
-        is no obligation to proceed, and you do not need a review before commissioning work.
+        <Link href="/services/business-systems-review">business systems review</Link> looks at an
+        agreed system or workflow and ends in practical recommendations in writing. It starts from {review}. You do not
+        need a review before commissioning work.
       </p>
 
       <h2>Questions worth asking any provider</h2>
@@ -203,7 +200,7 @@ export default function Page() {
       <p>
         See what I build on the{' '}
         <Link href="/services/workflow-automation">workflow automation</Link> page and how{' '}
-        <Link href="/services/technology-implementation">technology implementation</Link> projects are
+        <Link href="/services/technology-implementation">software and automation projects</Link> are
         scoped, or{' '}
         <Link href={contactHref('cost-guide')}>get in touch</Link> to talk through a specific process.
         If the work currently lives in a spreadsheet, see{' '}

@@ -7,7 +7,8 @@ import RelatedPanels from '@/components/system/RelatedPanels'
 import SectionHeading from '@/components/system/SectionHeading'
 import TextLink from '@/components/system/TextLink'
 import ArticlePreview from '@/components/articles/ArticlePreview'
-import CommercialServices from '@/components/home/CommercialServices'
+import { PricingNote } from '@/components/system/PricingSummary'
+import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import CapabilityHero from '@/components/capability/CapabilityHero'
 import CapabilityPageSection from '@/components/capability/sections'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
@@ -45,12 +46,22 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
           <CapabilityPageSection key={section.id} section={section} />
         ))}
 
-        {/* The homepage's three offers. Capabilities have no packages of their own. */}
-        <CommercialServices
-          title="How I can help your business"
-          intro="Choose the level of advice, investigation or implementation that suits your requirements."
-          topic={page.topic}
-        />
+        {/* Capabilities have no prices of their own. */}
+        <section data-nav-theme="light" aria-labelledby="services-heading" className={innerSectionClass}>
+          <div className={homeSectionWidthClass}>
+            <SectionHeading id="services-heading" title="How I can help your business" intro="Start with whichever fits. None of these requires another." />
+            <ul className="mt-6 flex flex-col items-start sm:flex-row sm:flex-wrap sm:gap-x-8">
+              {Object.values(COMMERCIAL_SERVICES).map(({ href, label }) => (
+                <li key={href}>
+                  <TextLink href={href} className="text-ink">
+                    {label}
+                  </TextLink>
+                </li>
+              ))}
+            </ul>
+            <PricingNote className="mt-4 max-w-2xl" />
+          </div>
+        </section>
 
         <Faq questions={page.faqs} contained />
 

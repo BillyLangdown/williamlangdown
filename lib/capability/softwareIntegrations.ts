@@ -2,7 +2,7 @@ import { ArrowLeftRight, Building2, CloudCog, Contact, Copy, Globe, PlugZap, Use
 import type { CapabilityContent } from '@/lib/capability/types'
 import { ARTICLES, RELATED } from '@/lib/capability/related'
 import { contactHref } from '@/lib/site'
-import { IMPLEMENTATION_FROM, formatPrice } from '@/lib/servicePricing'
+import { MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
 
 export const softwareIntegrations: CapabilityContent = {
   key: 'softwareIntegrations',
@@ -135,8 +135,8 @@ export const softwareIntegrations: CapabilityContent = {
     },
     {
       q: 'How much does an integration cost?',
-      a: `Integrations are scoped individually and priced with automation projects, which typically start from ${formatPrice(IMPLEMENTATION_FROM)}. The aim is fewer manual copies and fewer mismatches.`,
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The aim is fewer manual copies and fewer mismatches.`,
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],
   articles: [ARTICLES.spreadsheets, ARTICLES.cost],

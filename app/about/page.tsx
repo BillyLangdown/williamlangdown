@@ -45,8 +45,8 @@ const approach = [
   },
   {
     Icon: Wrench,
-    name: 'Practical implementation',
-    body: 'Helping introduce improvements that are useful, manageable and suited to the people using them.',
+    name: 'Practical help',
+    body: 'Setting up, fixing and introducing improvements that are useful and suited to the people using them.',
   },
 ]
 
@@ -57,7 +57,7 @@ const workingWithMe = [
     name: 'Independent advice',
     body: 'Recommendations are based on business requirements rather than promoting a particular software provider.',
   },
-  { Icon: Route, name: 'Flexible engagements', body: 'Clients can commission advice, investigation or implementation independently.' },
+  { Icon: Route, name: 'Start small', body: 'Begin with a couple of hours and carry on only if it’s useful.' },
   {
     Icon: MapPin,
     name: 'Based in Somerset, working across the UK',

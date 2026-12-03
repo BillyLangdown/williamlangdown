@@ -30,7 +30,7 @@ export default function ServicesHero() {
             Technology consultancy for your business.
           </h1>
           <p className="ml-auto mt-4 max-w-md text-balance text-lead text-bone">
-            Independent advice, business systems analysis and practical technology implementation.
+            Help with software, business processes and new systems.
           </p>
           <div className="mt-6 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-8">
             <BookingCta location="services_hero" className={`group ${cardButtonClass} ${cardButtonFilledClass} sm:w-auto sm:min-w-64`}>

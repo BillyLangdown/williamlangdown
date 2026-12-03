@@ -73,7 +73,7 @@ export function outline(blocks: Block[]) {
 }
 
 /** Retired paths still written in published posts go straight to their replacement. */
-const RETIRED: Record<string, string> = { '/pricing': '/services', '/business-automation-review': '/services/business-systems-review' }
+const RETIRED: Record<string, string> = { '/pricing': '/services', '/services/technology-consultation': '/services/technology-support', '/business-automation-review': '/services/business-systems-review' }
 
 /** Own-site links as written in the CMS (often with www) become internal paths. */
 export function internalHref(href: string) {

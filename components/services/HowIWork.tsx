@@ -34,7 +34,7 @@ export default function HowIWork() {
             intro="I start by understanding how your business operates, what is causing difficulties and what you want to improve. The technology should follow from that understanding, rather than dictate it."
           />
           <p className="mt-4 max-w-xl text-body text-secondary">
-            You can ask me for advice, investigation or implementation on its own.
+            Some jobs need one of these, some need all three.
           </p>
         </div>
         <ul>

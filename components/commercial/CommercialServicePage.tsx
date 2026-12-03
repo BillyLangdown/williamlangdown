@@ -9,16 +9,20 @@ import ServiceSection from '@/components/commercial/sections'
 import { SERVICE_SUMMARIES } from '@/lib/commercial/summaries'
 import type { CommercialService } from '@/lib/commercial/types'
 import { breadcrumbSchema, graph, personRef } from '@/lib/schema'
-import { IMPLEMENTATION_FROM, UX_AUDIT_PRICE, currentPrice, introOffers } from '@/lib/servicePricing'
+import { MINIMUM_FEE, REVIEW_FROM, UX_AUDIT_PRICE } from '@/lib/servicePricing'
 import { absoluteUrl } from '@/lib/site'
 
 export default function CommercialServicePage({ service }: { service: CommercialService }) {
   const others = Object.entries(SERVICE_SUMMARIES).filter(([key]) => key !== service.key)
   const url = absoluteUrl(service.path)
-  const price =
-    service.key === 'implementation'
-      ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: IMPLEMENTATION_FROM, priceCurrency: 'GBP' } }
-      : { price: service.key === 'websiteAudit' ? UX_AUDIT_PRICE : currentPrice(introOffers[service.key]), priceCurrency: 'GBP' }
+  // Projects are quoted, so their schema carries no price.
+  const from = (minPrice: number) => ({ priceSpecification: { '@type': 'PriceSpecification', minPrice, priceCurrency: 'GBP' } })
+  const price = {
+    support: from(MINIMUM_FEE),
+    systemsReview: from(REVIEW_FROM),
+    implementation: undefined,
+    websiteAudit: { price: UX_AUDIT_PRICE, priceCurrency: 'GBP' },
+  }[service.key]
 
   return (
     <>
@@ -38,7 +42,7 @@ export default function CommercialServicePage({ service }: { service: Commercial
             url,
             provider: personRef,
             areaServed: { '@type': 'Country', name: 'United Kingdom' },
-            offers: { '@type': 'Offer', url, ...price },
+            ...(price && { offers: { '@type': 'Offer', url, ...price } }),
           },
         )}
       />
@@ -54,9 +58,15 @@ export default function CommercialServicePage({ service }: { service: Commercial
 
         <RelatedPanels {...(service.related ?? { heading: 'Other ways I can help', items: others.map(([, other]) => other) })} />
 
-        <ClosingCta heading={service.closing.heading} cta={service.cta} href={service.enquiryHref} callOption={service.callOption}>
-          {service.closing.body}
-        </ClosingCta>
+        {service.callFirst && service.callOption ? (
+          <ClosingCta heading={service.closing.heading} bookingLocation={service.callOption.location} links={[{ label: service.cta, href: service.enquiryHref }]}>
+            {service.closing.body}
+          </ClosingCta>
+        ) : (
+          <ClosingCta heading={service.closing.heading} cta={service.cta} href={service.enquiryHref} callOption={service.callOption}>
+            {service.closing.body}
+          </ClosingCta>
+        )}
       </main>
       <Footer system />
     </>

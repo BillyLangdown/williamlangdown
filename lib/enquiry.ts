@@ -4,12 +4,11 @@
 import { isBookingLocation, type BookingLocation } from '@/lib/booking'
 
 export const SERVICE_OPTIONS = [
-  { value: 'technology-consultation', label: 'Technology consultation' },
-  { value: 'business-systems-review', label: 'Business systems review' },
-  { value: 'technology-implementation', label: 'Technology implementation' },
-  { value: 'web-digital', label: 'Website design and development' },
-  { value: 'other', label: 'Something else' },
   { value: 'not-sure', label: "I'm not sure yet" },
+  { value: 'technology-support', label: 'Technology Consultancy & Support' },
+  { value: 'business-systems-review', label: 'Business Systems Review' },
+  { value: 'technology-implementation', label: 'Software & Automation Projects' },
+  { value: 'web-digital', label: 'Website design and development' },
 ] as const
 
 export type ServiceValue = (typeof SERVICE_OPTIONS)[number]['value']
@@ -37,6 +36,8 @@ const TOPICS: Record<string, string> = {
 
 /** Older ?service= values. Those with a clear equivalent preselect it. */
 const LEGACY_SERVICES: Record<string, { select?: ServiceValue; label: string }> = {
+  'technology-consultation': { select: 'technology-support', label: 'Technology consultation link' },
+  other: { select: 'not-sure', label: 'Something else link' },
   'business-automation-review': { select: 'business-systems-review', label: 'Business Automation Review link' },
   technology: { select: 'technology-implementation', label: 'Technology & Automation link' },
   digital: { select: 'web-digital', label: 'Web & Digital link' },
@@ -80,7 +81,7 @@ export function readEnquiryLink(params: { service?: unknown; topic?: unknown; fr
   if (rawService && isServiceValue(rawService)) return { service: rawService, topic, from }
 
   const legacy = rawService && !wasTopicDefault ? LEGACY_SERVICES[rawService] : undefined
-  const fromTopic: ServiceValue | '' = topic === 'technology-consultation' ? 'technology-consultation' : ''
+  const fromTopic: ServiceValue | '' = topic === 'technology-consultation' ? 'technology-support' : ''
   return {
     service: fromTopic || legacy?.select || '',
     topic,

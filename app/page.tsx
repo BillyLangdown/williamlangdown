@@ -12,19 +12,19 @@ import AboutSection from '@/components/AboutSection'
 import CTABanner from '@/components/CTABanner'
 import Footer from '@/components/Footer'
 import type { Metadata } from 'next'
-import { IMPLEMENTATION_FROM, UX_AUDIT_PRICE, currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { MINIMUM_FEE, REVIEW_FROM, UX_AUDIT_PRICE, formatPrice } from '@/lib/servicePricing'
 import { OG_IMAGE } from '@/lib/site'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Workflow Automation & Software Consultant | William Langdown',
-  description: 'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+  description: 'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
   alternates: { canonical: 'https://williamlangdown.com' },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Workflow Automation & Software Consultant | William Langdown',
-    description: 'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+    description: 'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
     url: 'https://williamlangdown.com',
     siteName: 'William Langdown',
     locale: 'en_GB',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Workflow Automation & Software Consultant | William Langdown',
-    description: 'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+    description: 'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
   },
 }
 
@@ -61,7 +61,7 @@ const jsonLd = {
       jobTitle: 'Independent Technology, Automation & Digital Consultant',
       description: 'Independent consultant combining professional software development with a background in advertising and branding, helping businesses make better use of technology.',
       email: 'hello@williamlangdown.com',
-      knowsAbout: ['Workflow Automation', 'Software Integration', 'Software Development', 'Applied AI', 'Web Development', 'UX', 'Branding'],
+      knowsAbout: ['Microsoft 365', 'Google Workspace', 'Workflow Automation', 'Software Integration', 'Software Development', 'Applied AI', 'Web Development', 'UX', 'Branding'],
     },
     {
       '@type': 'ProfessionalService',
@@ -84,7 +84,7 @@ const jsonLd = {
         { '@type': 'AdministrativeArea', name: 'Somerset' },
         { '@type': 'Country', name: 'United Kingdom' },
       ],
-      knowsAbout: ['Workflow Automation', 'Software Integration', 'Software Development', 'Applied AI', 'Web Development', 'UX', 'Conversion Optimisation', 'Branding'],
+      knowsAbout: ['Microsoft 365', 'Google Workspace', 'Workflow Automation', 'Software Integration', 'Software Development', 'Applied AI', 'Web Development', 'UX', 'Conversion Optimisation', 'Branding'],
       sameAs: [
         'https://maps.app.goo.gl/VZHrkX1MiGsbeMy17', // Google Business Profile
         // TODO: add LinkedIn profile URL
@@ -95,13 +95,13 @@ const jsonLd = {
         '@type': 'OfferCatalog',
         name: 'Services',
         itemListElement: [
-          svc('Workflow automation', 'Automating repetitive business processes such as enquiry routing, follow-ups, onboarding, documents and reporting. Implementations typically start from £1,500.', '/services/workflow-automation'),
+          svc('Workflow automation', 'Automating repetitive business processes such as enquiry routing, follow-ups, onboarding, documents and reporting.', '/services/workflow-automation'),
           svc('Software integrations', 'Connecting existing business software so data is entered once and stays consistent.', '/services/software-integrations'),
           svc('Practical AI implementation', 'AI for specific tasks such as document processing, triage and drafting, with human approval.', '/services/ai-implementation'),
           svc('Custom software and internal tools', 'Dashboards, administrative systems and tools for work off-the-shelf software does not cover.', '/services/custom-software'),
-          svc('Business Systems Review', `A focused review of one agreed system or workflow with a written report of prioritised recommendations. ${formatPrice(currentPrice(introOffers.systemsReview))}, credited against implementation commissioned within 60 days.`, '/services/business-systems-review'),
-          svc('Technology Consultation', 'Independent advice: a one-hour consultation, follow-up research and a written action plan.', '/services/technology-consultation'),
-          svc('Technology Implementation', `Individually scoped implementation, with projects starting from ${formatPrice(IMPLEMENTATION_FROM)}.`, '/services/technology-implementation'),
+          svc('Business Systems Review', `A review of an agreed business system or process with practical recommendations in writing. From ${formatPrice(REVIEW_FROM)}.`, '/services/business-systems-review'),
+          svc('Technology Consultancy & Support', `Independent advice, software setup and improvement, and help with problems. From ${formatPrice(MINIMUM_FEE)}, including two hours.`, '/services/technology-support'),
+          svc('Software & Automation Projects', 'Individually quoted automation, integration and software work.', '/services/technology-implementation'),
           svc('UX & Conversion Audit', `A recorded review of how well a website communicates, builds trust and helps visitors get in touch. ${formatPrice(UX_AUDIT_PRICE)}.`, '/website-audit'),
         ],
       },
@@ -165,8 +165,8 @@ export default function HomePage() {
       {/* The closing call to action and the footer share the last screen. */}
       <div className="screen screen-plain">
         <CTABanner
-          heading="Have a project in mind?"
-          description="If you're not quite sure where to start, we can talk about your business and see whether I'm the right person to help."
+          heading="Not sure what you need?"
+          description="Tell me what’s going on and I’ll say whether I can help."
           bookingLocation="home_closing"
           system
         />

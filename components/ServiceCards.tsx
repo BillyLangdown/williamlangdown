@@ -1,12 +1,5 @@
 import Link from 'next/link'
-import {
-  currentPrice,
-  formatPrice,
-  implementationDisplay,
-  introOffers,
-  offerDisplay,
-  type PriceDisplay,
-} from '@/lib/servicePricing'
+import { DAY_RATE, MINIMUM_FEE, formatPrice, type PriceDisplay } from '@/lib/servicePricing'
 import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import BookingCta from '@/components/booking/BookingCta'
 import PriceBlock from '@/components/system/PriceBlock'
@@ -29,28 +22,28 @@ interface Service {
 
 const services: Service[] = [
   {
-    name: 'Technology consultation',
-    situation: 'Need a second opinion or help making a technology decision?',
-    pricing: offerDisplay(introOffers.consultation),
-    deliverables: ['One-hour consultation meeting', 'One hour to research and write your plan', 'Clear next steps you can act on'],
-    cta: 'Explore consultation',
-    href: COMMERCIAL_SERVICES.consultation.href,
-  },
-  {
-    name: 'Business systems review',
-    situation: 'Something isn’t working, but you’re not sure what needs to change?',
-    pricing: offerDisplay(introOffers.systemsReview),
-    deliverables: ['Review of one system or workflow', 'Detailed investigation', 'Prioritised improvement plan'],
-    cta: 'Explore systems review',
-    href: COMMERCIAL_SERVICES.systemsReview.href,
+    name: 'Technology Consultancy & Support',
+    situation: 'Need advice, a hand with your software or a problem sorted?',
+    pricing: { price: `From ${formatPrice(MINIMUM_FEE)}`, details: ['Includes two hours'] },
+    deliverables: ['Independent advice and help choosing software', 'Setting up and improving the tools you have', 'Small improvements and fixing problems'],
+    cta: 'Explore consultancy & support',
+    href: COMMERCIAL_SERVICES.support.href,
     featured: true,
   },
   {
-    name: 'Technology implementation',
-    situation: 'Ready to put a better solution in place?',
-    pricing: implementationDisplay,
-    deliverables: ['Workflow automation and integrations', 'Practical AI and custom software', 'Testing and handover'],
-    cta: 'Explore implementation',
+    name: 'Business Systems Review',
+    situation: 'Something could work better, but you’re not sure what should change?',
+    pricing: { price: `From ${formatPrice(DAY_RATE)}`, details: ['For an agreed scope'] },
+    deliverables: ['A close look at an agreed process or system', 'Where time is lost and why', 'Practical recommendations in writing'],
+    cta: 'Explore systems review',
+    href: COMMERCIAL_SERVICES.systemsReview.href,
+  },
+  {
+    name: 'Software & Automation Projects',
+    situation: 'Want something built, connected or automated?',
+    pricing: { price: 'Individually quoted', details: ['Based on what the work involves'], words: true },
+    deliverables: ['Workflow automation and integrations', 'Internal tools and custom software', 'Practical AI where it earns its place'],
+    cta: 'Explore projects',
     href: COMMERCIAL_SERVICES.implementation.href,
   },
 ]
@@ -104,12 +97,9 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
       </ul>
 
       <div className="mt-6 text-sm leading-normal text-secondary md:text-right">
-        <p>
-          Proceed with implementation following a systems review and I&rsquo;ll credit the{' '}
-          {formatPrice(currentPrice(introOffers.systemsReview))} towards your project.
-        </p>
+        <p>These are starting points, not stages. We can begin with any of them, and the work can change as we learn more.</p>
         <p className="mt-2">
-          Not sure which is right for you?{' '}
+          Not sure which fits?{' '}
           <BookingCta
             location="service_cards"
             topic={topic}

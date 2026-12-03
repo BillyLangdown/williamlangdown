@@ -10,7 +10,7 @@ import { OG_IMAGE } from '@/lib/site'
 
 const title = 'Contact William Langdown | Technology Consultancy'
 const description =
-  'Contact William Langdown about automation, integrations, AI, custom software or websites. Based in Somerset, working with UK businesses.'
+  'Contact William Langdown about software problems, technology advice, automation or custom software. Based in Somerset, working with UK businesses.'
 const url = 'https://williamlangdown.com/contact'
 
 // One canonical for every ?service= and ?topic= variant.
@@ -49,10 +49,15 @@ export default async function ContactPage({ searchParams }: Props) {
               Let&rsquo;s discuss your business
             </h1>
             <p className="mb-8 mt-3 text-lead text-secondary">
-              Book a free 20-minute call or send me a message, whichever is easier.
+              Book a free 20-minute call or send me a message. It’s fine if you don’t know what the answer is yet.
             </p>
 
             <ContactOptions link={link} />
+
+            <p className="mt-6 text-body text-secondary">
+              I reply within one business day. We talk it through, and you get the next step and the likely cost
+              before anything starts.
+            </p>
 
             <div className="mt-8 border-t border-ink/10 pt-4">
               <p className="text-body text-secondary">Or contact me directly:</p>

@@ -170,7 +170,7 @@ export default async function ArticleLayout({ slug, title, summary, publishedAt,
         {/* An article with its own recommendation does not also need this. */}
         {!recommendation && (
           <ClosingCta heading="Looking for help with your business technology?" bookingLocation="article_end" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
-            Explore my consultancy services, from independent advice to hands-on implementation.
+            Advice, hands-on support, reviews and software projects.
           </ClosingCta>
         )}
       </main>

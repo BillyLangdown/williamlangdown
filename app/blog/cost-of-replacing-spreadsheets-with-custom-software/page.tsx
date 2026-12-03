@@ -3,16 +3,16 @@ import ArticleShell from '@/components/article/ArticleShell'
 import { ArticlePanel, ArticleTable } from '@/components/article/blocks'
 import { getGuide } from '@/lib/guides'
 import { guideMetadata } from '@/lib/article/guideMetadata'
-import { IMPLEMENTATION_FROM, currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { contactHref } from '@/lib/site'
 
 const guide = getGuide('cost-of-replacing-spreadsheets-with-custom-software')!
 export const metadata = guideMetadata(guide)
 export const revalidate = 3600
 
-const consultation = formatPrice(currentPrice(introOffers.consultation))
-const review = formatPrice(currentPrice(introOffers.systemsReview))
-const implementation = formatPrice(IMPLEMENTATION_FROM)
+const minimum = formatPrice(MINIMUM_FEE)
+const hourly = formatPrice(HOURLY_RATE)
+const review = formatPrice(REVIEW_FROM)
 
 const Source = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
@@ -27,10 +27,10 @@ export default function Page() {
       <h2>The short answer</h2>
       <p>
         There is no reliable single figure, because &ldquo;replacing a spreadsheet&rdquo; can mean a small tidy-up or a
-        system your whole business runs on. My own implementation work, including custom software, starts from{' '}
-        {implementation}. Prices can be a lot higher depending on the scope, because I want to put in the hours to make
-        sure what I build works well and is as safe to use as possible. That is my starting price in pounds sterling
-        (GBP). It is not a market average, and other suppliers and countries will differ.
+        system your whole business runs on. For my own work, the minimum is {minimum}, which includes two hours, then{' '}
+        {hourly} an hour, and larger projects are quoted individually. Custom software usually takes many days, because I
+        want to put in the hours to make sure what I build works well and is as safe to use as possible. These are my
+        prices in pounds sterling (GBP). They are not a market average, and other suppliers and countries will differ.
       </p>
       <p>
         The useful question is what an option costs to start and to keep running, compared with what it is likely to
@@ -140,8 +140,7 @@ export default function Page() {
       <ArticlePanel title="Every figure in this example is an assumption">
         <p>
           The business is made up. The software, build and running costs are not market prices or quotes. The build figure
-          of £4,000 is an assumed example for a project with a wider scope than my starting price. All amounts are in
-          GBP.
+          of £4,000 is an assumed example. All amounts are in GBP.
         </p>
       </ArticlePanel>
       <p>
@@ -208,25 +207,24 @@ export default function Page() {
         head={['Service', 'What it covers', 'Price']}
         rows={[
           [
-            <Link key="c" href="/services/technology-consultation">Technology consultation</Link>,
-            'A one-hour meeting, then an hour to research and write your plan',
-            consultation,
+            <Link key="c" href="/services/technology-support">Consultancy and support</Link>,
+            'Advice, setting up existing software and smaller improvements',
+            `From ${minimum}, including two hours`,
           ],
           [
             <Link key="r" href="/services/business-systems-review">Business systems review</Link>,
-            'One agreed system or workflow, with a prioritised improvement report',
-            review,
+            'An agreed system or process, with practical recommendations',
+            `From ${review}`,
           ],
           [
-            <Link key="i" href="/services/technology-implementation">Technology implementation</Link>,
-            'Individually scoped work to put an agreed solution in place',
-            `From ${implementation}`,
+            <Link key="i" href="/services/technology-implementation">Software and automation projects</Link>,
+            'Work to put an agreed solution in place',
+            'Individually quoted',
           ],
         ]}
       />
       <p>
-        If you proceed with implementation following a systems review, I&rsquo;ll credit the review fee towards a project
-        commissioned within 60 days. Implementation is paid 50% before work starts and 50% on delivery. Software
+        Smaller work is invoiced afterwards, and payment for larger projects is agreed individually. Software
         subscriptions and licences are separate and paid to their suppliers. If you are outside the UK, ask about currency
         and any tax that may apply before agreeing work.
       </p>

@@ -176,25 +176,6 @@ function Example({ section }: { section: Of<'example'> }) {
   )
 }
 
-function Credit({ section }: { section: Of<'credit'> }) {
-  return (
-    <Frame section={section}>
-      <div className="grid grid-cols-1 gap-4 rounded-surface bg-terracotta/[0.08] p-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:p-8">
-        {/* A supporting panel, so a smaller heading than a full section. */}
-        <h2 id={`${section.id}-heading`} className="text-balance font-display text-title text-ink">
-          {section.heading}
-        </h2>
-        <div>
-          <Paragraphs text={section.paragraphs} />
-          <TextLink href={section.link.href} className="mt-3 text-ink">
-            {section.link.label}
-          </TextLink>
-        </div>
-      </div>
-    </Frame>
-  )
-}
-
 function Pricing({ section }: { section: Of<'pricing'> }) {
   return (
     <Frame section={section}>
@@ -233,8 +214,6 @@ export default function ServiceSection({ section }: { section: Section }) {
       return <Capabilities section={section} />
     case 'example':
       return <Example section={section} />
-    case 'credit':
-      return <Credit section={section} />
     case 'pricing':
       return <Pricing section={section} />
   }

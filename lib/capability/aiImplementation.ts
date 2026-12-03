@@ -2,9 +2,7 @@ import { BookOpen, FileSearch, FileText, FlaskConical, Inbox, ListFilter, Mails,
 import type { CapabilityContent } from '@/lib/capability/types'
 import { ARTICLES, RELATED } from '@/lib/capability/related'
 import { contactHref } from '@/lib/site'
-import { IMPLEMENTATION_FROM, formatPrice } from '@/lib/servicePricing'
-
-const from = formatPrice(IMPLEMENTATION_FROM)
+import { MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
 
 export const aiImplementation: CapabilityContent = {
   key: 'aiImplementation',
@@ -131,8 +129,8 @@ export const aiImplementation: CapabilityContent = {
     },
     {
       q: 'How much does AI implementation cost?',
-      a: `It is priced like other automation work, which typically starts from ${from} for a properly scoped project. The final price depends on the task, the volume and how much testing it needs. AI provider usage is paid directly by you.`,
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The final price depends on the task, the volume and how much testing it needs. AI provider usage is paid directly by you.`,
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],
   articles: [ARTICLES.agentic, ARTICLES.cost],

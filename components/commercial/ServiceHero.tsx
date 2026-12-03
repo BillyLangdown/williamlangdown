@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Arrow from '@/components/system/Arrow'
 import CheckList from '@/components/system/CheckList'
+import { PRICING_HREF } from '@/components/system/PricingSummary'
 import PriceBlock from '@/components/system/PriceBlock'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
 import { heroGutterClass, primaryButtonClass, textLinkClass } from '@/components/system/styles'
@@ -56,14 +57,36 @@ export default function ServiceHero({ service }: { service: CommercialService })
                   <p key={line}>{line}</p>
                 ))}
               </div>
-              <Link href={service.enquiryHref} className={`group mt-6 w-full !justify-between !px-4 sm:!px-6 ${primaryButtonClass}`}>
-                {service.cta}
-                <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
-              </Link>
-              {callLocation && (
-                <p className="mt-3 text-center">
-                  <BookingCta location={callLocation} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`} />
+              {service.key !== 'websiteAudit' && (
+                <p className="mt-2">
+                  <Link href={PRICING_HREF} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`}>
+                    How pricing works
+                  </Link>
                 </p>
+              )}
+              {service.callFirst && callLocation ? (
+                <>
+                  <BookingCta location={callLocation} className={`group mt-4 w-full !justify-between !px-4 sm:!px-6 ${primaryButtonClass}`}>
+                    <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                  </BookingCta>
+                  <p className="mt-3 text-center">
+                    <Link href={service.enquiryHref} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`}>
+                      {service.cta}
+                    </Link>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Link href={service.enquiryHref} className={`group mt-4 w-full !justify-between !px-4 sm:!px-6 ${primaryButtonClass}`}>
+                    {service.cta}
+                    <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                  </Link>
+                  {callLocation && (
+                    <p className="mt-3 text-center">
+                      <BookingCta location={callLocation} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`} />
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </div>

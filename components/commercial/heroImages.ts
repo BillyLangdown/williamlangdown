@@ -10,7 +10,7 @@ const pool = (strength: number) =>
   `radial-gradient(ellipse 46% 52% at 24% 50%, rgba(10,24,48,${strength}) 0%, rgba(10,24,48,${(strength * 0.85).toFixed(2)}) 55%, rgba(10,24,48,0) 100%)`
 
 export const heroImages: Record<ServicePageKey, { src: string; position: string; shade: string }> = {
-  consultation: {
+  support: {
     src: '/images/hero-technology-consultation.webp',
     // The dark upper left carries the text; the folds sit low and to the right.
     position: 'object-[68%_70%] lg:object-[50%_6%]',

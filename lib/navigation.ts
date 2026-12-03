@@ -17,16 +17,16 @@ export const PRIMARY_NAV: NavLink[] = [
 // The three commercial services, under the /services hub. The homepage and
 // Services cards, the footer and the service pages all link from here.
 export const COMMERCIAL_SERVICES = {
-  consultation: {
-    label: 'Technology Consultation',
-    href: '/services/technology-consultation',
+  support: {
+    label: 'Technology Consultancy & Support',
+    href: '/services/technology-support',
   },
   systemsReview: {
     label: 'Business Systems Review',
     href: '/services/business-systems-review',
   },
   implementation: {
-    label: 'Technology Implementation',
+    label: 'Software & Automation Projects',
     href: '/services/technology-implementation',
   },
 }

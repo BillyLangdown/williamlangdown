@@ -7,17 +7,11 @@ export default function PriceBlock({ pricing, onNavy = false }: { pricing: Price
   const soft = onNavy ? 'text-bone/80' : 'text-secondary'
   return (
     <>
-      {pricing.label && (
-        <p
-          className={`text-meta ${
-            // Terracotta shades chosen for small-text contrast on each surface.
-            pricing.introductory ? `font-medium ${onNavy ? 'text-terracotta-light' : 'text-terracotta-deep'}` : soft
-          }`}
-        >
-          {pricing.label}
-        </p>
-      )}
-      <p className={`mt-1 text-[37px] font-semibold leading-[1.15] tracking-[-0.02em] tabular-nums ${strong}`}>{pricing.price}</p>
+      {pricing.label && <p className={`text-meta ${soft}`}>{pricing.label}</p>}
+      {/* Words keep the figure's line height, so neighbouring cards align. */}
+      <p className={`mt-1 font-semibold leading-[43px] tracking-[-0.02em] tabular-nums ${pricing.words ? 'text-[26px]' : 'text-[37px]'} ${strong}`}>
+        {pricing.price}
+      </p>
       {pricing.details.map((line, i) => (
         <p key={line} className={`mt-1 text-meta ${i === 0 ? `font-medium ${strong}` : soft}`}>
           {line}

@@ -79,9 +79,9 @@ export const webDigital: CapabilityContent = {
     {
       id: 'pricing',
       type: 'pricing',
-      heading: 'Website projects around £2,500',
+      heading: 'Website projects are quoted individually',
       paragraphs: [
-        'Some below and some above, depending on the scope. The price is agreed before work begins.',
+        'The price depends on the scope, and is agreed before work begins.',
         `If you want an opinion on your current website first, the UX & Conversion Audit is ${formatPrice(UX_AUDIT_PRICE)}: a recorded walkthrough of how clearly it communicates, builds trust and helps visitors get in touch, with practical recommendations.`,
       ],
       lead: 'The price depends on things such as:',
@@ -106,8 +106,8 @@ export const webDigital: CapabilityContent = {
     },
     {
       q: 'What affects the cost of a website project?',
-      a: 'The number and variety of pages, the content work needed, how you want to edit it, connections to other software and moving existing content. Projects are often around £2,500, some below and some above.',
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      a: 'The number and variety of pages, the content work needed, how you want to edit it, connections to other software and moving existing content. Each project is quoted individually.',
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
     {
       q: 'What happens after the website is launched?',

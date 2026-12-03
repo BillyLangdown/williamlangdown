@@ -7,17 +7,18 @@ import ExpertiseList, { expertise } from '@/components/services/ExpertiseList'
 import HowIWork from '@/components/services/HowIWork'
 import ClientProjects from '@/components/services/ClientProjects'
 import Faq from '@/components/services/Faq'
+import PricingSummary from '@/components/system/PricingSummary'
 import ClosingCta from '@/components/system/ClosingCta'
 import { breadcrumbSchema, graph, personRef } from '@/lib/schema'
 import { OG_IMAGE, absoluteUrl } from '@/lib/site'
 import { COMMERCIAL_SERVICES } from '@/lib/navigation'
-import { IMPLEMENTATION_FROM, currentPrice, introOffers } from '@/lib/servicePricing'
+import { MINIMUM_FEE, REVIEW_FROM } from '@/lib/servicePricing'
 import { MESSAGE_HREF } from '@/lib/booking'
 import type { Metadata } from 'next'
 
-const title = 'Technology Consultancy & Automation Services | William Langdown'
+const title = 'Technology Consultancy for Businesses | William Langdown'
 const description =
-  'Technology consultation, business systems reviews and implementation from an independent consultant in Somerset, working with businesses across the UK.'
+  'Technology consultancy and support, business systems reviews and software projects from an independent consultant in Somerset, working across the UK.'
 const url = 'https://williamlangdown.com/services'
 
 export const metadata: Metadata = {
@@ -28,13 +29,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
 }
 
-// Mirrors what the page shows. Prices come from the same data as the cards.
-const offer = (service: { label: string; href: string }, price: { price: number } | { from: number }) => ({
+// Mirrors what the page shows. Projects are quoted, so they carry no price.
+const offer = (service: { label: string; href: string }, from?: number) => ({
   '@type': 'Offer',
-  itemOffered: { '@type': 'Service', name: service.label, url: absoluteUrl(service.href.split('?')[0]), provider: personRef },
-  ...('price' in price
-    ? { price: price.price, priceCurrency: 'GBP' }
-    : { priceSpecification: { '@type': 'PriceSpecification', minPrice: price.from, priceCurrency: 'GBP' } }),
+  itemOffered: { '@type': 'Service', name: service.label, url: absoluteUrl(service.href), provider: personRef },
+  ...(from && { priceSpecification: { '@type': 'PriceSpecification', minPrice: from, priceCurrency: 'GBP' } }),
 })
 
 const offers = {
@@ -42,9 +41,9 @@ const offers = {
   '@id': `${url}#offers`,
   name: 'Consultancy services',
   itemListElement: [
-    offer(COMMERCIAL_SERVICES.consultation, { price: currentPrice(introOffers.consultation) }),
-    offer(COMMERCIAL_SERVICES.systemsReview, { price: currentPrice(introOffers.systemsReview) }),
-    offer(COMMERCIAL_SERVICES.implementation, { from: IMPLEMENTATION_FROM }),
+    offer(COMMERCIAL_SERVICES.support, MINIMUM_FEE),
+    offer(COMMERCIAL_SERVICES.systemsReview, REVIEW_FROM),
+    offer(COMMERCIAL_SERVICES.implementation),
   ],
 }
 
@@ -64,8 +63,9 @@ export default function ServicesPage() {
       <Nav />
       <main className="bg-bone">
         <ServicesHero />
-        {/* The homepage's own component, unchanged. */}
-        <CommercialServices />
+        {/* The homepage's cards, with the full pricing in place of the short note. */}
+        <CommercialServices pricingNote={false} />
+        <PricingSummary />
         <ExpertiseList />
         <HowIWork />
         <ClientProjects />

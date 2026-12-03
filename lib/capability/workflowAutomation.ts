@@ -2,9 +2,7 @@ import { Bell, ChartColumn, ClipboardCheck, Copy, FileText, FlaskConical, Inbox,
 import type { CapabilityContent } from '@/lib/capability/types'
 import { ARTICLES, RELATED } from '@/lib/capability/related'
 import { contactHref } from '@/lib/site'
-import { IMPLEMENTATION_FROM, formatPrice } from '@/lib/servicePricing'
-
-const from = formatPrice(IMPLEMENTATION_FROM)
+import { MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
 
 export const workflowAutomation: CapabilityContent = {
   key: 'workflowAutomation',
@@ -120,8 +118,8 @@ export const workflowAutomation: CapabilityContent = {
   faqs: [
     {
       q: 'How much does workflow automation cost?',
-      a: `Automation implementations typically start from ${from}. The price moves with the number of systems, whether they offer an API, the state of the data and how much testing the process needs. Subscriptions for the tools involved are paid to their suppliers.`,
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The price moves with the number of systems, whether they offer an API, the state of the data and how much testing the process needs. Subscriptions for the tools involved are paid to their suppliers.`,
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
     {
       q: 'Which business processes are suitable for automation?',
@@ -153,9 +151,8 @@ export const workflowAutomation: CapabilityContent = {
   },
   meta: {
     title: 'Workflow Automation Consultant UK | William Langdown',
-    description: `Workflow automation for enquiries, follow-ups, onboarding, documents and reporting, using your existing software. From ${from}.`,
+    description: `Workflow automation for enquiries, follow-ups, onboarding, documents and reporting, using your existing software. Somerset-based, working UK-wide.`,
     schemaName: 'Workflow automation',
     serviceType: 'Business workflow automation',
-    priceFrom: IMPLEMENTATION_FROM,
   },
 }

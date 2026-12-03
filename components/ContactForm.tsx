@@ -195,7 +195,7 @@ function Form({ link }: { link: EnquiryLink }) {
         <Field
           id="message"
           label="Tell me a little about your business and what you need"
-          hint={isAudit ? 'You came from the UX & Conversion Audit, so please include your website address.' : undefined}
+          hint={isAudit ? 'You came from the UX & Conversion Audit, so please include your website address.' : 'Please don’t include passwords.'}
           error={errors.message}
           className="sm:col-span-2"
         >

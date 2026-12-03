@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import ArticleShell from '@/components/article/ArticleShell'
 import { ArticleTable } from '@/components/article/blocks'
-import { currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { getGuide } from '@/lib/guides'
 import { articleSettings } from '@/lib/article/settings'
 import { absoluteUrl, contactHref } from '@/lib/site'
@@ -40,8 +40,7 @@ const AUTOMATE_ARTICLE = 'automate-or-replace-business-spreadsheets'
 const CLEANING_ARTICLE = 'cleaning-staff-scheduling-spreadsheets'
 const PROPERTY_ARTICLE = 'excel-vs-property-maintenance-software'
 
-const offer = introOffers.systemsReview
-const reviewPrice = formatPrice(currentPrice(offer))
+const reviewPrice = formatPrice(REVIEW_FROM)
 
 export default function Page() {
   return (
@@ -266,10 +265,8 @@ export default function Page() {
       <p>
         I help with the second and third. My{' '}
         <Link href="/services/spreadsheet-replacement">spreadsheet replacement page</Link> explains how I approach it. A{' '}
-        <Link href="/services/business-systems-review">business systems review</Link> looks at one agreed system or
-        workflow and ends in a prioritised improvement report. It is currently {reviewPrice}
-        {offer.active && ` (normally ${formatPrice(offer.standardPrice)})`}. If you proceed with implementation following
-        the review, I&rsquo;ll credit the review fee towards a project commissioned within 60 days.
+        <Link href="/services/business-systems-review">business systems review</Link> looks at an agreed system or
+        workflow and ends in practical recommendations in writing. It starts from {reviewPrice}.
       </p>
 
       <h2>Common questions</h2>

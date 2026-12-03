@@ -14,6 +14,8 @@ const nextConfig = {
       // Consolidation, 2026-11-28 (docs/route-inventory.md). Every destination
       // is final, so there are no chains.
       { source: '/pricing', destination: '/services', permanent: true },
+      // Consultancy and support replaced the fixed consultation, 2026-12.
+      { source: '/services/technology-consultation', destination: '/services/technology-support', permanent: true },
       { source: '/services/technology-automation', destination: '/services', permanent: true },
       { source: '/about-us', destination: '/about', permanent: true },
       // The free website quiz is retired; it already led people to the audit.

@@ -10,10 +10,13 @@ businesses across the UK. One person, speaking as "I", never "we" and never an a
 Hero statement, and the homepage H1: "Helping businesses make better use of technology."
 Lead statement: "I help businesses solve problems with technology."
 
-Commercial offers, in this order (figures live in `lib/servicePricing.ts`):
-1. Technology consultation: introductory £99, normally £150.
-2. Business systems review: introductory £395, normally £559.
-3. Technology implementation: projects from £1,500.
+Kinds of work, in this order (figures live in `lib/servicePricing.ts`):
+1. Technology Consultancy & Support: from £150, including two hours.
+2. Business Systems Review: from £520, for an agreed scope.
+3. Software & Automation Projects: individually quoted.
+
+One pricing model: £150 minimum, £65 an additional hour, £520 for eight hours, invoiced
+after the work. These are kinds of problem, not price models or stages.
 
 Supporting capabilities (workflow automation, integrations, AI implementation, custom
 software, websites and digital) are not separate commercial products.

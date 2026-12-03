@@ -20,7 +20,7 @@ export const guides: Guide[] = [
     description:
       'What drives the cost of workflow automation: systems, APIs, data quality, human review, testing, subscriptions and maintenance, with honest guidance on what to expect before you ask for a quote.',
     publishedAt: '2026-10-15',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-12-03',
     tags: ['Automation', 'Pricing'],
     cover: { src: '/images/article-automation-cost.webp', alt: '', width: 1672, height: 941 },
   },
@@ -31,7 +31,7 @@ export const guides: Guide[] = [
       'A practical guide to deciding between keeping a spreadsheet, connecting your tools, automating around it or building an internal tool, including warning signs, costs and migration risks.',
     publishedAt: '2026-10-15',
     // Set to the day this rewrite is published.
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-03',
     tags: ['Custom software', 'Spreadsheets'],
     cover: { src: '/images/spreadsheet-replacement-guide.webp', alt: 'A laptop, printed documents and a pen on a wooden desk, seen from above', width: 1672, height: 941 },
   },
@@ -62,6 +62,7 @@ export const guides: Guide[] = [
       'What drives the cost, how starting and ownership costs differ, and a worked three year example showing why recovered time is not the same as saved cash.',
     // Set to the day it is published.
     publishedAt: '2026-11-30',
+    updatedAt: '2026-12-03',
     tags: ['Spreadsheets', 'Pricing'],
     cover: { src: '/images/spreadsheet-replacement-costs.svg', alt: 'Illustration of a large first block followed by repeating smaller layers, with a grid and a rising line', width: 1672, height: 941, share: '/images/spreadsheet-replacement-costs.webp' },
   },

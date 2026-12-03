@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ...(isProduction ? {} : { robots: { index: false, follow: false } }),
   title: 'Workflow Automation & Software Consultant | William Langdown',
   description:
-    'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+    'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
   // No canonical here: pages without their own would all claim to be the homepage.
   icons: {
     icon: '/favicon.ico',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: 'Workflow Automation & Software Consultant | William Langdown',
     description:
-      'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+      'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
     url: 'https://williamlangdown.com',
     siteName: 'William Langdown',
     locale: 'en_GB',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Workflow Automation & Software Consultant | William Langdown',
     description:
-      'Independent consultant in Somerset working UK-wide. Workflow automation, software integrations, practical AI and custom software, plus websites and UX.',
+      'Independent technology consultant in Somerset working UK-wide. Advice, software setup and support, workflow automation, integrations and custom software.',
   },
 }
 

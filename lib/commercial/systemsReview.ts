@@ -8,22 +8,22 @@ import {
   Unplug,
   Waypoints,
 } from 'lucide-react'
-import { currentPrice, formatPrice, introOffers, offerDisplay } from '@/lib/servicePricing'
+import { REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import type { CommercialService } from './types'
 
-const fee = formatPrice(currentPrice(introOffers.systemsReview))
+const from = formatPrice(REVIEW_FROM)
 
 export const systemsReview: CommercialService = {
   key: 'systemsReview',
   path: '/services/business-systems-review',
-  title: 'Business systems review',
-  intro:
-    'Understand where an existing business system or process is causing unnecessary work, inefficiency or frustration, and receive a clear plan for improving it.',
-  cta: 'Enquire about a systems review',
+  title: 'Business Systems Review',
+  intro: 'For when a process or system is causing extra work and it isn’t clear what should change.',
+  cta: 'Send a message',
+  callFirst: true,
   enquiryHref: '/contact?service=business-systems-review',
-  pricing: offerDisplay(introOffers.systemsReview),
-  deliverables: ['One agreed business system or workflow', 'Detailed investigation', 'Prioritised improvement report'],
-  engagement: ['The scope is agreed before work begins.'],
+  pricing: { price: `From ${from}`, details: ['For an agreed scope'] },
+  deliverables: ['We agree what to look at before I start', 'I find where the difficulties are and why', 'You get practical recommendations in writing'],
+  engagement: [`${from} is eight hours of work, which may suit one contained process. Wider reviews take longer and are quoted first. It isn’t a review of your whole business in a day.`],
   sections: [
     {
       id: 'who',
@@ -65,7 +65,7 @@ export const systemsReview: CommercialService = {
         'Establishing requirements for an improved process',
         'Assessing suitable technology and non-technology improvements, including feasibility, cost and security',
       ],
-      note: 'This is a review of the agreed system or workflow. It is not an audit of every department, system or process, and I do not offer management or general operational consultancy.',
+      note: 'The size of the review depends on what we agree to look at, and wider reviews take longer. If you have one small question, consultancy and support is the better place to start. This is not an audit of every department, system or process, and I do not offer management or general operational consultancy.',
     },
     {
       id: 'example',
@@ -80,26 +80,15 @@ export const systemsReview: CommercialService = {
       recommendationsHeading: 'Recommendations might include',
       recommendations: ['A centralised process for requests', 'Shared visibility of shift changes', 'Automated notifications'],
     },
-    {
-      id: 'credit',
-      type: 'credit',
-      heading: 'If you go on to implementation',
-      paragraphs: [
-        `Proceed with implementation following a systems review and I’ll credit the ${fee} towards your project.`,
-        'The credit is the review fee that applies to you. It is deducted from the agreed price of an implementation project commissioned within 60 days.',
-        'Implementation is optional. You keep the report whatever you decide, and you can carry out the recommendations yourself, give them to another provider or ask me to do the work.',
-      ],
-      link: { href: '/blog/how-much-does-business-workflow-automation-cost-uk', label: 'What workflow automation typically costs' },
-    },
   ],
   faqs: [
     {
       q: 'What is included in a business systems review?',
-      a: 'An investigation of one agreed system or workflow, a written report with findings and prioritised recommendations, and a follow-up conversation. The scope is agreed before work begins.',
+      a: 'An investigation of an agreed system or workflow, a written report with findings and prioritised recommendations, and a follow-up conversation. The scope is agreed before work begins.',
     },
     {
       q: 'Can you review more than one workflow?',
-      a: 'One review covers one agreed system or workflow. If you want to look at more, we can discuss that separately before any work begins.',
+      a: 'Yes. It changes how long the review takes, so we agree the scope and cost before any work begins.',
     },
     {
       q: 'Will you need access to our existing software?',
@@ -111,7 +100,7 @@ export const systemsReview: CommercialService = {
     },
     {
       q: 'Is implementation included?',
-      a: 'No. Implementation is optional, and is scoped and priced separately.',
+      a: 'No. Carrying out the recommendations is optional, and is agreed and priced separately.',
     },
     {
       q: 'Can I implement the recommendations myself?',
@@ -119,11 +108,11 @@ export const systemsReview: CommercialService = {
     },
     {
       q: 'How do I pay for a systems review?',
-      a: '50% before it starts and 50% when you receive the report.',
+      a: 'We agree the scope and cost first, and I invoice after the work. For a larger review we agree the payment arrangements beforehand.',
     },
     {
       q: 'How long does a review take?',
-      a: 'Usually within 10 working days of receiving what I need. We’ll confirm timing first.',
+      a: 'It depends on the scope. We agree a realistic time before work starts.',
     },
     {
       q: 'How much of my time will you need?',
@@ -134,10 +123,7 @@ export const systemsReview: CommercialService = {
       a: 'We plan any changes around your working day and discuss likely disruption beforehand.',
     },
   ],
-  callOption: {
-    location: 'systems_review_closing',
-    note: 'A review investigates one system or workflow in detail and documents what I find. If you’d like to talk about whether it suits your situation first, you can, although it isn’t required.',
-  },
+  callOption: { note: '', location: 'systems_review_closing' },
   closing: {
     heading: 'Is a process causing problems?',
     body: 'Tell me which system or workflow you have in mind, and we can discuss whether a review would help.',
@@ -145,7 +131,7 @@ export const systemsReview: CommercialService = {
   meta: {
     title: 'Business Systems & Workflow Review | William Langdown',
     description:
-      'Identify inefficiencies in your business systems and workflows with a structured review, practical recommendations and a prioritised improvement plan.',
+      `A review of an agreed business system or workflow, with practical recommendations in writing. From ${from}.`,
     serviceType: 'Business systems and workflow review',
   },
 }

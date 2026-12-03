@@ -3,7 +3,7 @@ export const SITE_NAME = 'William Langdown'
 
 // Date the commercial pages were last substantively revised. Used for
 // sitemap lastModified so it reflects real edits rather than "now".
-export const SITE_UPDATED = '2026-11-30'
+export const SITE_UPDATED = '2026-12-03'
 
 export const PERSON_ID = `${SITE_URL}/#person`
 export const BUSINESS_ID = `${SITE_URL}/#service`

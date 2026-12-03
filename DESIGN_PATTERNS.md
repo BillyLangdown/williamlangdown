@@ -46,8 +46,8 @@ All patterns: headings are left aligned to the section edge. Functional patterns
 - **Purpose:** compare the three offers. Only for these offers.
 - **Implementation:** `CommercialServices.tsx`, `ServiceCards.tsx`, `lib/servicePricing.ts`,
   `PriceBlock.tsx` and `CheckList.tsx`. Centred heading. Three equal cards on subgrid rows:
-  title, description, price, inclusions, full width button. The systems review card is navy;
-  the others are `paper` with a faint navy border. The whole card is clickable through the
+  title, description, price, inclusions, full width button. The consultancy and support card is
+  navy; the others are `paper` with a faint navy border. The whole card is clickable through the
   button. Notes sit below, right aligned from 768. Also used on Services.
 - **Responsive:** three columns from 1024, stacked below.
 - **Rejected on 2026-11-27, do not reintroduce:** a navy frame around the offers, one
@@ -136,8 +136,9 @@ from `lib/servicePricing.ts`.
 
 ### Hero (`ServiceHero.tsx`)
 From 1024: 60/40, vertically centred, at least 520px. Title and introduction in bone, and a
-`paper` price panel with `PriceBlock`, `CheckList`, terms and one solid navy button. This is
-the only enquiry button in the hero. Each photograph has its own crop and a soft navy pool
+`paper` price panel with `PriceBlock`, `CheckList`, terms, a pricing link and one solid navy
+button: the enquiry, or the free call where the page sets `callFirst`. `PricingSummary.tsx`
+holds the full pricing (on /services) and the short note under the cards and on capability pages. Each photograph has its own crop and a soft navy pool
 behind the text (`heroImages.ts`), leaving the rest of the image unshaded. Below 1024 the
 photograph is an unshaded band (208px, 256px from 640) above the text and panel.
 Images: `public/images/hero-{service}.webp`, 1672 by 941.
@@ -154,7 +155,6 @@ Use these types only. Alternate centred and left headings, and contained and ope
 | `scope` | Explanation beside a ruled list in a `paper` panel |
 | `capabilities` | Left heading, `CapabilityRows readable` |
 | `example` | One `bone-deep` surface: existing situation beside possible recommendations |
-| `credit` | `terracotta` at 8% surface, `text-title` heading. Not a badge or banner |
 | `pricing` | Explanation beside a `paper` panel of price factors |
 
 Section padding is 38px mobile and 52px from 768; `deliverables` and `stages` use 48px and

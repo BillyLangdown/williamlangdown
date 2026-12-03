@@ -1,12 +1,11 @@
 import { ClipboardCheck, Copy, DatabaseBackup, Eye, FileSearch, GraduationCap, ListChecks, LockKeyhole, PlayCircle, Search, Signpost, Users } from 'lucide-react'
 import type { CapabilityContent } from '@/lib/capability/types'
 import { ARTICLES, RELATED } from '@/lib/capability/related'
-import { IMPLEMENTATION_FROM, currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { contactHref } from '@/lib/site'
 
-const consultation = formatPrice(currentPrice(introOffers.consultation))
-const review = formatPrice(currentPrice(introOffers.systemsReview))
-const implementation = formatPrice(IMPLEMENTATION_FROM)
+const minimum = formatPrice(MINIMUM_FEE)
+const review = formatPrice(REVIEW_FROM)
 
 /* A problem-led way into the three existing offers. It is not a fourth service
    and has no price of its own. */
@@ -120,7 +119,7 @@ export const spreadsheetReplacement: CapabilityContent = {
       heading: 'How to begin',
       paragraphs: [
         'Start with a free 20-minute call. You don’t need to know which software or solution you need.',
-        `If you want to go further, there is no separate spreadsheet package. A technology consultation (${consultation}) answers a focused question. A business systems review (${review}) investigates one system or workflow. Implementation starts from ${implementation} and is scoped individually. You can start with whichever fits, and none requires another.`,
+        `If you want to go further, there is no separate spreadsheet package. Consultancy and support (from ${minimum}) suits a focused question or a small change. A business systems review (from ${review}) looks at an agreed process. Larger software work is quoted. You can start with whichever fits, and none requires another.`,
       ],
       lead: 'It helps if you can tell me:',
       items: [
@@ -130,20 +129,20 @@ export const spreadsheetReplacement: CapabilityContent = {
         'What other software is involved',
         'What you would like to be different',
       ],
-      link: { href: '/services/technology-implementation', label: 'How implementation is priced' },
+      link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],
   faqs: [
     {
       q: 'How much does it cost to replace a spreadsheet?',
-      a: `It depends on what needs to change, and sometimes little needs building. My implementation projects start from ${implementation}. Prices can be a lot higher depending on the scope, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. Software subscriptions are separate.`,
+      a: `It depends on what needs to change, and sometimes little needs building. The minimum is ${minimum}, including two hours, and larger work is quoted. Custom software usually takes many days, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. Software subscriptions are separate.`,
       link: { href: `/blog/${ARTICLES.replacementCost}`, label: 'What affects the cost' },
     },
     { q: 'Do I need custom software?', a: 'Not necessarily. A clearer spreadsheet, a connection, some automation or an existing product may be more suitable. I check those first.' },
     { q: 'Can we keep the software we already use?', a: 'Where practical. I look at improving and connecting existing systems before recommending replacements. What is possible depends on what each product allows.' },
     { q: 'Will it disrupt my business?', a: 'We plan any changes around your working day and discuss likely disruption beforehand.' },
     { q: 'What happens to the data in our spreadsheets?', a: 'We agree what needs moving, tidy it, test with a sample and check the results before relying on the new system. You should keep a copy of the original.' },
-    { q: 'How long does it take?', a: 'It depends on the project. We agree timing before work starts. A business systems review report is usually ready within 10 working days of receiving what I need, and we confirm timing first.' },
+    { q: 'How long does it take?', a: 'It depends on the work. We agree a realistic time before it starts.' },
     { q: 'Have you replaced spreadsheets for clients before?', a: 'I have not published a spreadsheet replacement case study. The examples on this page are illustrations. My published client work is website and digital design and development.' },
   ],
   articles: [ARTICLES.spreadsheets, ARTICLES.automateOrReplace, ARTICLES.replacementCost],

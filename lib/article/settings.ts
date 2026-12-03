@@ -1,4 +1,4 @@
-import { UX_AUDIT_PRICE, currentPrice, formatPrice, introOffers } from '@/lib/servicePricing'
+import { UX_AUDIT_PRICE, formatPrice } from '@/lib/servicePricing'
 
 /* Per article settings that do not belong in the body: the search metadata
    recommended by the SEO plan of 26 November 2026, topical related reading and

@@ -8,7 +8,7 @@ const areas = [
   { Icon: Clock3, title: 'Everyday processes', body: 'Reducing repetitive work and unnecessary admin.' },
   { Icon: Unplug, title: 'Business software', body: 'Getting your existing systems working together.' },
   { Icon: Sheet, title: 'Internal systems', body: 'Improving spreadsheets, tools and outdated processes.' },
-  { Icon: Signpost, title: 'Technology advice', body: 'Working out what you need and what you don’t.' },
+  { Icon: Signpost, title: 'Advice and support', body: 'Choosing, setting up and sorting out your software.' },
 ]
 
 /* Personal introduction and the areas I help with. Mounted by Hero.tsx, on

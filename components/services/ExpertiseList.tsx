@@ -1,4 +1,4 @@
-import { AppWindow, CodeXml, Sparkles, Unplug, Workflow } from 'lucide-react'
+import { AppWindow, CodeXml, Settings2, Sparkles, Unplug, Workflow } from 'lucide-react'
 import CapabilityRows from '@/components/system/CapabilityRows'
 import SectionHeading from '@/components/system/SectionHeading'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
@@ -6,6 +6,12 @@ import { servicesSectionClass } from '@/components/services/sectionFrame'
 
 // Capabilities, not packages: no prices here.
 export const expertise = [
+  {
+    href: '/services/technology-support',
+    name: 'Microsoft 365, Google Workspace and business software',
+    body: 'Choose, set up and improve the tools you use, and look into problems with them.',
+    Icon: Settings2,
+  },
   {
     href: '/services/workflow-automation',
     name: 'Workflow automation',

@@ -14,7 +14,7 @@ export const websiteAudit: CommercialService = {
     'I’ll review how well your website explains what you do, earns trust and helps visitors get in touch, and tell you what I’d change and what I’d leave alone.',
   cta: 'Request an audit',
   enquiryHref: enquiry,
-  pricing: { label: 'Fixed price', price, details: ['Recorded review of about 15 minutes and written recommendations'], introductory: false },
+  pricing: { label: 'Fixed price', price, details: ['Recorded review of about 15 minutes and written recommendations'] },
   deliverables: ['Recorded walkthrough of your website', 'Short written list of recommendations', 'What I think you should prioritise first'],
   engagement: ['Sending an enquiry does not take payment.', 'Include your website address in your message.'],
   sections: [
@@ -64,7 +64,7 @@ export const websiteAudit: CommercialService = {
     { q: 'Will the audit increase my enquiries or sales?', a: 'I cannot promise that. I do not promise specific increases, because results depend on what is done with the recommendations.' },
     { q: 'Does the audit include making the changes?', a: 'No. You receive the walkthrough and recommendations. You can make the changes yourself, pass them to whoever looks after your website or ask me to help with some or all of it.' },
     { q: 'What do I need to send?', a: 'Your website address, through the contact form. It also helps to say what you want the website to achieve.' },
-    { q: 'Is this the same as a business systems review?', a: 'No. The audit looks at your website as a visitor experiences it. A business systems review investigates one agreed system or workflow inside your business.' },
+    { q: 'Is this the same as a business systems review?', a: 'No. The audit looks at your website as a visitor experiences it. A business systems review investigates an agreed system or workflow inside your business.' },
   ],
   related: {
     heading: 'Related help',
