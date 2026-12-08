@@ -35,6 +35,10 @@ export interface CaseStudyShell {
   /** Anything that belongs after the outcome, such as client feedback. */
   after?: React.ReactNode
   related: { href: string; label: string }[]
+  /** Off where no other published project is comparable. Default on. */
+  relatedProjects?: boolean
+  /** Replaces the default closing call to action. */
+  closing?: { heading: string; body: string; links?: { label: string; href: string }[] }
 }
 
 function Detail({ term, children }: { term: string; children: React.ReactNode }) {
@@ -117,6 +121,7 @@ export default function CaseStudyLayout(study: CaseStudyShell) {
 
         {study.after}
 
+        {study.relatedProjects !== false && (
         <section data-nav-theme="light" aria-labelledby="more-projects-heading" className={innerSectionClass}>
           <div className={homeSectionWidthClass}>
             <SectionHeading id="more-projects-heading" title="Related projects" action={<TextLink href="/case-studies">All selected work</TextLink>} />
@@ -141,9 +146,14 @@ export default function CaseStudyLayout(study: CaseStudyShell) {
             </p>
           </div>
         </section>
+        )}
 
-        <ClosingCta heading="What does your business need to solve?" bookingLocation="case_study_closing" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
-          Tell me what you are trying to achieve and what is getting in the way, and I will say whether I can help.
+        <ClosingCta
+          heading={study.closing?.heading ?? 'What does your business need to solve?'}
+          bookingLocation="case_study_closing"
+          links={study.closing?.links ?? [{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}
+        >
+          {study.closing?.body ?? 'Tell me what you are trying to achieve and what is getting in the way, and I will say whether I can help.'}
         </ClosingCta>
       </main>
       <Footer system />

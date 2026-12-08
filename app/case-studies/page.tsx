@@ -14,7 +14,7 @@ import type { Metadata } from 'next'
 const url = 'https://williamlangdown.com/case-studies'
 const title = 'Selected Work and Case Studies | William Langdown'
 const description =
-  'Three client projects where research, design and technology were used to address real business requirements, from online booking to website performance.'
+  'Client projects where research, design and technology were used to address real business requirements, from online booking and email infrastructure to website performance.'
 
 export const metadata: Metadata = {
   title,

@@ -55,8 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  // The hand-built case study, listed here in case Sanity does not return it.
-  const staticCaseStudies: MetadataRoute.Sitemap = ['planning-enforcement-advisory']
+  // The hand-built case studies, listed here in case Sanity does not return it.
+  const staticCaseStudies: MetadataRoute.Sitemap = ['planning-enforcement-advisory', 'informed-decisions']
     .filter((slug) => !caseStudies.some((s) => s.slug.current === slug))
     .map((slug) => ({
       url: `${BASE}/case-studies/${slug}`,

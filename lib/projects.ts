@@ -1,4 +1,4 @@
-/* The three published client projects, as the listing and each case study's
+/* The published client projects, as the listing and each case study's
    related projects show them. Images are existing project assets at their own
    proportions. */
 export interface Project {
@@ -18,6 +18,18 @@ export const PROJECTS: Project[] = [
     image: {
       src: '/images/pea-situation-mockups.png',
       alt: 'The Planning Enforcement Advisory on device: the notice explainer, situation router, PCN steps and site navigation',
+      width: 1536,
+      height: 1024,
+    },
+  },
+  {
+    slug: 'informed-decisions',
+    name: 'Informed Decisions',
+    objective: 'Untangling a fragmented business email infrastructure.',
+    summary: 'Rejected emails, spam and missing website enquiries traced across three providers, and active email brought together in Microsoft 365.',
+    image: {
+      src: '/images/informed-decisions-email-map.png',
+      alt: 'Before and after diagrams of the business email setup: email routed to Fasthosts with two support@ mailboxes and missing DNS records, then active email in Microsoft 365 with Fasthosts kept for old email',
       width: 1536,
       height: 1024,
     },
