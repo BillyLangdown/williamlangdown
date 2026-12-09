@@ -21,6 +21,19 @@ interface Item {
 
 const items: Item[] = [
   {
+    name: 'Informed Decisions',
+    tag: 'Investigation / IT Consultancy',
+    note: 'Untangling a small organisation’s business email.',
+    results: [
+      { value: '3', label: 'Addresses verified' },
+      { value: '£0', label: 'New subscriptions' },
+    ],
+    // Photo: Ed Hardie on Unsplash (Unsplash License).
+    media: { src: '/images/informed-decisions-outlook.jpg', caption: 'Microsoft 365 and Outlook' },
+    href: '/case-studies/informed-decisions',
+    deviceMockup: true,
+  },
+  {
     name: 'Building Ventilation Services',
     tag: 'Audit / Design / Build',
     note: 'A new website for a ventilation contractor.',
@@ -67,7 +80,7 @@ export default function SecondaryWork({
       {word && <BackgroundWord word={word} color="#10233F" opacity={0.045} parallax className="top-10 -left-1 md:top-12" />}
       <div className={`relative z-10 ${containerClass}`}>
         <p className="text-sm font-semibold text-secondary mb-8">{label}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
           {items.map((item) => {
             const inner = (
               <>
