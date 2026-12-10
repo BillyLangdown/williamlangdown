@@ -39,6 +39,10 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
     apple: '/favicon.ico',
   },
+  // ChatGPT business profile ownership check.
+  other: {
+    'business-profile-verification': 'u0fXgytYLBM11Gureo4ysGEX1uimUY62Y5kpV9-6YBg',
+  },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Workflow Automation & Software Consultant | William Langdown',
