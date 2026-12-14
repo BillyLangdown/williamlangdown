@@ -8,21 +8,22 @@ const hourly = formatPrice(HOURLY_RATE)
 export const implementation: CommercialService = {
   key: 'implementation',
   path: '/services/technology-implementation',
-  title: 'Software & Automation Projects',
-  intro: 'Building, connecting and improving the technology your business works with, from a small automation to custom software.',
+  title: 'Technology Implementation Projects',
+  intro: 'Choosing, implementing and connecting the technology your business works with, from a small improvement to custom software.',
   cta: 'Send a message',
   callFirst: true,
   enquiryHref: '/contact?service=technology-implementation',
   pricing: { price: 'Individually quoted', details: [], words: true },
   deliverables: ['Scope and price agreed before work begins', 'Existing tools considered before building anything', 'Tested and handed over so you can use it'],
-  engagement: [`Small jobs can be done by the hour, from ${minimum}. You don’t need a review first.`],
+  engagement: [`Smaller pieces of work start at ${minimum}, which covers up to two hours. You don’t need a review first.`],
   sections: [
     {
       id: 'who',
       type: 'statement',
       heading: 'Who it is for',
       paragraphs: [
-        'Businesses that want to introduce, improve or connect technology to address an agreed business requirement.',
+        'Businesses that want to introduce, improve or connect technology to solve a particular problem.',
+        'That might mean choosing and setting up software, connecting systems, improving a process, building an internal tool or using AI where it helps.',
         'You don’t need a review first. If we can understand the job from a conversation, we can start.',
       ],
     },
@@ -71,7 +72,7 @@ export const implementation: CommercialService = {
       type: 'pricing',
       heading: 'Pricing based on your requirements',
       paragraphs: [
-        `Small pieces of work start at ${minimum}, which includes two hours, with further time at ${hourly} an hour. Larger ones are quoted for the whole job. Either way, you agree the cost first.`,
+        `Smaller pieces of work start at ${minimum}, which covers up to two hours, with additional hours at ${hourly}. Larger ones are quoted for the whole job. Either way, you agree the cost first.`,
         'Custom software usually takes many days, because it needs testing and looking after, and I’ll be clear about that before you commit.',
       ],
       lead: 'The final price may depend on:',
@@ -95,7 +96,7 @@ export const implementation: CommercialService = {
     },
     {
       q: 'How much will my project cost?',
-      a: `It depends on the work. The minimum is ${minimum}, small jobs are charged by the hour and larger projects are quoted. You approve the cost first.`,
+      a: `It depends on the work. Smaller pieces of work start at ${minimum} and larger projects are quoted. You approve the cost first.`,
     },
     {
       q: 'Will we need to purchase additional software?',
@@ -132,8 +133,8 @@ export const implementation: CommercialService = {
     body: 'Tell me what you want to improve or build, and we can discuss what it would involve.',
   },
   meta: {
-    title: 'Software & Automation Projects | William Langdown',
-    description: 'Workflow automation, software integrations, practical AI and custom software for UK businesses, quoted around the work involved.',
-    serviceType: 'Software and automation projects',
+    title: 'Technology Implementation Projects | William Langdown',
+    description: 'Software selection and implementation, systems integration, process improvement, internal tools and practical AI for UK businesses.',
+    serviceType: 'Technology implementation',
   },
 }

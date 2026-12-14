@@ -17,9 +17,9 @@ export const SERVICE_SUMMARIES: Record<ServiceKey, { name: string; href: string;
     cta: 'Explore systems review',
   },
   implementation: {
-    name: 'Software & Automation Projects',
+    name: 'Technology Implementation Projects',
     href: COMMERCIAL_SERVICES.implementation.href,
-    body: 'Building, connecting or automating, from a small job to custom software.',
-    cta: 'Explore projects',
+    body: 'Choosing, connecting and putting technology in place, from a small change to custom software.',
+    cta: 'Explore implementation',
   },
 }

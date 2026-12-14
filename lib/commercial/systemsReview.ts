@@ -21,9 +21,9 @@ export const systemsReview: CommercialService = {
   cta: 'Send a message',
   callFirst: true,
   enquiryHref: '/contact?service=business-systems-review',
-  pricing: { price: `From ${from}`, details: ['For an agreed scope'] },
+  pricing: { price: `From ${from}`, details: ['For a clearly scoped review'] },
   deliverables: ['We agree what to look at before I start', 'I find where the difficulties are and why', 'You get practical recommendations in writing'],
-  engagement: [`${from} is eight hours of work, which may suit one contained process. Wider reviews take longer and are quoted first. It isn’t a review of your whole business in a day.`],
+  engagement: [`${from} covers a clearly scoped review that fits within eight hours, including the investigation, written recommendations and a follow-up conversation. More extensive reviews are quoted individually.`],
   sections: [
     {
       id: 'who',

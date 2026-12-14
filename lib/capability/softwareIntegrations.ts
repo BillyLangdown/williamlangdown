@@ -135,7 +135,7 @@ export const softwareIntegrations: CapabilityContent = {
     },
     {
       q: 'How much does an integration cost?',
-      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The aim is fewer manual copies and fewer mismatches.`,
+      a: `Paid work starts at ${formatPrice(MINIMUM_FEE)}, which covers up to two hours. Larger work is quoted once I understand it. The aim is fewer manual copies and fewer mismatches.`,
       link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],

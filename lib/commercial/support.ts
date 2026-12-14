@@ -1,5 +1,5 @@
 import { AppWindow, ArrowUpDown, Compass, Wrench } from 'lucide-react'
-import { MINIMUM_FEE, formatPrice } from '@/lib/servicePricing'
+import { MINIMUM_FEE, SUPPORT_PRICING, formatPrice } from '@/lib/servicePricing'
 import type { CommercialService } from './types'
 
 const minimum = formatPrice(MINIMUM_FEE)
@@ -12,7 +12,7 @@ export const support: CommercialService = {
     'Advice and hands-on help with the technology your business uses, whether you’re weighing up a decision, setting something up, improving how it works or dealing with a problem.',
   cta: 'Tell me what you need',
   enquiryHref: '/contact?service=technology-support',
-  pricing: { price: `From ${minimum}`, details: ['Including two hours'] },
+  pricing: SUPPORT_PRICING,
   deliverables: [
     'Independent advice before you choose or buy',
     'Software set up and improved around how you work',
@@ -56,18 +56,18 @@ export const support: CommercialService = {
     { q: 'Do you help with Microsoft 365 and Google Workspace?', a: 'Yes, with setup, configuration, permissions, shared email and connecting them to other tools, where it is within what I can do competently.' },
     { q: 'Will you need access to our accounts?', a: 'Sometimes. We agree what access is needed and how to give it safely. Please don’t send passwords through the website.' },
     { q: 'Will you recommend specific software?', a: 'Where there is a good basis for it. Recommendations are independent and based on your requirements rather than promoting a particular provider.' },
-    { q: 'How do I pay?', a: `We agree the work and cost first, and I invoice afterwards. The minimum is ${minimum}.` },
+    { q: 'How do I pay?', a: `We agree the work and cost first, and I invoice afterwards. The minimum initial engagement is ${minimum}, covering up to two hours.` },
     { q: 'How quickly can you start?', a: 'We agree a realistic time once I know what is involved.' },
-    { q: 'Do you offer ongoing support?', a: 'I don’t offer managed IT or support contracts. You can come back whenever you need further help.' },
+    { q: 'Do you offer ongoing support?', a: 'I don’t offer a standard support package. You can come back whenever you need more help, or we can agree a longer-term engagement, quoted around what it would cover.' },
   ],
-  callOption: { note: 'If you’d rather talk first, the opening conversation is free.', location: 'support_closing' },
+  callOption: { note: 'If you’d rather talk first, start with a free 20-minute conversation about what you want to achieve.', location: 'support_closing' },
   closing: {
     heading: 'What would you like help with?',
     body: 'Tell me what’s happening, or what you’re trying to decide, in your own words.',
   },
   meta: {
     title: 'Technology Consultancy & Business Support | William Langdown',
-    description: `Independent advice and hands-on help with business software, Microsoft 365 and Google Workspace. From ${minimum} including two hours.`,
+    description: `Independent advice and hands-on help with business software, Microsoft 365 and Google Workspace. From ${minimum} for up to two hours.`,
     serviceType: 'Technology consultancy and support',
   },
 }

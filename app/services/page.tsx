@@ -18,7 +18,7 @@ import type { Metadata } from 'next'
 
 const title = 'Technology Consultancy for Businesses | William Langdown'
 const description =
-  'Technology consultancy and support, business systems reviews and software projects from an independent consultant in Somerset, working across the UK.'
+  'Technology consultancy and support, business systems reviews and implementation projects from an independent consultant in Somerset, working across the UK.'
 const url = 'https://williamlangdown.com/services'
 
 export const metadata: Metadata = {
@@ -63,8 +63,8 @@ export default function ServicesPage() {
       <Nav />
       <main className="bg-bone">
         <ServicesHero />
-        {/* The homepage's cards, with the full pricing in place of the short note. */}
-        <CommercialServices pricingNote={false} />
+        {/* The homepage's cards, followed by the full pricing. */}
+        <CommercialServices />
         <PricingSummary />
         <ExpertiseList />
         <HowIWork />

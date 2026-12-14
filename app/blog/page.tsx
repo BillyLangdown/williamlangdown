@@ -53,7 +53,7 @@ export default async function BlogPage() {
         </section>
 
         <ClosingCta heading="Looking for help with your business technology?" bookingLocation="article_end" links={[{ label: 'Send a message', href: MESSAGE_HREF }, { label: 'View services', href: '/services' }]}>
-          Advice, hands-on support, reviews and software projects.
+          Advice, hands-on support, reviews and implementation projects.
         </ClosingCta>
       </main>
       <Footer system />

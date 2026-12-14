@@ -3,7 +3,7 @@ import ArticleShell from '@/components/article/ArticleShell'
 import { ArticlePanel, ArticleTable } from '@/components/article/blocks'
 import { getGuide } from '@/lib/guides'
 import { guideMetadata } from '@/lib/article/guideMetadata'
-import { HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
+import { DAY_RATE, HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { contactHref } from '@/lib/site'
 
 const guide = getGuide('cost-of-replacing-spreadsheets-with-custom-software')!
@@ -12,6 +12,7 @@ export const revalidate = 3600
 
 const minimum = formatPrice(MINIMUM_FEE)
 const hourly = formatPrice(HOURLY_RATE)
+const day = formatPrice(DAY_RATE)
 const review = formatPrice(REVIEW_FROM)
 
 const Source = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -27,8 +28,8 @@ export default function Page() {
       <h2>The short answer</h2>
       <p>
         There is no reliable single figure, because &ldquo;replacing a spreadsheet&rdquo; can mean a small tidy-up or a
-        system your whole business runs on. For my own work, the minimum is {minimum}, which includes two hours, then{' '}
-        {hourly} an hour, and larger projects are quoted individually. Custom software usually takes many days, because I
+        system your whole business runs on. For my own work, paid consultancy starts at {minimum}, which covers up to two hours.{' '}
+        Additional hours are {hourly}, an agreed eight-hour day is {day} and larger projects are quoted individually. Custom software usually takes many days, because I
         want to put in the hours to make sure what I build works well and is as safe to use as possible. These are my
         prices in pounds sterling (GBP). They are not a market average, and other suppliers and countries will differ.
       </p>
@@ -209,7 +210,7 @@ export default function Page() {
           [
             <Link key="c" href="/services/technology-support">Consultancy and support</Link>,
             'Advice, setting up existing software and smaller improvements',
-            `From ${minimum}, including two hours`,
+            `From ${minimum}, covering up to two hours`,
           ],
           [
             <Link key="r" href="/services/business-systems-review">Business systems review</Link>,
@@ -217,7 +218,7 @@ export default function Page() {
             `From ${review}`,
           ],
           [
-            <Link key="i" href="/services/technology-implementation">Software and automation projects</Link>,
+            <Link key="i" href="/services/technology-implementation">Technology implementation projects</Link>,
             'Work to put an agreed solution in place',
             'Individually quoted',
           ],

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import ArticleShell from '@/components/article/ArticleShell'
 import { ArticleTable } from '@/components/article/blocks'
-import { HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
+import { DAY_RATE, HOURLY_RATE, MINIMUM_FEE, REVIEW_FROM, formatPrice } from '@/lib/servicePricing'
 import { getGuide } from '@/lib/guides'
 import { articleSettings } from '@/lib/article/settings'
 import { absoluteUrl, contactHref } from '@/lib/site'
@@ -37,6 +37,7 @@ export const revalidate = 3600
 
 const minimum = formatPrice(MINIMUM_FEE)
 const hourly = formatPrice(HOURLY_RATE)
+const day = formatPrice(DAY_RATE)
 const review = formatPrice(REVIEW_FROM)
 
 export default function Page() {
@@ -50,8 +51,8 @@ export default function Page() {
         approvals. Anyone who quotes a fixed figure without knowing the workflow is guessing.
       </p>
       <p>
-        For my own work, the minimum is {minimum}, which includes two hours, and further time is {hourly} an hour. Larger
-        projects are quoted individually. The cost is agreed before work begins. Other consultants and agencies price
+        For my own work, paid consultancy starts at {minimum}, which covers up to two hours. Additional hours are {hourly},
+        and an agreed eight-hour day is {day}. Larger projects are quoted individually. The cost is agreed before work begins. Other consultants and agencies price
         differently, so treat this as one reference point.
       </p>
 
@@ -64,7 +65,7 @@ export default function Page() {
           [
             <Link key="c" href="/services/technology-support">Consultancy and support</Link>,
             'Advice, setting up existing software and smaller improvements.',
-            `From ${minimum}, including two hours`,
+            `From ${minimum}, covering up to two hours`,
           ],
           [
             <Link key="r" href="/services/business-systems-review">Business systems review</Link>,
@@ -72,7 +73,7 @@ export default function Page() {
             `From ${review}`,
           ],
           [
-            <Link key="i" href="/services/technology-implementation">Software and automation projects</Link>,
+            <Link key="i" href="/services/technology-implementation">Technology implementation projects</Link>,
             'Building or configuring the solution, testing it and handing it over.',
             'Individually quoted',
           ],
@@ -200,7 +201,7 @@ export default function Page() {
       <p>
         See what I build on the{' '}
         <Link href="/services/workflow-automation">workflow automation</Link> page and how{' '}
-        <Link href="/services/technology-implementation">software and automation projects</Link> are
+        <Link href="/services/technology-implementation">technology implementation projects</Link> are
         scoped, or{' '}
         <Link href={contactHref('cost-guide')}>get in touch</Link> to talk through a specific process.
         If the work currently lives in a spreadsheet, see{' '}

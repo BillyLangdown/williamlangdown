@@ -15,8 +15,12 @@ const questions = [
     a: 'No. Tell me what’s happening and we’ll work out the next step. None of the services requires another.',
   },
   {
+    q: 'What happens on the free call?',
+    a: 'We talk about what you’re trying to achieve, whether I can help and what the next step might be. Work on your systems starts with paid consultancy.',
+  },
+  {
     q: 'How much does it cost?',
-    a: `The minimum is ${formatPrice(MINIMUM_FEE)}, which includes two hours. After that it’s ${formatPrice(HOURLY_RATE)} an hour or ${formatPrice(DAY_RATE)} for eight hours, agreed first. Larger projects are quoted individually.`,
+    a: `Initial consultancy is ${formatPrice(MINIMUM_FEE)} for up to two hours, then ${formatPrice(HOURLY_RATE)} for each additional hour. An agreed eight-hour day is ${formatPrice(DAY_RATE)}. Longer-term engagements and implementation projects are quoted individually.`,
   },
   {
     q: 'Do you work with businesses outside Somerset?',

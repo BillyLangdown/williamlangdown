@@ -26,7 +26,7 @@ export const COMMERCIAL_SERVICES = {
     href: '/services/business-systems-review',
   },
   implementation: {
-    label: 'Software & Automation Projects',
+    label: 'Technology Implementation Projects',
     href: '/services/technology-implementation',
   },
 }

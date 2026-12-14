@@ -17,6 +17,20 @@ export default function PriceBlock({ pricing, onNavy = false }: { pricing: Price
           {line}
         </p>
       ))}
+      {pricing.rates && (
+        <dl className="mt-4 grid grid-cols-2 gap-4">
+          {pricing.rates.map(({ price, unit, label }) => (
+            // Reversed so the figure reads first, with its label beneath.
+            <div key={unit} className="flex flex-col-reverse justify-end">
+              <dt className={`text-meta ${soft}`}>{label}</dt>
+              <dd className={`text-panel-title font-semibold tabular-nums ${strong}`}>
+                {price}
+                <span className="text-meta font-medium">{unit}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </>
   )
 }

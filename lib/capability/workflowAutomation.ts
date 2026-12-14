@@ -118,7 +118,7 @@ export const workflowAutomation: CapabilityContent = {
   faqs: [
     {
       q: 'How much does workflow automation cost?',
-      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The price moves with the number of systems, whether they offer an API, the state of the data and how much testing the process needs. Subscriptions for the tools involved are paid to their suppliers.`,
+      a: `Paid work starts at ${formatPrice(MINIMUM_FEE)}, which covers up to two hours. Larger work is quoted once I understand it. The price moves with the number of systems, whether they offer an API, the state of the data and how much testing the process needs. Subscriptions for the tools involved are paid to their suppliers.`,
       link: { href: '/services#pricing', label: 'How pricing works' },
     },
     {

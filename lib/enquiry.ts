@@ -7,7 +7,7 @@ export const SERVICE_OPTIONS = [
   { value: 'not-sure', label: "I'm not sure yet" },
   { value: 'technology-support', label: 'Technology Consultancy & Support' },
   { value: 'business-systems-review', label: 'Business Systems Review' },
-  { value: 'technology-implementation', label: 'Software & Automation Projects' },
+  { value: 'technology-implementation', label: 'Technology Implementation Projects' },
   { value: 'web-digital', label: 'Website design and development' },
 ] as const
 

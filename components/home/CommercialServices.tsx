@@ -1,5 +1,4 @@
 import ServiceCards from '@/components/ServiceCards'
-import { PricingNote } from '@/components/system/PricingSummary'
 import SectionHeading from '@/components/system/SectionHeading'
 import BackgroundWord from '@/components/BackgroundWord'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
@@ -11,13 +10,10 @@ export default function CommercialServices({
   title = 'How can I help your business?',
   intro = 'Bring me the problem or the question. You don’t need to know which of these it comes under.',
   topic,
-  pricingNote = true,
 }: {
   title?: string
   intro?: string
   topic?: string
-  /** Off where the full pricing section follows. */
-  pricingNote?: boolean
 } = {}) {
   return (
     <section
@@ -35,7 +31,6 @@ export default function CommercialServices({
           intro={intro}
         />
         <ServiceCards topic={topic} />
-        {pricingNote && <PricingNote className="mt-4 md:text-right" />}
       </div>
     </section>
   )

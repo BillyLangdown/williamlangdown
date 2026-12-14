@@ -129,7 +129,7 @@ export const aiImplementation: CapabilityContent = {
     },
     {
       q: 'How much does AI implementation cost?',
-      a: `The minimum is ${formatPrice(MINIMUM_FEE)}, including two hours. Larger work is quoted once I understand it. The final price depends on the task, the volume and how much testing it needs. AI provider usage is paid directly by you.`,
+      a: `Paid work starts at ${formatPrice(MINIMUM_FEE)}, which covers up to two hours. Larger work is quoted once I understand it. The final price depends on the task, the volume and how much testing it needs. AI provider usage is paid directly by you.`,
       link: { href: '/services#pricing', label: 'How pricing works' },
     },
   ],

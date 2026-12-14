@@ -11,12 +11,15 @@ Hero statement, and the homepage H1: "Helping businesses make better use of tech
 Lead statement: "I help businesses solve problems with technology."
 
 Kinds of work, in this order (figures live in `lib/servicePricing.ts`):
-1. Technology Consultancy & Support: from £150, including two hours.
-2. Business Systems Review: from £520, for an agreed scope.
-3. Software & Automation Projects: individually quoted.
+1. Technology Consultancy & Support: from £130, a minimum engagement of two hours.
+2. Business Systems Review: from £425, for a clearly scoped review.
+3. Technology Implementation Projects: individually quoted.
 
-One pricing model: £150 minimum, £65 an additional hour, £520 for eight hours, invoiced
-after the work. These are kinds of problem, not price models or stages.
+One pricing model: a free 20-minute introductory conversation, £130 for the initial two hours
+(the minimum), £65 an additional hour, £425 for an agreed eight-hour day, invoiced after the
+work. The day rate is not an automatic cap. The review price and the £150 UX & Conversion Audit
+are set separately from the hourly and day rates. These are kinds of problem, not price models
+or stages.
 
 Supporting capabilities (workflow automation, integrations, AI implementation, custom
 software, websites and digital) are not separate commercial products.

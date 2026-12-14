@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import { DAY_RATE, MINIMUM_FEE, formatPrice, type PriceDisplay } from '@/lib/servicePricing'
+import { REVIEW_FROM, SUPPORT_PRICING, formatPrice, type PriceDisplay } from '@/lib/servicePricing'
 import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import BookingCta from '@/components/booking/BookingCta'
+import TextLink from '@/components/system/TextLink'
+import { PRICING_HREF } from '@/components/system/PricingSummary'
 import PriceBlock from '@/components/system/PriceBlock'
 import CheckList from '@/components/system/CheckList'
 import {
@@ -23,9 +25,9 @@ interface Service {
 const services: Service[] = [
   {
     name: 'Technology Consultancy & Support',
-    situation: 'Need advice, a hand with your software or a problem sorted?',
-    pricing: { price: `From ${formatPrice(MINIMUM_FEE)}`, details: ['Includes two hours'] },
-    deliverables: ['Independent advice and help choosing software', 'Setting up and improving the tools you have', 'Small improvements and fixing problems'],
+    situation: 'Need independent advice, help with your software or a problem sorted?',
+    pricing: SUPPORT_PRICING,
+    deliverables: ['Independent advice and help choosing software', 'Improving the systems and tools you have', 'Troubleshooting and practical implementation'],
     cta: 'Explore consultancy & support',
     href: COMMERCIAL_SERVICES.support.href,
     featured: true,
@@ -33,17 +35,17 @@ const services: Service[] = [
   {
     name: 'Business Systems Review',
     situation: 'Something could work better, but you’re not sure what should change?',
-    pricing: { price: `From ${formatPrice(DAY_RATE)}`, details: ['For an agreed scope'] },
+    pricing: { price: `From ${formatPrice(REVIEW_FROM)}`, details: ['For a clearly scoped review'] },
     deliverables: ['A close look at an agreed process or system', 'Where time is lost and why', 'Practical recommendations in writing'],
     cta: 'Explore systems review',
     href: COMMERCIAL_SERVICES.systemsReview.href,
   },
   {
-    name: 'Software & Automation Projects',
-    situation: 'Want something built, connected or automated?',
+    name: 'Technology Implementation Projects',
+    situation: 'Need help putting new technology in place, or making what you have work together?',
     pricing: { price: 'Individually quoted', details: ['Based on what the work involves'], words: true },
-    deliverables: ['Workflow automation and integrations', 'Internal tools and custom software', 'Practical AI where it earns its place'],
-    cta: 'Explore projects',
+    deliverables: ['Choosing and implementing software', 'Connecting systems and improving processes', 'Internal tools, custom software and practical AI'],
+    cta: 'Explore implementation',
     href: COMMERCIAL_SERVICES.implementation.href,
   },
 ]
@@ -96,17 +98,18 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
         ))}
       </ul>
 
-      <div className="mt-6 text-sm leading-normal text-secondary md:text-right">
-        <p>These are starting points, not stages. We can begin with any of them, and the work can change as we learn more.</p>
-        <p className="mt-2">
+      <div className="mt-6 flex flex-col items-start gap-x-8 text-support text-secondary md:flex-row md:flex-wrap md:items-center md:justify-center">
+        <p>
           Not sure which fits?{' '}
           <BookingCta
             location="service_cards"
             topic={topic}
             className="inline-block py-2 font-semibold text-ink underline decoration-terracotta decoration-2 underline-offset-4 transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           />
-          .
         </p>
+        <TextLink href={PRICING_HREF} className="text-ink">
+          How pricing works
+        </TextLink>
       </div>
     </>
   )

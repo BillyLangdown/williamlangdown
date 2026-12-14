@@ -48,7 +48,9 @@ All patterns: headings are left aligned to the section edge. Functional patterns
   `PriceBlock.tsx` and `CheckList.tsx`. Centred heading. Three equal cards on subgrid rows:
   title, description, price, inclusions, full width button. The consultancy and support card is
   navy; the others are `paper` with a faint navy border. The whole card is clickable through the
-  button. Notes sit below, right aligned from 768. Also used on Services.
+  button. The consultancy card shows
+  its hourly and day rates side by side under the main price. One centred line below offers the free
+  call and links to pricing. Also used on Services.
 - **Responsive:** three columns from 1024, stacked below.
 - **Rejected on 2026-11-27, do not reintroduce:** a navy frame around the offers, one
   continuous pricing table, editorial text link actions, repeating the hero texture.

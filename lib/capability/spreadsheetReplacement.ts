@@ -135,7 +135,7 @@ export const spreadsheetReplacement: CapabilityContent = {
   faqs: [
     {
       q: 'How much does it cost to replace a spreadsheet?',
-      a: `It depends on what needs to change, and sometimes little needs building. The minimum is ${minimum}, including two hours, and larger work is quoted. Custom software usually takes many days, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. Software subscriptions are separate.`,
+      a: `It depends on what needs to change, and sometimes little needs building. Paid work starts at ${minimum}, which covers up to two hours, and larger work is quoted. Custom software usually takes many days, because I want to put in the hours to make sure what I build works well and is as safe to use as possible. Software subscriptions are separate.`,
       link: { href: `/blog/${ARTICLES.replacementCost}`, label: 'What affects the cost' },
     },
     { q: 'Do I need custom software?', a: 'Not necessarily. A clearer spreadsheet, a connection, some automation or an existing product may be more suitable. I check those first.' },

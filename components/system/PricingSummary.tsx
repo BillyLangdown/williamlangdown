@@ -7,17 +7,18 @@ import { DAY_HOURS, DAY_RATE, HOURLY_RATE, INCLUDED_HOURS, MINIMUM_FEE, formatPr
 export const PRICING_HREF = '/services#pricing'
 
 const rates = [
-  { price: formatPrice(MINIMUM_FEE), body: `Minimum, including ${INCLUDED_HOURS === 2 ? 'two' : INCLUDED_HOURS} hours of work` },
+  { price: formatPrice(MINIMUM_FEE), body: `Minimum initial engagement, covering up to ${INCLUDED_HOURS === 2 ? 'two' : INCLUDED_HOURS} hours` },
   { price: formatPrice(HOURLY_RATE), body: 'Each additional hour' },
-  { price: formatPrice(DAY_RATE), body: `${DAY_HOURS === 8 ? 'Eight' : DAY_HOURS} hours of work` },
+  { price: formatPrice(DAY_RATE), body: `An agreed ${DAY_HOURS === 8 ? 'eight' : DAY_HOURS}-hour day` },
+  { price: 'Quoted', body: 'Longer-term engagements and implementation projects' },
 ]
 
-/** The short explanation shown under the service cards. */
+/** The short explanation, for pages without the service cards. */
 export function PricingNote({ className = '' }: { className?: string }) {
   return (
     <p className={`text-support text-secondary ${className}`}>
-      The first conversation is free. Work starts at {formatPrice(MINIMUM_FEE)}, including two hours, then{' '}
-      {formatPrice(HOURLY_RATE)} an hour or {formatPrice(DAY_RATE)} for eight hours. Anything extra is agreed first.{' '}
+      We start with a free 20-minute conversation. Paid work is {formatPrice(MINIMUM_FEE)} for up to two hours, then{' '}
+      {formatPrice(HOURLY_RATE)} an hour, or {formatPrice(DAY_RATE)} for an agreed eight-hour day.{' '}
       <TextLink href={PRICING_HREF} className="text-ink">
         How pricing works
       </TextLink>
@@ -33,7 +34,7 @@ export default function PricingSummary() {
         <SectionHeading
           id="pricing-heading"
           title="What it costs"
-          intro="The first conversation is free. We talk about what you need, whether I can help and what it’s likely to cost."
+          intro="We start with a free 20-minute conversation to understand what you want to achieve, see whether I can help and discuss sensible next steps. Consultancy after that is paid."
         />
         <div className="rounded-surface border border-navy/[0.09] bg-paper p-6 lg:p-8">
           <dl>
@@ -44,11 +45,17 @@ export default function PricingSummary() {
               </div>
             ))}
           </dl>
-          <p className={`border-t border-ink/10 pt-4 ${readableBodyClass}`}>
-            We agree the work and the cost before I start, and I invoice afterwards. Any extra time is agreed with you
-            first. Larger projects are quoted individually, with payment arrangements agreed for each one. Travel and
-            third-party costs are agreed separately. I’m not VAT registered, so no VAT is added.
-          </p>
+          <div className={`space-y-3 border-t border-ink/10 pt-4 ${readableBodyClass}`}>
+            <p>
+              A shorter piece of work can become a full day if we both agree and I have the time, and what you’ve already
+              agreed counts towards it. If hourly work looks likely to pass six hours, I’ll offer the day rate first.
+            </p>
+            <p>
+              We agree the work and any extra cost before I do it, and I invoice afterwards. Larger projects have payment
+              arrangements agreed individually. Travel and third-party costs are agreed separately. I’m not VAT
+              registered, so no VAT is added.
+            </p>
+          </div>
         </div>
       </div>
     </section>
