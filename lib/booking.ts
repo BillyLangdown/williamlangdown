@@ -18,6 +18,8 @@ export const BOOKING_LOCATIONS = [
   'home_hero',
   'home_video',
   'home_closing',
+  'home_toolkit',
+  'home_insights',
   'service_cards',
   'services_closing',
   'support_closing',

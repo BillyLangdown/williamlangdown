@@ -49,7 +49,7 @@ export default function IntroVideo() {
         {/* From lg the width is also capped by the window height, so the video
             and its link always fit on one screen. */}
         <div className="lg:mx-auto lg:max-w-[calc((100svh_-_11rem)*16/9)]">
-        <div className="relative aspect-video w-full bg-navy">
+        <div data-nav-theme="dark" className="relative aspect-video w-full bg-navy">
           <video
             ref={ref}
             src={VIDEO_SRC}
@@ -82,7 +82,7 @@ export default function IntroVideo() {
               className="group absolute inset-0 flex items-end justify-start p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy md:p-6"
             >
               <span className="inline-flex min-h-12 items-center gap-3 rounded-control bg-bone px-4 py-3 text-support font-semibold text-navy transition-colors group-hover:bg-bone-deep md:px-6">
-                <Play size={16} aria-hidden="true" className="fill-terracotta text-terracotta" />
+                <Play size={16} aria-hidden="true" className="fill-navy text-navy" />
                 Play introduction (52 sec)
               </span>
             </button>

@@ -6,7 +6,7 @@ export default function ArrowLink({ href, children, stretch = false }: { href: s
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-terracotta md:text-base ${
+      className={`group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:underline md:text-base ${
         stretch ? 'outline-none after:absolute after:inset-0' : ''
       }`}
     >

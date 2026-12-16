@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 import BookingCta from '@/components/booking/BookingCta'
+import Arrow from '@/components/system/Arrow'
+import { accentButtonClass, textLinkClass } from '@/components/system/styles'
 import { MESSAGE_HREF } from '@/lib/booking'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -15,12 +17,9 @@ const drawerLinks = [{ href: '/', label: 'Home' }, ...links]
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
-const HEADER_HEIGHT = 64
-// Where the page is sampled for the button's colour. Away from the homepage it
-// is the button's centre, so the bone strip above a dark hero reads as light.
-const SAMPLE_LINE = { home: HEADER_HEIGHT, other: HEADER_HEIGHT / 2 }
-
-export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
+/* framedHero: the page opens on a full-height photograph on phones, like the
+   homepage, so the menu button sits on it and the bone strip is left out. */
+export default function Nav({ isHome: isHomeProp, framedHero = false }: { isHome?: boolean; framedHero?: boolean } = {}) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
@@ -34,7 +33,7 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
   const isHome = isHomeProp ?? pathname === '/'
   // Bar is always transparent; only the text/icon colour adapts to
   // whatever section is currently sitting behind it.
-  const [overDark, setOverDark] = useState(isHome)
+  const [overDark, setOverDark] = useState(isHome || framedHero)
 
   useEffect(() => {
     setOpen(false)
@@ -82,34 +81,40 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
     }
   }, [open])
 
-  // Watches every section tagged data-nav-theme and flips overDark to
-  // match whichever one currently sits behind the fixed bar, so nav text
-  // stays readable over both dark and light sections without a background.
+  // The button is bone over dark surfaces and navy over light ones. It reads
+  // what is directly behind it (the nearest data-nav-theme), so a navy card
+  // beside the button does not turn it white. Unmarked stretches are light.
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-theme]'))
-    if (sections.length === 0) return
-
-    const active = new Set<HTMLElement>()
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const el = entry.target as HTMLElement
-          if (entry.isIntersecting) active.add(el)
-          else active.delete(el)
-        })
-        const current = [...sections].reverse().find((el) => active.has(el))
-        // Away from the homepage, unmarked stretches of a page are light.
-        if (current) setOverDark(current.dataset.navTheme === 'dark')
-        else if (!isHome) setOverDark(false)
-      },
-      {
-        rootMargin: `-${SAMPLE_LINE[isHome ? 'home' : 'other']}px 0px -${Math.max(window.innerHeight - SAMPLE_LINE[isHome ? 'home' : 'other'] - 1, 0)}px 0px`,
-        threshold: 0,
-      }
-    )
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
-  }, [pathname, isHome])
+    let frame = 0
+    const sample = () => {
+      frame = 0
+      const button = toggleRef.current
+      if (!button) return
+      const box = button.getBoundingClientRect()
+      if (box.width === 0) return // hidden from md
+      const behind = document
+        .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+        .find((el) => !headerRef.current?.contains(el))
+      setOverDark(behind?.closest<HTMLElement>('[data-nav-theme]')?.dataset.navTheme === 'dark')
+    }
+    let late: ReturnType<typeof setTimeout> | undefined
+    const queue = () => {
+      frame ||= requestAnimationFrame(sample)
+      // And once more after things stop, when sliding content has settled.
+      clearTimeout(late)
+      late = setTimeout(sample, 350)
+    }
+    queue()
+    // Capture, so sideways swipe rows are noticed as well as the page.
+    window.addEventListener('scroll', queue, { capture: true, passive: true })
+    window.addEventListener('resize', queue)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(late)
+      window.removeEventListener('scroll', queue, { capture: true })
+      window.removeEventListener('resize', queue)
+    }
+  }, [pathname, open])
 
   const fg = overDark ? '#F6F3EE' : '#10233F'
 
@@ -123,7 +128,7 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
           <div className={`relative z-20 hidden md:block ${primaryNavFrameClass}`}>
             <PrimaryNavBar />
           </div>
-          <div aria-hidden="true" data-nav-theme="light" className="h-16 bg-bone md:hidden" />
+          {!framedHero && <div aria-hidden="true" data-nav-theme="light" className="h-16 bg-bone md:hidden" />}
         </>
       )}
 
@@ -139,110 +144,95 @@ export default function Nav({ isHome: isHomeProp }: { isHome?: boolean } = {}) {
             ref={toggleRef}
             type="button"
             onClick={() => setOpen(!open)}
-            className={`-mr-3 flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-control focus-visible:outline focus-visible:outline-2 ${open || overDark ? 'focus-visible:outline-bone' : 'focus-visible:outline-navy'}`}
+            className={`-mr-1 flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-control focus-visible:outline focus-visible:outline-2 ${!open && overDark ? 'focus-visible:outline-bone' : 'focus-visible:outline-navy'}`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
             <span
               className="block w-5 h-px transition-all duration-200 origin-center"
-              style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(6px) rotate(45deg)' : 'none' }}
+              style={{ background: open ? '#10233F' : fg, transform: open ? 'translateY(6px) rotate(45deg)' : 'none' }}
             />
             <span
               className="block w-5 h-px transition-all duration-200"
-              style={{ background: open ? '#F6F3EE' : fg, opacity: open ? 0 : 1 }}
+              style={{ background: open ? '#10233F' : fg, opacity: open ? 0 : 1 }}
             />
             <span
               className="block w-5 h-px transition-all duration-200 origin-center"
-              style={{ background: open ? '#F6F3EE' : fg, transform: open ? 'translateY(-6px) rotate(-45deg)' : 'none' }}
+              style={{ background: open ? '#10233F' : fg, transform: open ? 'translateY(-6px) rotate(-45deg)' : 'none' }}
             />
           </button>
         </div>
 
-      {/* Mobile menu: sliding drawer from the right */}
+      {/* Mobile menu: sliding drawer from the right, set like a page of the
+          site: bone, serif links between thin rules, and the section divider's
+          navy mark on the page you are on. */}
       <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {open && (
-          <>
-            <motion.div
-              className="md:hidden fixed inset-0 z-[55]"
-              style={{ background: 'rgba(10,24,48,0.5)' }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+          <motion.div
+            className="fixed inset-0 z-[60] bg-bone md:hidden"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Link
+              href="/"
               onClick={() => setOpen(false)}
-            />
-            <motion.div
-              className="md:hidden fixed inset-y-0 right-0 z-[60] w-[85%] max-w-sm"
-              style={{ background: '#10233F' }}
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute left-gutter top-0 flex h-16 items-center rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
-              {/* The white version of the header's mark, at its own proportions. */}
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="absolute left-6 top-0 flex h-16 items-center rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone"
-              >
-                <Image src="/images/w-logo-white.png" alt="William Langdown, home" width={1322} height={706} sizes="64px" loading="eager" className="h-8 w-auto" />
-              </Link>
-              <div className="h-full flex flex-col justify-between px-6 pt-28 pb-10 overflow-y-auto">
-                <nav aria-label="Main" className="flex flex-col">
-                  {drawerLinks.map(({ href, label }, i) => {
-                    const active = pathname === href || (href !== '/' && pathname.startsWith(href))
-                    return (
-                      <motion.div
-                        key={href}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.15 + i * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              <Image src="/images/w-logo-dark.png" alt="William Langdown, home" width={390} height={206} sizes="64px" loading="eager" className="h-7 w-auto" />
+            </Link>
+            <div data-lenis-prevent className="flex h-full flex-col justify-between gap-10 overflow-y-auto px-gutter pb-[calc(2rem+env(safe-area-inset-bottom,0px))] pt-24">
+              <nav aria-label="Main" className="flex flex-col">
+                {drawerLinks.map(({ href, label }, i) => {
+                  const active = pathname === href || (href !== '/' && pathname.startsWith(href))
+                  return (
+                    <motion.div
+                      key={href}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 + i * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Link
+                        href={href}
+                        onClick={() => setOpen(false)}
+                        aria-current={pathname === href ? 'page' : undefined}
+                        className="relative flex min-h-16 items-center justify-between gap-4 border-t border-ink/15 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy"
                       >
-                        <Link
-                          href={href}
-                          onClick={() => setOpen(false)}
-                          aria-current={pathname === href ? 'page' : undefined}
-                          className="block border-b border-bone/10 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bone"
-                        >
-                          <span
-                            className="font-sans font-extrabold uppercase tracking-tight leading-none transition-colors"
-                            style={{ fontSize: 'clamp(1.75rem, 7vw, 2.25rem)', color: active ? '#C1613D' : '#F6F3EE' }}
-                          >
-                            {label}
-                          </span>
-                        </Link>
-                      </motion.div>
-                    )
-                  })}
-                </nav>
+                        {active && <span aria-hidden="true" className="absolute -top-0.5 left-0 h-[3px] w-16 bg-navy" />}
+                        <span className="font-display text-[32px] leading-none">{label}</span>
+                        <Arrow className={active ? 'text-navy' : 'text-ink/40'} />
+                      </Link>
+                    </motion.div>
+                  )
+                })}
+              </nav>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + drawerLinks.length * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col gap-5"
-                >
-                  <div className="flex flex-col gap-1">
-                    <a href="tel:+447446856927" className="text-sm font-semibold text-bone">
-                      +44 7446 856927
-                    </a>
-                    <p className="text-xs text-bone/50">Somerset-based, working UK-wide</p>
-                  </div>
-                  {/* Closing here covers a tap while already on the contact page. */}
-                  <div className="flex flex-col items-center gap-1" onClick={() => setOpen(false)}>
-                    <BookingCta
-                      location="mobile_menu"
-                      className="inline-flex w-full justify-center items-center gap-2 text-sm px-6 py-3.5 rounded-sm font-medium bg-bone text-navy"
-                    />
-                    <Link href={MESSAGE_HREF} className="inline-flex min-h-11 items-center text-sm text-bone underline decoration-terracotta underline-offset-4">
-                      Send a message
-                    </Link>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
-          </>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 + drawerLinks.length * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col gap-3"
+              >
+                {/* Closing here covers a tap while already on the contact page. */}
+                <div className="flex flex-col" onClick={() => setOpen(false)}>
+                  <BookingCta location="mobile_menu" className={`${accentButtonClass} w-full !justify-between !px-5`}>
+                    <Arrow />
+                  </BookingCta>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-4" onClick={() => setOpen(false)}>
+                  <Link href={MESSAGE_HREF} className={`inline-flex min-h-11 items-center text-support text-ink ${textLinkClass}`}>
+                    Send a message
+                  </Link>
+                  <a href="tel:+447446856927" className="inline-flex min-h-11 items-center text-support font-semibold tabular-nums text-ink">
+                    +44 7446 856927
+                  </a>
+                </div>
+                <p className="text-caption text-secondary">Somerset-based, working UK-wide</p>
+              </motion.div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
       </MotionConfig>

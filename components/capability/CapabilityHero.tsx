@@ -4,6 +4,7 @@ import Arrow from '@/components/system/Arrow'
 import { heroImages } from '@/components/capability/heroImages'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
 import { cardButtonClass, cardButtonFilledClass, heroGutterClass, textLinkClass } from '@/components/system/styles'
+import HeroLinks from '@/components/system/HeroLinks'
 import BookingCta from '@/components/booking/BookingCta'
 import type { CapabilityContent } from '@/lib/capability/types'
 
@@ -13,7 +14,7 @@ export default function CapabilityHero({ page }: { page: CapabilityContent }) {
   const hero = heroImages[page.key]
   return (
     <section data-nav-theme="light" aria-labelledby="capability-heading" className={`bg-bone ${heroGutterClass}`}>
-      <div data-nav-theme="dark" className="relative flex min-h-[500px] items-end overflow-hidden bg-navy-deep lg:items-center">
+      <div data-nav-theme="dark" className="relative flex min-h-[500px] max-md:min-h-[calc(100svh-32px)] items-end overflow-hidden bg-navy-deep lg:items-center lg:min-h-[max(500px,calc(100svh-var(--hero-header,88px)-4.5rem))]">
         <Image
           src={hero.src}
           alt=""
@@ -33,7 +34,8 @@ export default function CapabilityHero({ page }: { page: CapabilityContent }) {
                 {page.title}
               </h1>
               <p className="mt-4 text-lead text-bone">{page.intro}</p>
-              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+              <HeroLinks location="capability_hero" topic={page.topic} href={page.enquiryHref} label="Send a message" className="mt-6 md:hidden" />
+              <div className="mt-6 flex flex-wrap items-center gap-8 max-md:hidden">
                 <BookingCta location="capability_hero" topic={page.topic} className={`group w-full ${cardButtonClass} ${cardButtonFilledClass} sm:w-auto sm:min-w-64`}>
                   <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
                 </BookingCta>

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Lightbulb, MapPin, MessagesSquare, Route, Scale, SearchCheck, Wrench } from 'lucide-react'
 import Nav from '@/components/Nav'
+import ScreenSnap from '@/components/home/ScreenSnap'
 import Footer from '@/components/Footer'
 import BookingCta from '@/components/booking/BookingCta'
 import ReviewSection from '@/components/ReviewSection'
@@ -12,7 +13,8 @@ import FeatureGrid from '@/components/system/FeatureGrid'
 import SectionHeading from '@/components/system/SectionHeading'
 import TextLink from '@/components/system/TextLink'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
-import { heroGutterClass, primaryButtonClass } from '@/components/system/styles'
+import { accentButtonClass, heroGutterClass } from '@/components/system/styles'
+import HeroLinks from '@/components/system/HeroLinks'
 import { breadcrumbSchema, graph, personRef } from '@/lib/schema'
 import type { Metadata } from 'next'
 import { OG_IMAGE } from '@/lib/site'
@@ -92,50 +94,66 @@ export default function AboutPage() {
           mainEntity: { ...personRef, jobTitle: 'Independent Technology Consultant' },
         })}
       />
-      <Nav />
+      <div className="snap-top"><Nav framedHero /></div>
       <main className="bg-bone">
-        {/* Nothing above the fold waits for script: no reveal animation here. */}
-        <section data-nav-theme="light" aria-labelledby="about-heading" className={`bg-bone pb-[38px] pt-6 md:pb-[52px] md:pt-8 ${heroGutterClass}`}>
-          <div className={`${homeSectionWidthClass} grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center lg:gap-16`}>
-            <div className="md:order-2">
-              <h1 id="about-heading" className="text-balance font-display text-page text-ink">
-                Independent technology consultant
-              </h1>
-              <div className="mt-4 max-w-xl space-y-4 text-lead text-secondary">
-                <p>
-                  I&rsquo;m William, an independent technology consultant based in Somerset, working with businesses
-                  across the UK.
-                </p>
-                <p>
+        {/* Nothing above the fold waits for script: no reveal animation here.
+            The same frame as the service heroes: the brand paper background,
+            with the photograph as a small print laid over it. */}
+        <div className="screen screen-first screen-first-short">
+        <section data-nav-theme="light" aria-labelledby="about-heading" className={`bg-bone ${heroGutterClass}`}>
+          <div data-nav-theme="dark" className="relative flex min-h-[calc(100svh-32px)] flex-col overflow-hidden bg-navy-deep md:grid md:min-h-[560px] md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:h-[max(560px,calc(100svh-var(--hero-header,88px)-4.5rem))] lg:min-h-0">
+            {/* On phones the background sits behind the photograph and fades
+                into navy, so the text is never over the paper shapes. */}
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[400px] md:inset-0 md:h-auto">
+              <Image
+                src="/images/about-background.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 768px) 100vw, 820px"
+                className="object-cover object-right"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep to-transparent to-50% md:hidden" />
+            </div>
+            <div className="relative flex justify-center px-6 pb-4 pt-20 md:order-2 md:items-center md:py-10">
+              <div className="w-[64%] max-w-[260px] rounded-surface bg-bone p-2 md:w-[74%] md:max-w-[360px]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-control">
+                  <Image
+                    src="/images/william-lane.jpg"
+                    alt="William Langdown on a country lane"
+                    fill
+                    priority
+                    fetchPriority="high"
+                    quality={75}
+                    sizes="(min-width: 768px) 360px, 260px"
+                    className="object-cover object-[50%_30%]"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="relative flex flex-col justify-center px-6 py-6 md:order-1 md:px-10 lg:px-16">
+              <div className="mx-auto w-full max-w-xl">
+                <h1 id="about-heading" className="text-balance font-display text-section text-bone md:text-page">
+                  I&rsquo;m William, an independent technology consultant in Somerset
+                </h1>
+                <p className="mt-4 text-lead text-bone">
                   I help businesses understand where technology could improve the way they operate, from reducing
                   repetitive administration to improving existing software and developing new systems.
                 </p>
-                <p>
-                  My background spans design and software development, giving me a practical understanding of both
-                  technology and the people who use it.
-                </p>
+                <HeroLinks location="about_hero" href="/services" label="Explore services" className="mt-6 md:hidden" />
+                <div className="mt-6 flex flex-wrap items-center gap-8 max-md:hidden">
+                  <BookingCta location="about_hero" className={`${accentButtonClass} hover:!bg-bone hover:!text-navy focus-visible:!outline-bone`} />
+                  <TextLink href="/services" className="text-bone">
+                    Explore services
+                  </TextLink>
+                </div>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2">
-                <BookingCta location="about_hero" className={primaryButtonClass} />
-                <TextLink href="/services">Explore services</TextLink>
-              </div>
-            </div>
-            {/* The homepage's arched portrait crop. */}
-            <div className="relative mx-auto aspect-[5/6] w-full max-w-sm overflow-hidden rounded-b-surface rounded-t-full bg-bone-deep md:order-1 md:max-w-none">
-              <Image
-                src="/images/portrait.jpg"
-                alt="William Langdown"
-                fill
-                priority
-                fetchPriority="high"
-                quality={75}
-                sizes="(min-width: 1344px) 480px, (min-width: 768px) 36vw, (min-width: 424px) 384px, calc(100vw - 32px)"
-                className="object-cover object-[50%_20%] grayscale"
-              />
             </div>
           </div>
         </section>
+        </div>
 
+        <div className="screen">
         <section data-nav-theme="light" aria-labelledby="approach-heading" className={sectionClass}>
           <div className={homeSectionWidthClass}>
             <SectionHeading
@@ -148,10 +166,16 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        </div>
 
+        <div className="screen">
         <section data-nav-theme="light" aria-labelledby="background-heading" className={sectionClass}>
           <div className={`${homeSectionWidthClass} grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-16`}>
-            <SectionHeading id="background-heading" title="My background" />
+            <SectionHeading
+              id="background-heading"
+              title="My background"
+              intro="My background spans design and software development, giving me a practical understanding of both technology and the people who use it."
+            />
             <div className="max-w-2xl space-y-6">
               {background.map((b) => (
                 <div key={b.name}>
@@ -162,7 +186,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        </div>
 
+        <div className="screen">
         <section data-nav-theme="light" aria-labelledby="working-heading" className={sectionClass}>
           <div className={homeSectionWidthClass}>
             <SectionHeading id="working-heading" title="Working with me" />
@@ -171,7 +197,10 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        </div>
 
+        <div className="screen">
+          <div className="flex flex-1 flex-col justify-center">
         <section data-nav-theme="light" aria-labelledby="work-heading" className={`bg-bone pt-[38px] md:pt-[52px] ${heroGutterClass}`}>
           <div className={homeSectionWidthClass}>
             <SectionHeading
@@ -189,16 +218,25 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
-        {/* The homepage's testimonial and work grid. */}
-        <ReviewSection />
-        <SecondaryWork label="Website and design projects" word={null} containerClass={`${homeSectionWidthClass} px-4 py-[38px] md:px-6 md:py-[52px] lg:px-0`} />
+            {/* The homepage's testimonial. */}
+            <ReviewSection />
+          </div>
+        </div>
+        {/* The homepage's work grid. */}
+        <div className="screen">
+          <SecondaryWork label="Website and design projects" word={null} containerClass={`${homeSectionWidthClass} px-4 py-[38px] md:px-6 md:py-[52px] lg:px-0`} />
+        </div>
 
+      </main>
+      {/* The closing call to action and the footer share the last screen. */}
+      <div className="screen screen-plain">
         <ClosingCta heading="Let's discuss your business" bookingLocation="about_closing">
           When there are a lot of technology decisions to make, it helps to have someone to talk them through with. A
           short conversation lets you get to know me before deciding anything.
         </ClosingCta>
-      </main>
-      <Footer system />
+        <Footer system />
+      </div>
+      <ScreenSnap />
     </>
   )
 }

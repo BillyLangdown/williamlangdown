@@ -1,4 +1,5 @@
 import Nav from '@/components/Nav'
+import ScreenSnap from '@/components/home/ScreenSnap'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import ClosingCta from '@/components/system/ClosingCta'
@@ -38,14 +39,16 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
             : graph(breadcrumb)
         }
       />
-      <Nav />
+      <div className="snap-top"><Nav framedHero /></div>
       <main className="bg-bone">
-        <CapabilityHero page={page} />
+        {/* One section per screen on desktop, as on the homepage. */}
+        <div className="screen screen-first screen-first-short"><CapabilityHero page={page} /></div>
 
         {page.sections.map((section) => (
-          <CapabilityPageSection key={section.id} section={section} />
+          <div key={section.id} className="screen"><CapabilityPageSection section={section} /></div>
         ))}
 
+        <div className="screen">
         {/* Capabilities have no prices of their own. */}
         <section data-nav-theme="light" aria-labelledby="services-heading" className={innerSectionClass}>
           <div className={homeSectionWidthClass}>
@@ -62,10 +65,12 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
             <PricingNote className="mt-4 max-w-2xl" />
           </div>
         </section>
+        </div>
 
-        <Faq questions={page.faqs} contained />
+        <div className="screen"><Faq questions={page.faqs} contained /></div>
 
         {articles.length > 0 && (
+          <div className="screen">
           <section data-nav-theme="light" aria-labelledby="articles-heading" className={innerSectionClass}>
             <div className={homeSectionWidthClass}>
               <SectionHeading id="articles-heading" title="Related articles" action={<TextLink href="/blog">All articles</TextLink>} />
@@ -78,10 +83,14 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
               </ul>
             </div>
           </section>
+          </div>
         )}
 
-        <RelatedPanels heading="Related capabilities" items={page.related} />
+        <div className="screen"><RelatedPanels heading="Related capabilities" items={page.related} /></div>
 
+      </main>
+      {/* The closing call to action and the footer share the last screen. */}
+      <div className="screen screen-plain">
         <ClosingCta
           heading={page.closing.heading}
           bookingLocation="capability_closing"
@@ -90,8 +99,9 @@ export default async function CapabilityPage({ page }: { page: CapabilityContent
         >
           {page.closing.body}
         </ClosingCta>
-      </main>
-      <Footer system />
+        <Footer system />
+      </div>
+      <ScreenSnap />
     </>
   )
 }

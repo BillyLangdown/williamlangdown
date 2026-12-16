@@ -1,10 +1,13 @@
 import BusinessFunctions from '@/components/home/BusinessFunctions'
 import AutomationSavingsCalculator from '@/components/tools/AutomationSavingsCalculator'
+import CalculatorDisclosure from '@/components/home/CalculatorDisclosure'
 import ToolkitColumns from '@/components/home/ToolkitColumns'
 import SectionHeading from '@/components/system/SectionHeading'
 import BackgroundWord from '@/components/BackgroundWord'
 import { homeSectionWidthClass } from '@/components/home/sectionWidth'
-import { heroGutterClass } from '@/components/system/styles'
+import { accentButtonClass, heroGutterClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
+import Arrow from '@/components/system/Arrow'
 
 // The grid and calculator are separate components, so either one can be moved
 // or removed on its own.
@@ -28,12 +31,17 @@ export default function BusinessToolkit() {
         <ToolkitColumns
           left={<BusinessFunctions />}
           right={
-            <>
-              <h3 className="mb-4 text-balance font-display text-title text-ink">What could you get back?</h3>
+            <CalculatorDisclosure title="What could you get back?" hint="Work out the time and money automation could save you.">
               <AutomationSavingsCalculator />
-            </>
+            </CalculatorDisclosure>
           }
         />
+
+        <div className="mt-6 flex justify-center">
+          <BookingCta location="home_toolkit" className={accentButtonClass}>
+            <Arrow />
+          </BookingCta>
+        </div>
       </div>
     </section>
   )

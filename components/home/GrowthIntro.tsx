@@ -59,8 +59,8 @@ export default function GrowthIntro() {
                 className="rounded-surface border-[0.5px] border-ink/10 bg-white p-4 lg:p-6"
               >
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-control bg-terracotta/[0.14]">
-                    <Icon size={18} strokeWidth={1.75} className="text-terracotta" />
+                  <span aria-hidden="true" className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-control bg-navy/[0.08]">
+                    <Icon size={18} strokeWidth={1.75} className="text-navy" />
                   </span>
                   <h3 className="font-sans text-label font-semibold text-ink">{title}</h3>
                 </div>

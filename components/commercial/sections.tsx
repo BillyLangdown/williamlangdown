@@ -70,7 +70,8 @@ function Statement({ section }: { section: Of<'statement'> }) {
   return (
     <Frame section={section}>
       <Heading section={section} centered />
-      <Paragraphs text={section.paragraphs} className="mx-auto mt-4 max-w-2xl text-center" />
+      {/* Centred title over a left-aligned body block: easier to read than centred lines. */}
+      <Paragraphs text={section.paragraphs} className="mx-auto mt-6 max-w-xl text-left lg:text-lead" />
     </Frame>
   )
 }

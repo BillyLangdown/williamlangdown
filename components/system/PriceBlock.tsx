@@ -9,7 +9,7 @@ export default function PriceBlock({ pricing, onNavy = false }: { pricing: Price
     <>
       {pricing.label && <p className={`text-meta ${soft}`}>{pricing.label}</p>}
       {/* Words keep the figure's line height, so neighbouring cards align. */}
-      <p className={`mt-1 font-semibold leading-[43px] tracking-[-0.02em] tabular-nums ${pricing.words ? 'text-[26px]' : 'text-[37px]'} ${strong}`}>
+      <p className={`mt-1 font-semibold leading-[34px] md:leading-[43px] tracking-[-0.02em] tabular-nums ${pricing.words ? 'text-[24px] md:text-[26px]' : 'text-[30px] md:text-[37px]'} ${strong}`}>
         {pricing.price}
       </p>
       {pricing.details.map((line, i) => (
@@ -18,7 +18,7 @@ export default function PriceBlock({ pricing, onNavy = false }: { pricing: Price
         </p>
       ))}
       {pricing.rates && (
-        <dl className="mt-4 grid grid-cols-2 gap-4">
+        <dl className="mt-2 grid grid-cols-2 gap-4 md:mt-3">
           {pricing.rates.map(({ price, unit, label }) => (
             // Reversed so the figure reads first, with its label beneath.
             <div key={unit} className="flex flex-col-reverse justify-end">

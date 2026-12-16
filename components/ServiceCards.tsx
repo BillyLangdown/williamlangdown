@@ -3,10 +3,13 @@ import { REVIEW_FROM, SUPPORT_PRICING, formatPrice, type PriceDisplay } from '@/
 import { COMMERCIAL_SERVICES } from '@/lib/navigation'
 import BookingCta from '@/components/booking/BookingCta'
 import TextLink from '@/components/system/TextLink'
+import Arrow from '@/components/system/Arrow'
+import { REVIEWS } from '@/lib/reviews'
 import { PRICING_HREF } from '@/components/system/PricingSummary'
 import PriceBlock from '@/components/system/PriceBlock'
 import CheckList from '@/components/system/CheckList'
 import {
+  accentButtonClass,
   cardButtonClass,
   cardButtonFilledClass,
   cardButtonOutlineClass,
@@ -25,38 +28,40 @@ interface Service {
 const services: Service[] = [
   {
     name: 'Technology Consultancy & Support',
-    situation: 'Need independent advice, help with your software or a problem sorted?',
+    situation: 'Something slow, broken or confusing, and you want it sorted?',
     pricing: SUPPORT_PRICING,
-    deliverables: ['Independent advice and help choosing software', 'Improving the systems and tools you have', 'Troubleshooting and practical implementation'],
+    deliverables: ['Software chosen on independent advice', 'Tools that work the way your team does', 'Problems fixed, not just reported'],
     cta: 'Explore consultancy & support',
     href: COMMERCIAL_SERVICES.support.href,
     featured: true,
   },
   {
     name: 'Business Systems Review',
-    situation: 'Something could work better, but you’re not sure what should change?',
+    situation: 'Something could work better, and you want to know exactly what to change?',
     pricing: { price: `From ${formatPrice(REVIEW_FROM)}`, details: ['For a clearly scoped review'] },
-    deliverables: ['A close look at an agreed process or system', 'Where time is lost and why', 'Practical recommendations in writing'],
+    deliverables: ['See where time is being lost, and why', 'A clear list of what to change first', 'Recommendations in writing to act on', 'A follow-up conversation to go through them', 'If nothing needs to change, I’ll say so'],
     cta: 'Explore systems review',
     href: COMMERCIAL_SERVICES.systemsReview.href,
   },
   {
     name: 'Technology Implementation Projects',
-    situation: 'Need help putting new technology in place, or making what you have work together?',
+    situation: 'Want new technology in place, or your systems working together?',
     pricing: { price: 'Individually quoted', details: ['Based on what the work involves'], words: true },
-    deliverables: ['Choosing and implementing software', 'Connecting systems and improving processes', 'Internal tools, custom software and practical AI'],
+    deliverables: ['Software set up and working, not left in a drawer', 'Systems connected so data is entered once', 'Internal tools, custom software and practical AI', 'Scope and price agreed before work begins', 'Tested and handed over so you can use it'],
     cta: 'Explore implementation',
     href: COMMERCIAL_SERVICES.implementation.href,
   },
 ]
 
 /* Three equal cards. From lg they share five grid rows (title, description,
-   price, inclusions, button) so each lines up, and the cards match in height.
+   inclusions, price, button) so each lines up, and the cards match in height.
    Below lg they stack at their natural heights. */
 export default function ServiceCards({ topic }: { topic?: string } = {}) {
   return (
     <>
-      <ul className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0">
+      {/* Below lg the cards sit in one row that swipes sideways, the next card showing at the edge. */}
+      <ul className="-mx-4 mt-8 lg:mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] md:-mx-6 md:scroll-px-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-6 lg:gap-y-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+
         {services.map((s) => (
           <li
             key={s.href}
@@ -64,7 +69,7 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
             data-nav-theme={s.featured ? 'dark' : undefined}
             // The featured card is set apart by colour alone: same size,
             // position and spacing as the other two.
-            className={`group relative grid grid-cols-1 content-start rounded-surface border p-6 lg:row-span-5 lg:grid-rows-subgrid lg:p-8 ${
+            className={`group relative grid w-[86%] shrink-0 snap-start grid-cols-1 content-start rounded-surface sm:w-[60%] md:w-[46%] lg:w-auto border p-5 transition-transform md:p-6 duration-200 ease-out motion-safe:hover:scale-[1.02] lg:row-span-5 lg:grid-rows-subgrid ${
               s.featured ? 'border-navy bg-navy' : 'border-navy/[0.09] bg-paper'
             }`}
           >
@@ -72,15 +77,16 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
 
             <p className={`mt-2 text-list ${s.featured ? 'text-bone/80' : 'text-secondary'}`}>{s.situation}</p>
 
-            <div className="mt-6">
-              <PriceBlock pricing={s.pricing} onNavy={s.featured} />
-            </div>
-
+            {/* What you get comes before what it costs. */}
             <div className={`mt-4 border-t pt-4 ${s.featured ? 'border-bone/15' : 'border-ink/10'}`}>
               <CheckList items={s.deliverables} onNavy={s.featured} />
             </div>
 
-            <div className="mt-6 self-end">
+            <div className={`mt-4 border-t pt-3 ${s.featured ? 'border-bone/15' : 'border-ink/10'}`}>
+              <PriceBlock pricing={s.pricing} onNavy={s.featured} />
+            </div>
+
+            <div className="mt-4 self-end">
               {/* The only link in the card; its overlay makes the whole card clickable. */}
               <Link
                 href={s.href}
@@ -98,18 +104,29 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-col items-start gap-x-8 text-support text-secondary md:flex-row md:flex-wrap md:items-center md:justify-center">
-        <p>
-          Not sure which fits?{' '}
-          <BookingCta
-            location="service_cards"
-            topic={topic}
-            className="inline-block py-2 font-semibold text-ink underline decoration-terracotta decoration-2 underline-offset-4 transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-          />
-        </p>
-        <TextLink href={PRICING_HREF} className="text-ink">
-          How pricing works
-        </TextLink>
+      {/* Set on the cards' own three columns: the client's words across the first
+          two, the call to action under the third, its button as wide as the
+          card buttons above. */}
+      <div className="mt-8 grid grid-cols-1 gap-8 border-t border-ink/10 pt-8 lg:mt-6 lg:pt-5 lg:grid-cols-3 lg:items-center lg:gap-6">
+        <figure className="lg:col-span-2 lg:pr-16">
+          <blockquote className="text-balance font-display text-quote text-ink">“{REVIEWS[0].short}”</blockquote>
+          <figcaption className="mt-3 text-support font-medium text-ink">{REVIEWS[0].company}</figcaption>
+        </figure>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-support text-secondary">
+            Not sure which fits? The first call is free and lasts 20 minutes, and I’ll say if I can’t help.
+          </p>
+          <BookingCta location="service_cards" topic={topic} className={`${accentButtonClass} w-full !justify-between !px-5`}>
+            <Arrow />
+          </BookingCta>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <p className="text-caption text-secondary">Cost agreed first, invoiced afterwards.</p>
+            <TextLink href={PRICING_HREF} className="text-ink">
+              How pricing works
+            </TextLink>
+          </div>
+        </div>
       </div>
     </>
   )

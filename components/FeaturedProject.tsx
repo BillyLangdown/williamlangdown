@@ -49,7 +49,7 @@ export default function FeaturedProject({
 }) {
   return (
     <section
-      data-nav-theme="dark"
+      data-nav-theme="light"
       className="relative z-10 overflow-x-clip bg-bone md:scroll-mt-16 md:[scroll-snap-align:start]"
     >
       <div className="relative z-10 mx-auto max-w-5xl px-6 md:py-24">
@@ -168,7 +168,7 @@ export default function FeaturedProject({
 
             <Link
               href={href}
-              className="inline-flex self-start items-center gap-2 text-sm font-medium text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-terracotta md:self-auto"
+              className="inline-flex self-start items-center gap-2 text-sm font-medium text-ink underline decoration-2 underline-offset-4 transition-colors hover:decoration-navy md:self-auto"
               style={{ textDecorationColor: '#C1613D' }}
             >
               {ctaLabel}

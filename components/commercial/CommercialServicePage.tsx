@@ -1,4 +1,5 @@
 import Nav from '@/components/Nav'
+import ScreenSnap from '@/components/home/ScreenSnap'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import ClosingCta from '@/components/system/ClosingCta'
@@ -46,18 +47,23 @@ export default function CommercialServicePage({ service }: { service: Commercial
           },
         )}
       />
-      <Nav />
+      <div className="snap-top"><Nav framedHero /></div>
       <main className="bg-bone">
-        <ServiceHero service={service} />
+        {/* One section per screen on desktop, as on the homepage. */}
+        <div className="screen screen-first screen-first-short"><ServiceHero service={service} /></div>
 
         {service.sections.map((section) => (
-          <ServiceSection key={section.id} section={section} />
+          <div key={section.id} className="screen"><ServiceSection section={section} /></div>
         ))}
 
-        <Faq questions={service.faqs} contained />
+        <div className="screen"><Faq questions={service.faqs} contained /></div>
 
-        <RelatedPanels {...(service.related ?? { heading: 'Other ways I can help', items: others.map(([, other]) => other) })} />
-
+        <div className="screen">
+          <RelatedPanels {...(service.related ?? { heading: 'Other ways I can help', items: others.map(([, other]) => other) })} />
+        </div>
+      </main>
+      {/* The closing call to action and the footer share the last screen. */}
+      <div className="screen screen-plain">
         {service.callFirst && service.callOption ? (
           <ClosingCta heading={service.closing.heading} bookingLocation={service.callOption.location} links={[{ label: service.cta, href: service.enquiryHref }]}>
             {service.closing.body}
@@ -67,8 +73,9 @@ export default function CommercialServicePage({ service }: { service: Commercial
             {service.closing.body}
           </ClosingCta>
         )}
-      </main>
-      <Footer system />
+        <Footer system />
+      </div>
+      <ScreenSnap />
     </>
   )
 }

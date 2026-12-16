@@ -53,6 +53,7 @@ export default function CookieBanner() {
       role="region"
       aria-label="Cookie preferences"
       tabIndex={-1}
+      data-lenis-prevent
       className="fixed inset-x-0 bottom-0 z-40 max-h-[70svh] overflow-y-auto border-t border-navy/15 bg-bone focus:outline-none"
     >
       <div className="mx-auto flex max-w-[1254px] flex-col gap-4 px-4 py-4 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">

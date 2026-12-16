@@ -16,9 +16,35 @@ import {
 import { toolkitSurfaceClass } from '@/components/home/toolkitSurface'
 
 // The shared .calc-range styles are drawn for a dark surface. These recolour
-// only the unfilled track (navy at 15%); the fill and thumb stay terracotta.
+// only the unfilled track (navy at 15%); the fill and thumb stay navy.
 const trackClass =
-  '[&::-webkit-slider-runnable-track]:![background:linear-gradient(to_right,#C1613D_var(--fill),rgba(16,35,63,0.15)_var(--fill))] [&::-moz-range-track]:!bg-navy/[0.15] [&:focus-visible::-webkit-slider-thumb]:![box-shadow:0_0_0_2px_#F6F3EE,0_0_0_4px_#10233F] [&:focus-visible::-moz-range-thumb]:![box-shadow:0_0_0_2px_#F6F3EE,0_0_0_4px_#10233F]'
+  '[&::-webkit-slider-runnable-track]:![background:linear-gradient(to_right,#10233F_var(--fill),rgba(16,35,63,0.15)_var(--fill))] [&::-moz-range-track]:!bg-navy/[0.15] [&:focus-visible::-webkit-slider-thumb]:![box-shadow:0_0_0_2px_#F6F3EE,0_0_0_4px_#10233F] [&:focus-visible::-moz-range-thumb]:![box-shadow:0_0_0_2px_#F6F3EE,0_0_0_4px_#10233F]'
+
+/* Counts a figure up or down to its new value over about half a second, so a
+   change on a slider is seen as well as read. The first render and anyone who
+   prefers reduced motion get the final figure at once. */
+function useCountTo(target: number) {
+  const [shown, setShown] = useState(target)
+  const from = useRef(target)
+  useEffect(() => {
+    if (from.current === target) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start = from.current
+    const t0 = performance.now()
+    let frame = 0
+    const step = (now: number) => {
+      const p = reduce ? 1 : Math.min(1, (now - t0) / 500)
+      const eased = 1 - Math.pow(1 - p, 3)
+      const value = p === 1 ? target : Math.round(start + (target - start) * eased)
+      from.current = value
+      setShown(value)
+      if (p < 1) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [target])
+  return shown
+}
 
 const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 })
 const num = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })
@@ -144,11 +170,14 @@ export default function AutomationSavingsCalculator() {
     setInputs((prev) => ({ ...prev, [key]: value }))
   }
 
-  const hoursText = `${num.format(recoveredHours)} ${recoveredHours === 1 ? 'hour' : 'hours'} a year`
+  const shownValue = useCountTo(recoveredValue)
+  const shownHours = useCountTo(recoveredHours)
+  const hoursText = `${num.format(shownHours)} ${shownHours === 1 ? 'hour' : 'hours'} a year`
+  const finalHoursText = `${num.format(recoveredHours)} ${recoveredHours === 1 ? 'hour' : 'hours'} a year`
 
   // Screen readers hear one summary after the controls settle, rather than a
   // new figure for every step of a slider drag.
-  const summary = `Potential annual value of recovered time ${gbp.format(recoveredValue)}. ${hoursText}.`
+  const summary = `Potential annual value of recovered time ${gbp.format(recoveredValue)}. ${finalHoursText}.`
   const [announcement, setAnnouncement] = useState('')
   useEffect(() => {
     if (!tracked.current) return
@@ -169,7 +198,7 @@ export default function AutomationSavingsCalculator() {
       <div className="mt-4 border-t border-navy/10 pt-4">
         <p className="text-sm leading-snug text-secondary">Potential annual value of recovered time</p>
         <p data-testid="recovered-value" className="mt-1 text-figure font-semibold tabular-nums lg:text-[48px]">
-          {gbp.format(recoveredValue)}
+          {gbp.format(shownValue)}
         </p>
         <p data-testid="recovered-hours" className="mt-[6px] text-sm font-medium tabular-nums">
           {hoursText}
@@ -193,7 +222,7 @@ export default function AutomationSavingsCalculator() {
           // gives it room around the label without moving the text.
           className="-mx-2 rounded-control px-2 flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden"
         >
-          <span className="underline decoration-terracotta decoration-2 underline-offset-4">Adjust assumptions</span>
+          <span className="underline decoration-navy/40 decoration-2 underline-offset-4">Adjust assumptions</span>
           <ChevronDown aria-hidden="true" size={16} className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
 
@@ -212,7 +241,7 @@ export default function AutomationSavingsCalculator() {
                   onChange={() => set('reduction')(r)}
                   className="peer sr-only"
                 />
-                <span className="flex min-h-10 items-center justify-center rounded-control text-sm font-semibold tabular-nums text-ink peer-checked:bg-navy peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-terracotta">
+                <span className="flex min-h-10 items-center justify-center rounded-control text-sm font-semibold tabular-nums text-ink peer-checked:bg-navy peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
                   {r}%
                 </span>
               </label>

@@ -7,7 +7,12 @@ export const focusClass =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current'
 
 export const textLinkClass =
-  `font-semibold underline decoration-terracotta decoration-2 underline-offset-[6px] transition-colors hover:text-terracotta ${focusClass}`
+  `font-semibold underline decoration-current/40 decoration-2 underline-offset-[6px] transition-colors hover:decoration-current ${focusClass}`
+
+/** The one accent on a page: the free call button. Everything else stays navy.
+    New style for the Charles Liu experiment; needs William's approval (CLAUDE.md rule 4). */
+export const accentButtonClass =
+  'inline-flex min-h-14 items-center justify-center gap-3 rounded-control bg-terracotta-deep px-8 py-4 text-body font-semibold text-bone transition-colors hover:bg-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta-deep'
 
 export const primaryButtonClass =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-navy px-6 py-3 text-support font-semibold text-bone transition-colors hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy'

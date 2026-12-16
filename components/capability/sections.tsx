@@ -137,6 +137,8 @@ function Experience({ section }: { section: Of<'experience'> }) {
       <div className={image ? 'grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:gap-16' : 'mx-auto max-w-2xl text-center'}>
         {image && (
           <Image
+            // These photographs are dark, so the mobile menu button turns bone over them.
+            data-nav-theme="dark"
             src={image.src}
             alt={image.alt}
             width={image.width}
@@ -147,7 +149,7 @@ function Experience({ section }: { section: Of<'experience'> }) {
         )}
         <div>
           <Heading section={section} centered={!image} />
-          <Paragraphs text={section.paragraphs} className="mt-4" />
+          <Paragraphs text={section.paragraphs} className={image ? 'mt-4' : 'mx-auto mt-6 max-w-xl text-left lg:text-lead'} />
           {stats && (
             <dl className="mt-6 flex gap-8">
               {stats.map((s) => (

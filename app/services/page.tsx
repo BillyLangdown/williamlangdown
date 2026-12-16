@@ -1,4 +1,5 @@
 import Nav from '@/components/Nav'
+import ScreenSnap from '@/components/home/ScreenSnap'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import CommercialServices from '@/components/home/CommercialServices'
@@ -60,22 +61,27 @@ export default function ServicesPage() {
       <JsonLd
         data={graph(breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]), offers, capabilities)}
       />
-      <Nav />
+      <div className="snap-top"><Nav framedHero /></div>
       <main className="bg-bone">
-        <ServicesHero />
+        {/* One section per screen on desktop, as on the homepage. */}
+        <div className="screen screen-first screen-first-short"><ServicesHero /></div>
         {/* The homepage's cards, followed by the full pricing. */}
-        <CommercialServices />
-        <PricingSummary />
-        <ExpertiseList />
-        <HowIWork />
-        <ClientProjects />
-        <Faq />
+        <div className="screen"><CommercialServices gapAbove /></div>
+        <div className="screen"><PricingSummary /></div>
+        <div className="screen"><ExpertiseList /></div>
+        <div className="screen"><HowIWork /></div>
+        <div className="screen"><ClientProjects /></div>
+        <div className="screen"><Faq /></div>
+      </main>
+      {/* The closing call to action and the footer share the last screen. */}
+      <div className="screen screen-plain">
         <ClosingCta heading="Not sure what your business needs?" bookingLocation="services_closing" links={[{ label: 'Send a message', href: MESSAGE_HREF }]}>
           You don&rsquo;t need to become a technology expert to work out your next step. In a short, friendly
           conversation, you can tell me what&rsquo;s happening and what you&rsquo;d like to feel more in control of.
         </ClosingCta>
-      </main>
-      <Footer system />
+        <Footer system />
+      </div>
+      <ScreenSnap />
     </>
   )
 }

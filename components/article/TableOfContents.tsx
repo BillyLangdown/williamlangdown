@@ -53,7 +53,7 @@ export function ContentsSidebar({ headings }: { headings: Heading[] }) {
   }, [headings])
 
   return (
-    <nav aria-label="Contents" className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
+    <nav aria-label="Contents" data-lenis-prevent className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
       <p className="mb-3 text-label font-semibold text-ink">Contents</p>
       <Links headings={headings} active={active} />
     </nav>

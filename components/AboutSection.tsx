@@ -23,7 +23,7 @@ export default function AboutSection() {
             sizes="(max-width: 767px) 100vw, 40vw"
           />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, rgba(16,35,63,0.4) 0%, transparent 35%)' }} />
-          <div className="absolute top-0 left-0 w-[3px] h-full bg-terracotta" />
+          <div className="absolute top-0 left-0 w-[3px] h-full bg-navy" />
         </div>
 
         <div className="py-8 md:col-span-7 md:col-start-6 md:py-0 lg:col-span-5 lg:col-start-7">

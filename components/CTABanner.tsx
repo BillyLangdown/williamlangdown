@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import BackgroundWord from '@/components/BackgroundWord'
 import Container from '@/components/system/Container'
 import Arrow from '@/components/system/Arrow'
-import { primaryButtonClass } from '@/components/system/styles'
+import { accentButtonClass, primaryButtonClass } from '@/components/system/styles'
 
 import BookingCta from '@/components/booking/BookingCta'
 import type { BookingLocation } from '@/lib/booking'
@@ -48,7 +48,7 @@ export default function CTABanner({
               {description && <p className="mt-3 max-w-md text-lead text-secondary">{description}</p>}
             </div>
             {bookingLocation ? (
-              <BookingCta location={bookingLocation} className={`${primaryButtonClass} shrink-0`}>
+              <BookingCta location={bookingLocation} className={`${accentButtonClass} shrink-0`}>
                 <Arrow />
               </BookingCta>
             ) : (

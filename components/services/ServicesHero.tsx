@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { cardButtonClass, cardButtonFilledClass, heroGutterClass, heroScrim, textLinkClass } from '@/components/system/styles'
+import HeroLinks from '@/components/system/HeroLinks'
 import BookingCta from '@/components/booking/BookingCta'
 import Arrow from '@/components/system/Arrow'
 import { MESSAGE_HREF } from '@/lib/booking'
@@ -11,7 +12,7 @@ import { MESSAGE_HREF } from '@/lib/booking'
 export default function ServicesHero() {
   return (
     <section data-nav-theme="light" aria-labelledby="services-page-title" className={`bg-bone ${heroGutterClass}`}>
-      <div data-nav-theme="dark" className="relative flex h-[440px] items-end justify-end overflow-hidden bg-navy lg:h-[500px]">
+      <div data-nav-theme="dark" className="relative flex h-[440px] max-md:h-[calc(100svh-32px)] items-end justify-end overflow-hidden bg-navy lg:h-[max(500px,calc(100svh-var(--hero-header,88px)-4.5rem))]">
         <Image
           src="/images/hero-services.jpg"
           alt=""
@@ -32,7 +33,8 @@ export default function ServicesHero() {
           <p className="ml-auto mt-4 max-w-md text-balance text-lead text-bone">
             Help with software, business processes and new systems.
           </p>
-          <div className="mt-6 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-8">
+          <HeroLinks location="services_hero" href={MESSAGE_HREF} label="Send a message" className="mt-6 text-left md:hidden" />
+          <div className="mt-6 flex flex-wrap items-center justify-end gap-8 max-md:hidden">
             <BookingCta location="services_hero" className={`group ${cardButtonClass} ${cardButtonFilledClass} sm:w-auto sm:min-w-64`}>
               <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
             </BookingCta>

@@ -16,7 +16,7 @@ export default function CapabilityRows({
     <ul>
       {items.map(({ href, name, body, Icon }) => {
         const text = (
-          <div className={href ? '[&_h3]:decoration-terracotta [&_h3]:decoration-2 [&_h3]:underline-offset-[6px] group-hover:[&_h3]:underline' : ''}>
+          <div className={href ? '[&_h3]:decoration-navy/40 [&_h3]:decoration-2 [&_h3]:underline-offset-[6px] group-hover:[&_h3]:underline' : ''}>
             <FeatureHeading Icon={Icon} large={readable}>
               {name}
             </FeatureHeading>
@@ -31,7 +31,7 @@ export default function CapabilityRows({
                 className="group flex items-center justify-between gap-6 rounded-control py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 {text}
-                <Arrow className="text-terracotta transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                <Arrow className="text-navy transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </Link>
             ) : (
               text

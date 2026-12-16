@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { submitContactForm } from '@/app/actions/contact'
 import { toolkitSurfaceClass } from '@/components/home/toolkitSurface'
@@ -18,6 +18,10 @@ const ORDER: (keyof EnquiryFields)[] = ['name', 'email', 'company', 'service', '
 // The calculator's inputs, with the softer button border for a clearer edge.
 const controlClass =
   'w-full rounded-control border bg-navy/[0.04] px-3 text-base text-ink placeholder:text-secondary focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/30'
+
+/* Counts failed attempts, so an error message shakes again each time the visitor
+   presses send and it is still wrong. */
+const AttemptContext = createContext(0)
 
 function Field({
   id,
@@ -36,6 +40,7 @@ function Field({
   className?: string
   children: (a11y: Record<string, string | boolean | undefined>, border: string) => React.ReactNode
 }) {
+  const attempt = useContext(AttemptContext)
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
   return (
     <div className={className}>
@@ -54,7 +59,7 @@ function Field({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-meta font-medium text-terracotta-deep">
+        <p key={attempt} id={`${id}-error`} className="form-shake mt-2 text-meta font-medium text-terracotta-deep">
           {error}
         </p>
       )}
@@ -66,6 +71,7 @@ function Form({ link }: { link: EnquiryLink }) {
   const empty: EnquiryFields = { name: '', email: '', company: '', service: link.service, message: '' }
   const [fields, setFields] = useState<EnquiryFields>(empty)
   const [errors, setErrors] = useState<EnquiryErrors>({})
+  const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle')
   const [failure, setFailure] = useState('')
   // A ref, so a second press cannot slip in before the state has updated.
@@ -93,6 +99,7 @@ function Form({ link }: { link: EnquiryLink }) {
     setErrors(found)
     const first = ORDER.find((k) => found[k])
     if (first) {
+      setAttempt((n) => n + 1)
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
@@ -120,9 +127,11 @@ function Form({ link }: { link: EnquiryLink }) {
         setStatus('success')
         return
       }
+      setAttempt((n) => n + 1)
       if (result.fieldErrors) setErrors(result.fieldErrors)
       setFailure(result.error ?? 'Something went wrong. Please try again.')
     } catch {
+      setAttempt((n) => n + 1)
       setFailure('Something went wrong. Please try again, or email hello@williamlangdown.com.')
     } finally {
       sending.current = false
@@ -133,6 +142,10 @@ function Form({ link }: { link: EnquiryLink }) {
   if (status === 'success') {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="outline-none">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" className="mb-3 text-navy">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="2" pathLength="1" className="success-draw" />
+          <path d="M12 20.5 17.5 26 28 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="success-draw success-draw-tick" />
+        </svg>
         <h2 className="font-sans text-panel-title font-semibold text-ink">Message sent.</h2>
         <p className="mt-2 text-body text-secondary">
           Thanks for getting in touch. I&apos;ll come back to you within one business day.
@@ -154,6 +167,7 @@ function Form({ link }: { link: EnquiryLink }) {
   const busy = status === 'submitting'
 
   return (
+    <AttemptContext.Provider value={attempt}>
     <form ref={formRef} onSubmit={submit} onFocus={() => void loadRecaptcha(SITE_KEY).catch(() => {})} noValidate aria-labelledby="form-heading" aria-busy={busy}>
       {/* The tab above already names the form on screen. */}
       <h2 id="form-heading" className="sr-only">
@@ -214,7 +228,7 @@ function Form({ link }: { link: EnquiryLink }) {
       </div>
 
       {failure && (
-        <p role="alert" className="mt-4 rounded-control border border-terracotta-deep bg-terracotta/[0.08] px-3 py-2 text-support text-ink">
+        <p key={attempt} role="alert" className="form-shake mt-4 rounded-control border border-terracotta-deep bg-terracotta/[0.08] px-3 py-2 text-support text-ink">
           {failure}
         </p>
       )}
@@ -225,7 +239,7 @@ function Form({ link }: { link: EnquiryLink }) {
 
       <p className="mt-4 text-support text-secondary">
         I use what you send to reply to your enquiry. The{' '}
-        <Link href="/privacy-policy" className="text-ink underline underline-offset-2 hover:text-terracotta">
+        <Link href="/privacy-policy" className="text-ink underline underline-offset-2 hover:decoration-2">
           privacy policy
         </Link>{' '}
         explains how it is handled.
@@ -235,6 +249,7 @@ function Form({ link }: { link: EnquiryLink }) {
         This site is protected by reCAPTCHA, which loads when you start filling in this form.
       </p>
     </form>
+    </AttemptContext.Provider>
   )
 }
 

@@ -8,6 +8,7 @@ import { heroScrim as SCRIM } from '@/components/system/styles'
 import GrowthIntro from '@/components/home/GrowthIntro'
 import ScrollReveal from '@/components/ScrollReveal'
 import PrimaryNavBar from '@/components/PrimaryNavBar'
+import HeroLinks from '@/components/system/HeroLinks'
 import BookingCta from '@/components/booking/BookingCta'
 import Arrow from '@/components/system/Arrow'
 
@@ -110,7 +111,7 @@ function HeroActions({ className = '' }: { className?: string }) {
     <div className={`flex ${className}`}>
       <BookingCta
         location="home_hero"
-        className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-control bg-bone px-5 py-3 text-center text-[15px] font-semibold text-navy transition-colors hover:bg-bone-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone lg:bg-terracotta-deep lg:px-6 lg:text-bone lg:hover:bg-bone lg:hover:text-navy"
+        className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-control bg-bone px-5 py-3 text-center text-[15px] font-semibold text-navy transition-colors hover:bg-bone-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone lg:min-h-14 lg:bg-terracotta-deep lg:px-8 lg:text-base lg:text-bone lg:hover:bg-bone lg:hover:text-navy"
       >
         <Arrow className="transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
       </BookingCta>
@@ -120,30 +121,12 @@ function HeroActions({ className = '' }: { className?: string }) {
       >
         <span className="relative py-1">
           Explore my services
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-terracotta/60" />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-bone/50" />
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-terracotta transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-bone transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
           />
         </span>
-      </Link>
-    </div>
-  )
-}
-
-/* Phones: two text links in equal columns at the foot of the image. The booking
-   link leads with a solid, thicker terracotta rule and an arrow. The labels are
-   shortened so each stays on one line down to 320px. */
-function MobileHeroActions() {
-  const link =
-    'flex min-h-12 items-end whitespace-nowrap border-b pb-3 text-[13px] text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone min-[375px]:text-[15px]'
-  return (
-    <div className="mt-5 grid grid-cols-2 gap-4 min-[375px]:gap-5">
-      <BookingCta location="home_hero" label="Book a free call" className={`${link} justify-between border-b-2 !border-terracotta font-semibold`}>
-        <Arrow className="mb-1 hidden text-terracotta-light min-[360px]:block" />
-      </BookingCta>
-      <Link href="/services" className={`${link} border-terracotta/50 font-medium`}>
-        Explore services
       </Link>
     </div>
   )
@@ -271,7 +254,7 @@ function MobileHero() {
             "
           >
             <MobileValueStatement />
-            <MobileHeroActions />
+            <HeroLinks location="home_hero" href="/services" label="Explore services" className="mt-5" />
           </div>
         </div>
       </section>

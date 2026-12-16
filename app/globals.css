@@ -59,7 +59,7 @@ html {
 }
 
 /* Homepage on phones: every section gets the same room, and a thin rule with a
-   short terracotta mark opens it. .screen-plain is for places where a change of
+   short navy mark opens it. .screen-plain is for places where a change of
    background already separates the two. */
 @media (max-width: 767.98px) {
   .screen > section {
@@ -74,8 +74,21 @@ html {
     height: 3px;
     margin: 0 20px;
     background:
-      linear-gradient(#c1613d, #c1613d) left / 4rem 3px no-repeat,
+      linear-gradient(#10233f, #10233f) left / 4rem 3px no-repeat,
       linear-gradient(rgba(16, 35, 63, 0.2), rgba(16, 35, 63, 0.2)) left / 100% 1px no-repeat;
+  }
+
+  /* Nothing sits above a page's opening section: no rule and no padding. A
+     framed photo hero starts 16px from the top, as the homepage's does. */
+  .screen.screen-first::before {
+    display: none;
+  }
+  .screen.screen-first > section {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .screen.screen-first.screen-first-short > section {
+    padding-top: 1rem;
   }
 }
 
@@ -97,8 +110,25 @@ html {
     align-content: center;
   }
 
+  /* Fallback only (reduced motion, no Lenis): a gentle pull, never forced. */
   html.snap-screens {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
+  }
+
+  /* Inner pages (About, Services) keep their header in the page flow. The top
+     of the page is the snap point, so the header is never scrolled away, and
+     the first screen fills what is left below it. */
+  .snap-top {
+    scroll-snap-align: start;
+  }
+  .screen-first {
+    min-height: calc(100vh - var(--hero-header, 88px));
+    min-height: calc(100svh - var(--hero-header, 88px));
+    scroll-snap-align: none;
+  }
+  /* A hero that sets its own height, leaving a little of the next screen showing. */
+  .screen-first.screen-first-short {
+    min-height: 0;
   }
 }
 
@@ -202,7 +232,7 @@ a {
 .calc-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(to right, #C1613D var(--fill), rgba(246, 243, 238, 0.24) var(--fill));
+  background: linear-gradient(to right, #10233F var(--fill), rgba(246, 243, 238, 0.24) var(--fill));
 }
 
 .calc-range::-webkit-slider-thumb {
@@ -212,7 +242,7 @@ a {
   margin-top: -7px;
   border-radius: 50%;
   background: #F6F3EE;
-  border: 3px solid #C1613D;
+  border: 3px solid #10233F;
 }
 
 .calc-range::-moz-range-track {
@@ -224,7 +254,7 @@ a {
 .calc-range::-moz-range-progress {
   height: 6px;
   border-radius: 3px;
-  background: #C1613D;
+  background: #10233F;
 }
 
 .calc-range::-moz-range-thumb {
@@ -232,7 +262,7 @@ a {
   height: 18px;
   border-radius: 50%;
   background: #F6F3EE;
-  border: 3px solid #C1613D;
+  border: 3px solid #10233F;
 }
 
 .calc-range:focus-visible {
@@ -256,6 +286,37 @@ a {
 .calc-number::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+/* ── Form feedback ───────────────────────────────────────────────────────
+   An error shakes once when it appears, and the success tick draws itself.
+   Ease-out, short, and off for anyone who prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .form-shake {
+    animation: form-shake 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .success-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: success-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+  }
+
+  .success-draw-tick {
+    animation-delay: 300ms;
+  }
+}
+
+@keyframes form-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes success-draw {
+  to { stroke-dashoffset: 0; }
 }
 
 /* ── View transitions ────────────────────────────────────────────────── */
@@ -371,4 +432,21 @@ a {
   .article-body :where(blockquote) {
     @apply mt-8 border-l-2 border-terracotta pl-6 text-ink;
   }
+}
+
+/* ── Smooth scrolling (Lenis, see ScreenSnap.tsx) ─────────────────────────
+   Lenis does the easing, so the browser's own smoothing and snapping are off
+   while it runs. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-snap-type: none !important;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis.lenis-stopped {
+  overflow: hidden;
 }

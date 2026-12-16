@@ -27,10 +27,10 @@ export default function TechnicalExpertise() {
             <li key={e.href}>
               <Link
                 href={e.href}
-                className={`group inline-flex min-h-11 items-center gap-2 text-support font-medium text-ink underline-offset-[6px] decoration-terracotta decoration-2 hover:underline ${focus}`}
+                className={`group inline-flex min-h-11 items-center gap-2 text-support font-medium text-ink underline-offset-[6px] decoration-navy/40 decoration-2 hover:underline ${focus}`}
               >
                 {e.label}
-                <ArrowRight aria-hidden="true" size={15} className="shrink-0 text-terracotta" />
+                <ArrowRight aria-hidden="true" size={15} className="shrink-0 text-navy" />
               </Link>
             </li>
           ))}
@@ -41,7 +41,7 @@ export default function TechnicalExpertise() {
           <li key={m.href}>
             <Link
               href={m.href}
-              className={`inline-flex min-h-9 items-center text-support text-secondary underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-terracotta ${focus}`}
+              className={`inline-flex min-h-9 items-center text-support text-secondary underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-navy/40 ${focus}`}
             >
               {m.label}
             </Link>

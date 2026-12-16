@@ -27,11 +27,11 @@ export default function RelatedPanels({
                 <span>
                   <h3 className="text-panel-title font-semibold text-ink">{item.name}</h3>
                   <span className={`mt-2 block ${readableBodyClass}`}>{item.body}</span>
-                  <span className="mt-3 inline-block text-support font-semibold text-terracotta-deep underline decoration-2 underline-offset-[6px]">
+                  <span className="mt-3 inline-block text-support font-semibold text-navy underline decoration-2 underline-offset-[6px]">
                     {item.cta}
                   </span>
                 </span>
-                <Arrow className="text-terracotta-deep transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                <Arrow className="text-navy transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </Link>
             </li>
           ))}

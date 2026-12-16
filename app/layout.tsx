@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google'
 import GaPageTracker from '@/components/GaPageTracker'
 import CookieBanner from '@/components/consent/CookieBanner'
+import SmoothScroll from '@/components/SmoothScroll'
 import { OG_IMAGE } from '@/lib/site'
 import './globals.css'
 
@@ -88,6 +89,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <GaPageTracker />
+        <SmoothScroll />
         {children}
         <CookieBanner />
       </body>

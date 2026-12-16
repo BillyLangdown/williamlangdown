@@ -4,7 +4,8 @@ import { getGuide } from '@/lib/guides'
 import Container from '@/components/system/Container'
 import SectionHeading from '@/components/system/SectionHeading'
 import Arrow from '@/components/system/Arrow'
-import { textLinkClass } from '@/components/system/styles'
+import BookingCta from '@/components/booking/BookingCta'
+import { accentButtonClass, textLinkClass } from '@/components/system/styles'
 
 const AGENTIC_SLUG = 'agentic-ai-and-the-small-business-admin-problem'
 
@@ -49,16 +50,21 @@ export default async function Insights() {
               <h3 className="font-display text-title text-ink">
                 <Link
                   href={`/blog/${a.slug}`}
-                  className="outline-none transition-colors after:absolute after:inset-0 group-hover:text-terracotta focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy"
+                  className="outline-none transition-colors after:absolute after:inset-0 group-hover:underline focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy"
                 >
                   {a.title}
                 </Link>
               </h3>
               <p className="mt-3 line-clamp-3 text-support text-secondary">{a.description}</p>
-              <Arrow className="mt-4 hidden text-terracotta transition-transform duration-200 motion-safe:group-hover:translate-x-1 md:block" />
+              <Arrow className="mt-4 hidden text-navy transition-transform duration-200 motion-safe:group-hover:translate-x-1 md:block" />
             </li>
           ))}
         </ul>
+        <div className="mt-10 flex justify-center md:mt-14">
+          <BookingCta location="home_insights" className={accentButtonClass}>
+            <Arrow />
+          </BookingCta>
+        </div>
       </Container>
     </section>
   )

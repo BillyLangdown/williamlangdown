@@ -8,7 +8,26 @@ import { toolkitSurfaceClass } from '@/components/home/toolkitSurface'
 
 const CalEmbed = dynamic(() => import('@/components/booking/CalEmbed'), {
   ssr: false,
-  loading: () => <p className="min-h-[560px] text-support text-secondary">Loading available times…</p>,
+  // A skeleton shaped like the calendar (month bar, weekday row, date grid) so
+  // the space does not jump when Cal.com arrives.
+  loading: () => (
+    <div className="min-h-[560px]" role="status" aria-live="polite">
+      <p className="sr-only">Loading available times…</p>
+      <div aria-hidden="true" className="space-y-4 motion-safe:animate-pulse">
+        <div className="h-8 w-1/3 rounded-control bg-navy/[0.08]" />
+        <div className="grid grid-cols-7 gap-2">
+          {Array.from({ length: 7 }, (_, i) => (
+            <div key={i} className="h-4 rounded-control bg-navy/[0.06]" />
+          ))}
+        </div>
+        <div className="grid grid-cols-7 gap-2">
+          {Array.from({ length: 35 }, (_, i) => (
+            <div key={i} className="h-10 rounded-control bg-navy/[0.08]" />
+          ))}
+        </div>
+      </div>
+    </div>
+  ),
 })
 
 /* Nothing from Cal.com is requested until the visitor asks for the calendar:
