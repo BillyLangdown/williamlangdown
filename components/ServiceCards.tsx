@@ -69,7 +69,7 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
             data-nav-theme={s.featured ? 'dark' : undefined}
             // The featured card is set apart by colour alone: same size,
             // position and spacing as the other two.
-            className={`group relative grid w-[86%] shrink-0 snap-start grid-cols-1 content-start rounded-surface sm:w-[60%] md:w-[46%] lg:w-auto border p-5 transition-transform md:p-6 duration-200 ease-out motion-safe:hover:scale-[1.02] lg:row-span-5 lg:grid-rows-subgrid ${
+            className={`group relative grid w-[86%] shrink-0 snap-start grid-cols-1 content-start rounded-surface sm:w-[60%] md:w-[46%] lg:w-auto border p-5 transition-transform md:p-6 duration-200 ease-out lg:motion-safe:hover:scale-[1.02] lg:row-span-5 lg:grid-rows-subgrid ${
               s.featured ? 'border-navy bg-navy' : 'border-navy/[0.09] bg-paper'
             }`}
           >
@@ -90,7 +90,7 @@ export default function ServiceCards({ topic }: { topic?: string } = {}) {
               {/* The only link in the card; its overlay makes the whole card clickable. */}
               <Link
                 href={s.href}
-                className={`${cardButtonClass} after:absolute after:inset-0 ${
+                className={`${cardButtonClass} after:absolute after:inset-0 after:rounded-surface [-webkit-tap-highlight-color:transparent] ${
                   s.featured ? cardButtonFilledClass : cardButtonOutlineClass
                 }`}
               >

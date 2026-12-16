@@ -90,6 +90,10 @@ html {
   .screen.screen-first.screen-first-short > section {
     padding-top: 1rem;
   }
+  /* Room between the hero and the rule that opens the next section. */
+  .screen-first + .screen::before {
+    margin-top: 1.5rem;
+  }
 }
 
 /* Homepage on desktop: one section per screen below the hero. A section taller
